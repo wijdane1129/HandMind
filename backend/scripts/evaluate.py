@@ -32,7 +32,7 @@ import pandas as pd  # noqa: E402
 
 from handmind import config  # noqa: E402
 from handmind.evaluation import evaluate_subject, summarize, to_markdown  # noqa: E402
-from handmind.models import MODELS  # noqa: E402
+from handmind.models import ALL_MODELS, MODELS  # noqa: E402
 from handmind.preprocessing import epochs_path, load_epochs  # noqa: E402
 from handmind.split import train_subjects  # noqa: E402
 
@@ -112,7 +112,7 @@ def main():
     parser.add_argument("--classes", type=int, choices=sorted(config.CLASS_SETS),
                         default=2)
     parser.add_argument("--configs", nargs="+", default=["A", "B", "C"])
-    parser.add_argument("--models", nargs="+", choices=list(MODELS), default=None,
+    parser.add_argument("--models", nargs="+", choices=list(ALL_MODELS), default=None,
                         help="default: S3 models for 2 classes, all 3 otherwise")
     parser.add_argument("--no-balance", action="store_true",
                         help="keep the extra 'repos' trials (3 / 5 classes)")

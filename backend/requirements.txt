@@ -11,3 +11,4 @@ jupyter
 pylsl
 websockets
 pytest
+# S8 (optional) - EEGNet only: pip install torch

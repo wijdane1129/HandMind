@@ -30,6 +30,7 @@ import numpy as np
 from .. import config
 from .decision import REST, DecisionMaker
 from .filters import StreamFilter
+from .steps import StepsTracker
 
 
 def bundle_class_names(bundle):# bundle dictionnaire qui contient les éléments nécessaires pour utiliser le modèle entraîné
@@ -68,10 +69,13 @@ class OnlineClassifier:
     def __init__(self, bundle, stream_ch_names, stream_sfreq,
                  window_s=config.ONLINE_WINDOW_S, step_s=config.ONLINE_STEP_S,
                  threshold=config.ONLINE_THRESHOLD, n_vote=config.ONLINE_N_VOTE,
-                 scale=1.0, to_t=None):
+                 scale=1.0, to_t=None, keep_steps=False):
         """scale: factor applied to the stream samples to get volts (the
         player sends microvolts: scale=1e-6). to_t: timestamp -> "t" field
-        (default: seconds since the first sample)."""
+        (default: seconds since the first sample).
+        keep_steps (S8): also keep the raw window and build, for every
+        decision, the "etapes" message of the "du signal au mouvement" view
+        (self.last_steps)."""
         if abs(stream_sfreq - bundle["sfreq"]) > 1e-6:
             raise ValueError(f"stream at {stream_sfreq} Hz but model trained "
                              f"at {bundle['sfreq']} Hz")
@@ -89,10 +93,19 @@ class OnlineClassifier:
         self.decider = DecisionMaker(bundle_class_names(bundle), threshold, n_vote)
         self.scale = float(scale)
         self.to_t = to_t
+        self.keep_steps = keep_steps
+        self.steps = (StepsTracker(bundle["ch_names"], self.sfreq, step_s=step_s)
+                      if keep_steps else None)
         self.reset()
 
     def reset(self):
         self.buffer = np.zeros((len(self.picks), self.win))
+        self.raw_buffer = np.zeros_like(self.buffer)   # S8, before the filter
+        self.last_proba = None
+        self.last_steps = None
+        self.steps_out = []        # S8: "etapes" messages not yet sent
+        if self.steps is not None:
+            self.steps.reset()
         self.n_seen = 0               # samples received so far
         self.next_decision = self.win  # sample count of the next decision
         self.t0 = None
@@ -112,11 +125,17 @@ class OnlineClassifier:
         """The signal jumps (new run in the player): forget the past samples
         so that no window mixes two runs. Markers and counters are kept."""
         self.buffer[:] = 0.0
+        self.raw_buffer[:] = 0.0
         self.filter.reset()
         self.decider.reset()
         self.next_decision = self.n_seen + self.win
 
     # -- markers (true class) ------------------------------------------------
+    def pop_steps(self):
+        """S8: the "etapes" messages produced since the last call."""
+        out, self.steps_out = self.steps_out, []
+        return out
+
     def push_marker(self, timestamp, label):#Elle traite trois types d'événement: 1. mémorise le timestamp du début du nouveau run.
         #2. enregistre le moment où le replay est terminé 3. convertit le marqueur en classe et on stocke son timestamp.
         """Class markers -> true class. Technical markers of the player:
@@ -174,13 +193,14 @@ class OnlineClassifier:
             return []
         if self.t0 is None:
             self.t0 = timestamps[0]
-        x = self.filter(samples[:, self.picks].T * self.scale)  # (n_picks, n), volts
+        x_raw = samples[:, self.picks].T * self.scale             # (n_picks, n), volts
+        x = self.filter(x_raw)
 
         messages, i = [], 0
         while i < x.shape[1]:
             # feed up to the next decision point
             n = min(x.shape[1] - i, self.next_decision - self.n_seen)
-            self._append(x[:, i:i + n])
+            self._append(x[:, i:i + n], x_raw[:, i:i + n] if self.keep_steps else None)
             i += n
             self.n_seen += n
             if self.n_seen == self.next_decision:
@@ -189,18 +209,24 @@ class OnlineClassifier:
         self.last_ts = timestamps[-1]
         return messages
 
-    def _append(self, x):#Mettre à jour le buffer EEG
+    def _append(self, x, x_raw=None):#Mettre à jour le buffer EEG
+        self.buffer = self._roll(self.buffer, x)
+        if x_raw is not None:
+            self.raw_buffer = self._roll(self.raw_buffer, x_raw)
+
+    def _roll(self, buf, x):
         n = x.shape[1]
         if n >= self.win:
-            self.buffer = x[:, -self.win:].copy()
-        else:
-            self.buffer = np.roll(self.buffer, -n, axis=1)
-            self.buffer[:, -n:] = x
+            return x[:, -self.win:].copy()
+        buf = np.roll(buf, -n, axis=1)
+        buf[:, -n:] = x
+        return buf
 
     def _decide(self, ts, t_arrival=None):#Effectuer la classification
         start = time.perf_counter()
         proba = self.model.predict_proba(self.buffer[None])[0]
         classe, confiance = self.decider.update(proba)
+        self.last_proba = proba
         end = time.perf_counter()
         self.proc_ms.append(1000 * (end - start))
         self.latency_ms.append(1000 * (end - (t_arrival or start)))
@@ -214,5 +240,10 @@ class OnlineClassifier:
             "vraie_classe": self.true_class(ts) or "",
             "t": t,
         }
+        if self.steps is not None:   # S8, outside the T12 timing
+            self.last_steps = self.steps(self.raw_buffer, self.buffer, proba,
+                                         self.decider, msg["numero"], t,
+                                         (classe, confiance))
+            self.steps_out.append(self.last_steps)
         self.numero += 1
         return msg

@@ -137,7 +137,10 @@ BCI2A_NOTCH = 50.0       # recorded in Austria (50 Hz mains)
 # ---------------------------------------------------------------------------
 ONLINE_WINDOW_S = 1.0    # sliding window length (s)
 ONLINE_STEP_S = 0.25     # one decision every 250 ms (4 per second)
-ONLINE_CLASSES = 5       # number of classes of the online model (2, 3 or 5)
+ONLINE_CLASSES = 3       # number of classes of the online model (2, 3 or 5)
+                         # S7 decision (scripts.choose_classes): 5 classes are
+                         # too weak online (decisions: balanced acc. 0.23 = 1.2 x chance)
+                         # -> priority rule of the cahier: repos + left + right
 ONLINE_THRESHOLD = 0.40  # below this probability the window counts as "repos"
                          # (chance = 0.20 with 5 classes) - tune in S6
 ONLINE_N_VOTE = 3        # majority vote over the last 3 windows
@@ -184,3 +187,69 @@ def online_model_name():
 
 def online_config_name():
     return CHOSEN_CONFIG or "B"
+
+
+# ---------------------------------------------------------------------------
+# S7 - Robustness (test T10)
+# ---------------------------------------------------------------------------
+# Artefacts are added to the signal BEFORE the 8-30 Hz filter, like in a real
+# recording. The saved epochs are already filtered; because the filter is
+# linear, filter(clean + artefact) = clean_filtered + filter(artefact), so
+# only the artefact is filtered (handmind/robustness.py).
+T10_MAX_DROP = 0.10           # accuracy loss allowed (10 points)
+T10_NOISE_SNR_DB = [20, 10, 5, 0]     # white noise levels tested (signal/noise, dB)
+T10_NOISE_NOMINAL_DB = 5      # level used for the T10 verdict
+T10_BLINK_UV = [100, 200]     # blink amplitude at Fp1/Fp2 (µV, typical 100-200)
+T10_BLINK_NOMINAL_UV = 150
+T10_BLINK_RATE_HZ = 0.25      # one blink every 4 s (adult at rest: 0.2-0.3 Hz)
+T10_BLINK_DURATION_S = 0.3
+T10_DROP_CHANNELS = ["C3", "Cz", "C4"]   # the most important electrodes
+T10_SUBJECTS = 20             # first train subjects (as S3/S4)
+
+# Blink attenuation from the eyes to the back of the head, by electrode row
+# (the blink is a frontal dipole, it fades with the distance to the eyes).
+BLINK_ROW_GAIN = {"Fp": 1.0, "AF": 0.6, "F": 0.3, "FT": 0.15, "FC": 0.15,
+                  "T": 0.08, "C": 0.08, "TP": 0.04, "CP": 0.04, "P": 0.02,
+                  "PO": 0.01, "O": 0.01, "I": 0.01}
+
+# ---------------------------------------------------------------------------
+# S7 - Short calibration of a new subject (test T9, part 2)
+# ---------------------------------------------------------------------------
+N_CALIB_TRIALS = 20           # trials of the new subject used for calibration
+N_CALIB_REPEATS = 5           # random draws of the 20 trials (variance)
+T9_MIN_LOSO = 0.60            # 2 classes without calibration
+T9_MIN_GAIN = 0.05            # calibration gain >= +5 points
+# Weight of the calibration trials when they are pooled with the other
+# subjects: the 20 trials together weigh as much as all the other subjects
+# together ("calib_weight = n_source / n_calib"). Fixed BEFORE looking at the
+# results, so the T9 number is not tuned on the test subjects.
+CALIB_SOURCE_SHARE = 1.0
+T9_PRIMARY_METHOD = "recentrage_pooled"   # method used for the T9 verdict
+
+# ---------------------------------------------------------------------------
+# S7 - 3 or 5 classes? (cahier, section 5 "règle de priorité")
+# ---------------------------------------------------------------------------
+# 5 classes are kept only if T7 passes (intra-subject, config B >= 40 %) AND
+# the online model is clearly above chance (balanced accuracy >= 1.5 x chance).
+T7_MIN_ACC = 0.40
+ONLINE_MIN_RATIO_TO_CHANCE = 1.5
+
+# ---------------------------------------------------------------------------
+# S8 - "Du signal au mouvement" view (steps of one window)
+# ---------------------------------------------------------------------------
+STEPS_CHANNELS = ["C3", "Cz", "C4"]       # electrodes shown in the view
+STEPS_BANDS = {"mu": (8.0, 12.0), "beta": (13.0, 30.0)}
+STEPS_BASELINE_S = 10.0       # moving average used as the "reference" power
+STEPS_EVERY = 1               # one "etapes" message every N decisions
+
+# ---------------------------------------------------------------------------
+# S8 - EEGNet (optional, needs PyTorch)
+# ---------------------------------------------------------------------------
+EEGNET_EPOCHS = 150
+EEGNET_BATCH = 16
+EEGNET_LR = 1e-3
+
+# ---------------------------------------------------------------------------
+# S9 - Final evaluation on the 10 demo subjects
+# ---------------------------------------------------------------------------
+N_FINAL_TRAIN_SUBJECTS = 20   # train subjects pooled for the inter-subject model

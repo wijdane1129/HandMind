@@ -99,26 +99,46 @@ def causal_windows(data, sfreq, events, classes,
     return np.asarray(X, dtype=np.float32), np.asarray(y)
 
 
-def online_dataset(subjects, config_name, classes):
-    """Pool the online windows of several subjects (needs data/raw)."""
+def causal_recording(subject, config_name):
+    """S7: one subject's continuous recording, causally filtered, + events.
+
+    Returns (data, events, raw) or None if the sampling rate is wrong.
+    events[:, 0] are sample indices in `data`.
+    """
     from handmind.data import get_events, load_physionet_raw
     from handmind.online.filters import filter_causal
 
-    channels = get_channels(config_name)
-    Xs, ys = [], []
+    raw = load_physionet_raw(subject)
+    if raw.info["sfreq"] != config.SFREQ:
+        print(f"  S{subject:03d}: skipped (sfreq={raw.info['sfreq']})")
+        return None
+    data = filter_causal(raw.get_data(picks=get_channels(config_name)),
+                         raw.info["sfreq"])
+    events, _ = get_events(raw)
+    events[:, 0] -= raw.first_samp       # -> index in `data`
+    return data, events, raw
+
+
+def online_windows_per_subject(subjects, config_name, classes):
+    """S7: [(subject, X, y)], the online windows of each subject separately
+    (the calibration needs to know which subject each window comes from)."""
+    out = []
     for s in subjects:
-        raw = load_physionet_raw(s)
-        if raw.info["sfreq"] != config.SFREQ:
-            print(f"  S{s:03d}: skipped (sfreq={raw.info['sfreq']})")
+        rec = causal_recording(s, config_name)
+        if rec is None:
             continue
-        data = filter_causal(raw.get_data(picks=channels), raw.info["sfreq"])
-        events, _ = get_events(raw)
-        events[:, 0] -= raw.first_samp       # -> index in `data`
-        X, y = causal_windows(data, raw.info["sfreq"], events, classes)
+        data, events, _ = rec
+        X, y = causal_windows(data, config.SFREQ, events, classes)
         print(f"  S{s:03d}: {len(y)} windows")
-        Xs.append(X)
-        ys.append(y)
-    return np.concatenate(Xs), np.concatenate(ys), channels
+        out.append((s, X, y))
+    return out
+
+
+def online_dataset(subjects, config_name, classes):
+    """Pool the online windows of several subjects (needs data/raw)."""
+    per = online_windows_per_subject(subjects, config_name, classes)
+    return (np.concatenate([X for _, X, _ in per]),
+            np.concatenate([y for _, _, y in per]), get_channels(config_name))
 
 
 def train_online(subjects, model_name, config_name, n_classes):

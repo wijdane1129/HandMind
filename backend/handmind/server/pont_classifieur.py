@@ -10,6 +10,9 @@ du classifieur factice. Même port, mêmes deux types de messages
                une toutes les 250 ms (ou seulement aux changements, --envoi changement)
                t = heure Unix du DERNIER échantillon de la fenêtre classifiée
   état       : {"type": "etat", "flux": true/false, "t"} toutes les 0,5 s
+  étapes (S8, option --etapes) : {"type": "etapes", ...} une par décision,
+               les étapes de la fenêtre pour la vue « du signal au mouvement »
+               (docs/S8_ETAPES.md, proposition de protocole v1.3)
 
 Différences avec le classifieur factice :
 - la prédiction ne part plus du marqueur : elle vient du signal EEG (fenêtre
@@ -74,7 +77,8 @@ class Seance:
         self.source = source
         self.clf = OnlineClassifier(bundle, source.ch_names, source.sfreq,
                                     threshold=args.threshold, n_vote=args.vote,
-                                    scale=source.scale, to_t=source.to_unix)
+                                    scale=source.scale, to_t=source.to_unix,
+                                    keep_steps=getattr(args, "etapes", False))
         self.args = args
         self.messages = []
         self.derniere_classe = None
@@ -99,7 +103,12 @@ class Seance:
             return []
         self.dernier_eeg = time.time()
         sortie = []
-        for msg in self.clf.push(samples, ts):
+        nouveaux = self.clf.push(samples, ts)
+        etapes = {e["numero"]: e for e in self.clf.pop_steps()}
+        for msg in nouveaux:
+            e = etapes.get(msg["numero"])
+            if e is not None and msg["numero"] % max(1, getattr(self.args, "etapes_tous", 1)) == 0:
+                sortie.append(e)     # S8: the steps first, then the decision
             self.messages.append(msg)
             if self.writer:
                 self.writer.writerow([msg["numero"], msg["t"], msg["classe"],
@@ -165,6 +174,8 @@ async def boucle(bundle, args):
         if seance is not None:
             for msg in seance.tour():
                 envoyer(msg)
+                if msg.get("type") == "etapes":
+                    continue
                 if not args.silencieux:
                     signe = "OK " if msg["classe"] == msg["vraie_classe"] else "FAUX"
                     print(f"[{signe}] n°{msg['numero']} prédite={msg['classe']} "
@@ -216,6 +227,11 @@ def lire_arguments(argv=None):
     p.add_argument("--une-seance", action="store_true",
                    help="s'arrêter à la fin de la première lecture")
     p.add_argument("--silencieux", action="store_true")
+    p.add_argument("--etapes", action="store_true",
+                   help="S8 : envoyer aussi les étapes de chaque fenêtre "
+                        "(vue « du signal au mouvement »)")
+    p.add_argument("--etapes-tous", type=int, default=config.STEPS_EVERY,
+                   help="une étape toutes les N décisions (défaut 1 = toutes)")
     return p.parse_args(argv)
 
 

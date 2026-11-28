@@ -149,15 +149,26 @@ MODELS = {
 }
 
 
+def _make_eegnet(n_channels, sfreq=config.SFREQ, **kw):
+    from .eegnet import make_eegnet   # imports PyTorch only if asked
+    return make_eegnet(n_channels, sfreq=sfreq, **kw)
+
+
+# S8 - optional models: never in the default runs (EEGNet needs PyTorch and
+# is ~100x slower), only when asked by name (--models eegnet).
+OPTIONAL_MODELS = {"eegnet": _make_eegnet}
+ALL_MODELS = {**MODELS, **OPTIONAL_MODELS}
+
+
 def make_model(name, n_channels, sfreq=config.SFREQ):
     """Build a fresh, unfitted model by name.
 
-    sfreq only matters for fbcsp_svm (160 Hz PhysioNet, 250 Hz BCI IV 2a).
+    sfreq only matters for fbcsp_svm and eegnet (160 Hz PhysioNet, 250 Hz BCI IV 2a).
     """
     try:
-        factory = MODELS[name]
+        factory = ALL_MODELS[name]
     except KeyError:
         raise ValueError(
-            f"Unknown model {name!r}, expected one of {list(MODELS)}"
+            f"Unknown model {name!r}, expected one of {list(ALL_MODELS)}"
         ) from None
     return factory(n_channels=n_channels, sfreq=sfreq)

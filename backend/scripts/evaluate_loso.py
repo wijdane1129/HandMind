@@ -31,7 +31,7 @@ import pandas as pd  # noqa: E402
 
 from handmind import config  # noqa: E402
 from handmind.evaluation import loso  # noqa: E402 #LOSO : Effectuer l'évaluation Leave-One-Subject-Out.Can our model recognize motor imagery from a person it has never seen before?
-from handmind.models import MODELS, make_model  # noqa: E402
+from handmind.models import ALL_MODELS, MODELS, make_model  # noqa: E402
 from handmind.preprocessing import load_epochs  # noqa: E402
 from scripts.evaluate import default_subjects, ensure_epochs  # noqa: E402
 
@@ -83,7 +83,7 @@ def main():
     parser.add_argument("--classes", type=int, choices=sorted(config.CLASS_SETS),
                         default=2)
     parser.add_argument("--configs", nargs="+", default=["B"])
-    parser.add_argument("--models", nargs="+", choices=list(MODELS),
+    parser.add_argument("--models", nargs="+", choices=list(ALL_MODELS),
                         default=list(MODELS))
     parser.add_argument("--no-balance", action="store_true")
     args = parser.parse_args()

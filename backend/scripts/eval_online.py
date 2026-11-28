@@ -56,16 +56,20 @@ def _scored(t_end, cues, sfreq, window_s=config.ONLINE_WINDOW_S,
 
 def evaluate_recording(bundle, data, sfreq, ch_names, cues,
                        threshold=config.ONLINE_THRESHOLD,
-                       n_vote=config.ONLINE_N_VOTE):
+                       n_vote=config.ONLINE_N_VOTE, skip_before=0.0):
     """Offline vs online on one continuous recording.
 
     data : (n_channels, n_times) in volts, channels named `ch_names`.
     cues : [(onset_s, class_name)] - all class markers of the recording.
+    skip_before : S7 - seconds at the start of the recording NOT scored
+        (the calibration trials of a calibrated model). The whole recording
+        is still replayed, only the scoring starts later.
     Returns a dict of scores + the list of latencies (ms).
     """
     # models trained before S6 call class 4 "pieds"
     classes = [config.CLASS_ALIASES.get(c, c) for c in bundle["classes"]]
-    cues = [(float(t), c) for t, c in cues if c in classes]
+    all_cues = [(float(t), c) for t, c in cues if c in classes]
+    cues = [(t, c) for t, c in all_cues if t >= skip_before]
 
     # --- offline: same model, windows cut from the causally filtered signal
     picks = [list(ch_names).index(c) for c in bundle["ch_names"]]
@@ -80,7 +84,7 @@ def evaluate_recording(bundle, data, sfreq, ch_names, cues,
     # --- online: replay chunk by chunk
     clf = OnlineClassifier(bundle, ch_names, sfreq, threshold=threshold,
                            n_vote=n_vote)
-    src = ReplaySource(data, sfreq, ch_names, cues, speed=0)
+    src = ReplaySource(data, sfreq, ch_names, all_cues, speed=0)
     msgs = []
     for samples, ts, mk in src:
         for t, lab in mk:
@@ -120,6 +124,10 @@ def evaluate_recording(bundle, data, sfreq, ch_names, cues,
 
 
 def evaluate_subject(bundle, subject, **kwargs):
+    if bundle.get("calibrated_subject") not in (None, subject):
+        raise ValueError(f"model calibrated for S{bundle['calibrated_subject']:03d}, "
+                         f"not S{subject:03d}")
+    kwargs.setdefault("skip_before", bundle.get("calib_end_s", 0.0))
     from handmind.data import load_physionet_raw
     raw = load_physionet_raw(subject)
     eeg = raw.copy().pick("eeg")
@@ -138,8 +146,9 @@ def latency_summary(lat):
 
 
 def write_reports(df, lat, bundle, args):
+    name = getattr(args, "name", "s6") or "s6"
     config.RESULTS_DIR.mkdir(parents=True, exist_ok=True)
-    df.to_csv(config.RESULTS_DIR / "s6_t15.csv", index=False)
+    df.to_csv(config.RESULTS_DIR / f"{name}_t15.csv", index=False)
     k = len(bundle["classes"])
     mean = df[["offline", "online_raw", "online_decision", "gap"]].mean()
     lines = [
@@ -185,11 +194,11 @@ def write_reports(df, lat, bundle, args):
               "(ce que joue l'avatar).",
               "- Les sujets de démo ne sont jamais vus à l'entraînement : "
               "c'est une précision **inter-sujets** (sans calibration, voir S7)."]
-    (config.RESULTS_DIR / "s6_t15.md").write_text("\n".join(lines) + "\n",
-                                                   encoding="utf-8")
+    (config.RESULTS_DIR / f"{name}_t15.md").write_text("\n".join(lines) + "\n",
+                                                        encoding="utf-8")
 
     s = latency_summary(lat)
-    (config.RESULTS_DIR / "s6_t12.md").write_text("\n".join([
+    (config.RESULTS_DIR / f"{name}_t12.md").write_text("\n".join([
         "# S6 - T12 : temps de traitement (fenêtre reçue -> décision)",
         "",
         f"{s['n']} décisions sur {len(df)} sujets, modèle `{bundle['model_name']}` "
@@ -209,14 +218,16 @@ def write_reports(df, lat, bundle, args):
     ]) + "\n", encoding="utf-8")
 
 
-def main():
+def main(argv=None):
     parser = argparse.ArgumentParser()
     parser.add_argument("--subjects", type=int, nargs="+", default=None)
     parser.add_argument("--all", action="store_true", help="the 10 demo subjects")
     parser.add_argument("--model-file", default=None)
     parser.add_argument("--threshold", type=float, default=config.ONLINE_THRESHOLD)
     parser.add_argument("--vote", type=int, default=config.ONLINE_N_VOTE)
-    args = parser.parse_args()
+    parser.add_argument("--name", default="s6",
+                        help="prefix of the reports (S9: --name s9)")
+    args = parser.parse_args(argv)
 
     if args.subjects is None:
         from handmind.split import demo_subjects
@@ -249,7 +260,8 @@ def main():
     s = latency_summary(lat)
     print(f"T12: median {s['median_ms']:.1f} ms, p95 {s['p95_ms']:.1f} ms "
           f"-> {'OK' if s['t12_ok'] else 'FAIL'}")
-    print(f"-> {config.RESULTS_DIR / 's6_t15.md'} and s6_t12.md")
+    print(f"-> {config.RESULTS_DIR / (args.name + '_t15.md')} and {args.name}_t12.md")
+    return df, lat
 
 
 if __name__ == "__main__":

@@ -5,6 +5,8 @@ __pycache__/
 *.joblib
 # S6: the online model is small (a few kB) and B needs it to run the real bridge
 !models/online_*.joblib
+# S7: calibrated models of the demo subjects (a few kB each), B runs the calibrated demo
+!models/calib_*.joblib
 
 # Données (trop lourdes pour Git)
 data/*
@@ -18,3 +20,6 @@ data/*
 
 # Éditeur
 .vscode/
+
+# pytest temp folder (pytest.ini --basetemp)
+.pytest_tmp/

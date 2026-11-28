@@ -55,8 +55,9 @@ def test_csp_components_clipped_for_3_channels():
 
 
 def test_unknown_model():
+    # S8: "eegnet" exists now (optional model), use a name that never will
     with pytest.raises(ValueError):
-        make_model("eegnet", 3)
+        make_model("modele_inconnu", 3)
 
 
 # ---------------------------------------------------------------------------
