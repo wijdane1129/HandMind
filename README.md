@@ -4,7 +4,7 @@
 
 ### Imagine a movement. Watch an avatar perform it.
 
-**A real-time Brain–Computer Interface that decodes *imagined* hand and foot movements from EEG and drives a 3D avatar — end to end, from raw brain signal to animation in under 50 ms of compute.**
+**A real-time Brain–Computer Interface that decodes *imagined* hand and foot movements from EEG and drives a 3D avatar | end to end, from raw brain signal to animation in under 50 ms of compute.**
 
 ![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)
 ![MNE](https://img.shields.io/badge/MNE-EEG-1f6feb)
