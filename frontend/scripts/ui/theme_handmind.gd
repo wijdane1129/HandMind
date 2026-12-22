@@ -67,4 +67,10 @@ static func creer() -> Theme:
 	t.set_stylebox("background", "ProgressBar", boite(BORDURE, Color.TRANSPARENT, 4, 0, 0))
 	t.set_stylebox("fill", "ProgressBar", boite(CYAN, Color.TRANSPARENT, 4, 0, 0))
 
+	# Menus déroulants (OptionButton)
+	t.set_stylebox("panel", "PopupMenu", boite(PANNEAU, BORDURE, 8, 6, 6))
+	t.set_stylebox("hover", "PopupMenu", boite(Color("1a2d4d"), Color.TRANSPARENT, 6, 8, 4))
+	t.set_color("font_color", "PopupMenu", TEXTE)
+	t.set_color("font_hover_color", "PopupMenu", Color.WHITE)
+
 	return t

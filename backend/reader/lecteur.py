@@ -13,9 +13,17 @@ Exemples :
   python lecteur.py --sujet 3 --runs 4 8 12 --boucle
   python lecteur.py --sujet 1 --runs 4 --vitesse 5
   python lecteur.py --synthetique --boucle --duree 610     # sans telechargement
+
+Avec --commandes, le lecteur ecoute des ordres sur l'entree standard (une ligne
+par ordre), par exemple envoyes par le pont WebSocket :
+  pause        fige la diffusion
+  play         reprend, sans saut dans le signal
+  speed 5      change la vitesse (0.1 a 10)
+  stop         arrete proprement (marqueur FIN envoye)
 """
 import argparse
 import sys
+import threading
 import time
 
 import numpy as np
@@ -150,20 +158,62 @@ def creer_flux(noms_canaux, sujet, runs, en_volts):
 
 
 # --------------------------------------------------------------------------
-# 4. Boucle de diffusion
+# 4. Commandes (pause, reprise, vitesse, arret)
+# --------------------------------------------------------------------------
+class Controle:
+    """Etat partage entre la boucle de diffusion et l'ecoute des commandes."""
+
+    def __init__(self, vitesse=1.0):
+        self.vitesse = vitesse
+        self.pause = False
+        self.stop = False
+
+
+def ecouter_commandes(controle):
+    """Lit des ordres ligne par ligne sur l'entree standard : pause, play, speed N, stop."""
+    for ligne in sys.stdin:
+        mots = ligne.split()
+        if not mots:
+            continue
+        ordre = mots[0].lower()
+        if ordre == "pause":
+            controle.pause = True
+        elif ordre == "play":
+            controle.pause = False
+        elif ordre == "speed" and len(mots) > 1:
+            try:
+                v = float(mots[1])
+            except ValueError:
+                continue
+            if 0.1 <= v <= 10:
+                controle.vitesse = v
+        elif ordre == "stop":
+            controle.stop = True
+    # entree fermee (le programme parent a disparu) : on s'arrete
+    controle.stop = True
+
+
+# --------------------------------------------------------------------------
+# 5. Boucle de diffusion
 # --------------------------------------------------------------------------
 def diffuser(signal, marqueurs, outlet_eeg, outlet_marq, vitesse=1.0,
-             boucle=False, duree=0.0):
+             boucle=False, duree=0.0, controle=None):
     """Diffuse le signal a la bonne cadence, sans derive.
 
-    Chaque echantillon g a un instant theorique t0 + g/rate. A chaque tour on
-    envoie tous les echantillons "dus" : un retard est donc rattrape tout seul
-    (pas d'accumulation, meme si sleep() est imprecis sous Windows).
+    Chaque echantillon g a un instant theorique ref + (g - g_ref)/rate. A chaque
+    tour on envoie tous les echantillons "dus" : un retard est donc rattrape tout
+    seul (pas d'accumulation, meme si sleep() est imprecis sous Windows).
     Les horodatages LSL sont les instants theoriques (comme une horloge de
     casque), donc un echantillon perdu cote recepteur se voit comme un trou.
+
+    La reference (perf_ref, lsl_ref, g_ref) est recalee a chaque reprise apres une
+    pause et a chaque changement de vitesse : le signal continue exactement la ou
+    il s'etait arrete, sans saut ni rattrapage.
     """
     n = len(signal)
-    rate = SFREQ * vitesse
+    controle = controle or Controle(vitesse)
+    vitesse_courante = controle.vitesse
+    rate = SFREQ * vitesse_courante
 
     limite = None  # nombre total d'echantillons a envoyer (None = infini)
     if duree > 0:
@@ -172,19 +222,46 @@ def diffuser(signal, marqueurs, outlet_eeg, outlet_marq, vitesse=1.0,
         limite = n if limite is None else min(limite, n)
 
     perf0 = time.perf_counter()
-    lsl0 = local_clock()
+    perf_ref = perf0
+    lsl_ref = local_clock()
+    g_ref = 0
     envoyes = 0
+    en_pause = False
     prochain_affichage = 10.0
     print(f"Diffusion : {n} echantillons ({n / SFREQ:.0f} s), vitesse x{vitesse}"
           f"{', en boucle' if boucle else ''}. Ctrl+C pour arreter.", flush=True)
 
     try:
         while limite is None or envoyes < limite:
-            du = int((time.perf_counter() - perf0) * rate) + 1
+            if controle.stop:
+                break
+
+            # pause : rien n'est envoye
+            if controle.pause:
+                if not en_pause:
+                    en_pause = True
+                    print("Pause.", flush=True)
+                time.sleep(0.02)
+                continue
+
+            # reprise ou changement de vitesse : nouvelle reference
+            if en_pause or controle.vitesse != vitesse_courante:
+                if en_pause:
+                    print("Reprise.", flush=True)
+                if controle.vitesse != vitesse_courante:
+                    print(f"Vitesse x{controle.vitesse}", flush=True)
+                en_pause = False
+                vitesse_courante = controle.vitesse
+                rate = SFREQ * vitesse_courante
+                perf_ref = time.perf_counter()
+                lsl_ref = local_clock()
+                g_ref = envoyes
+
+            du = g_ref + int((time.perf_counter() - perf_ref) * rate) + 1
             cible = du if limite is None else min(du, limite)
             for g in range(envoyes, cible):
                 p = g % n
-                ts = lsl0 + g / rate
+                ts = lsl_ref + (g - g_ref) / rate
                 for m in marqueurs.get(p, []):
                     outlet_marq.push_sample([m], ts)
                 outlet_eeg.push_sample(signal[p].tolist(), ts)
@@ -196,20 +273,21 @@ def diffuser(signal, marqueurs, outlet_eeg, outlet_marq, vitesse=1.0,
                       flush=True)
                 prochain_affichage += 10.0
 
-            reste = perf0 + envoyes / rate - time.perf_counter()
+            reste = perf_ref + (envoyes - g_ref) / rate - time.perf_counter()
             if reste > 0:
                 time.sleep(min(reste, 0.005))
     except KeyboardInterrupt:
         print("\nArret demande.")
 
-    outlet_marq.push_sample([f"FIN:{envoyes}"], lsl0 + envoyes / rate)
+    ts_fin = local_clock() if en_pause else lsl_ref + (envoyes - g_ref) / rate
+    outlet_marq.push_sample([f"FIN:{envoyes}"], ts_fin)
     time.sleep(0.5)  # laisse le temps aux recepteurs de lire le dernier marqueur
-    print(f"Termine : {envoyes} echantillons envoyes au total.")
+    print(f"Termine : {envoyes} echantillons envoyes au total.", flush=True)
     return envoyes
 
 
 # --------------------------------------------------------------------------
-# 5. Programme principal
+# 6. Programme principal
 # --------------------------------------------------------------------------
 def lire_arguments(argv=None):
     p = argparse.ArgumentParser(description="HandMind - lecteur de dataset (LSL)")
@@ -227,6 +305,9 @@ def lire_arguments(argv=None):
                    help="attendre qu'un recepteur se connecte avant de demarrer")
     p.add_argument("--synthetique", action="store_true",
                    help="bruit au lieu de PhysioNet (test sans telechargement)")
+    p.add_argument("--commandes", action="store_true",
+                   help="ecouter des ordres sur l'entree standard : "
+                        "pause, play, speed N, stop")
     args = p.parse_args(argv)
     for r in args.runs:
         if r not in RUNS_VALIDES:
@@ -238,6 +319,11 @@ def lire_arguments(argv=None):
 
 def main():
     args = lire_arguments()
+    controle = Controle(args.vitesse)
+    if args.commandes:
+        threading.Thread(target=ecouter_commandes, args=(controle,),
+                         daemon=True).start()
+
     signal, noms, marqueurs = construire_timeline(
         args.sujet, args.runs, args.synthetique, args.volts)
     outlet_eeg, outlet_marq = creer_flux(noms, args.sujet, args.runs, args.volts)
@@ -245,12 +331,17 @@ def main():
 
     if args.attendre:
         print("En attente d'un recepteur...", flush=True)
-        if not outlet_eeg.wait_for_consumers(120):
-            print("Aucun recepteur apres 120 s, abandon.")
-            sys.exit(1)
+        debut_attente = time.time()
+        while not outlet_eeg.wait_for_consumers(1.0):
+            if controle.stop:
+                print("Arret demande pendant l'attente.", flush=True)
+                sys.exit(0)
+            if time.time() - debut_attente > 120:
+                print("Aucun recepteur apres 120 s, abandon.")
+                sys.exit(1)
 
     diffuser(signal, marqueurs, outlet_eeg, outlet_marq,
-             args.vitesse, args.boucle, args.duree)
+             args.vitesse, args.boucle, args.duree, controle)
 
 
 if __name__ == "__main__":
