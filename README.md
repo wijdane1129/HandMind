@@ -14,7 +14,7 @@
 ![Godot](https://img.shields.io/badge/Godot-4.7-478CBF?logo=godotengine&logoColor=white)
 ![LSL](https://img.shields.io/badge/Lab%20Streaming%20Layer-real--time-2ea44f)
 ![WebSocket](https://img.shields.io/badge/WebSocket-JSON%20protocol-555)
-![Tests](https://img.shields.io/badge/tests-107%20pytest-brightgreen)
+![Tests](https://img.shields.io/badge/tests-153%20pytest-brightgreen)
 
 <br>
 
@@ -114,7 +114,7 @@ Chance is 33 %. **Riemannian + 64 channels beats chance significantly for 18 of 
 
 | Test | Metric | Result | Target |
 |---|---|---|---|
-| **T12**: processing latency (29 686 decisions, 10 subjects) | median / p95 | **2.5 ms / 6.0 ms** | < 200 / < 300 ms ✅ |
+| **T12**: processing latency (29 686 decisions, 10 subjects) | median / p95 | **2.0 ms / 2.3 ms** | < 200 / < 300 ms ✅ |
 | **T13**: backend → avatar latency | median / p95 | **17.6 ms / 29.6 ms** | ✅ |
 | **T14**: protocol consistency | 100 messages → 100 correct animations | **100 / 100** | ✅ |
 | **T15**: online vs. offline accuracy gap | mean over 10 unseen subjects | **0.9 pts** | ≤ 5 pts ✅ |
@@ -124,7 +124,7 @@ Chance is 33 %. **Riemannian + 64 channels beats chance significantly for 18 of 
   <img src="docs/figures/s4_3classes_confusion.png" width="49%" alt="3-class confusion matrix">
 </p>
 
-> **Honest note:** decoding works across subjects *without* calibration (LOSO ≈ 58 % for 2 classes), but it varies a lot from person to person. That is the well-known **BCI inter-subject variability problem**, and the reason HandMind adds a short calibration step (below).
+> **Honest note:** decoding works across subjects *without* calibration (LOSO ≈ 61 % for 2 classes over 95 subjects, ≈ 66 % with calibration), but it varies a lot from person to person. That is the well-known **BCI inter-subject variability problem**, and the reason HandMind adds a short calibration step (below).
 
 ---
 
@@ -182,7 +182,7 @@ With `--etapes`, the bridge streams every intermediate stage for each decision: 
 <details>
 <summary><b>Engineering & testing</b></summary>
 
-- **107 pytest tests** across data loading, preprocessing, models, the online pipeline, calibration, robustness and the decision logic
+- **153 pytest tests** across data loading, preprocessing, models, the online pipeline, calibration, robustness and the decision logic
 - A formal **test plan (T1–T15)** with an auto-generated test report (`scripts/test_report.py`)
 - All parameters (bands, windows, channel sets, subjects) live in one place: [`backend/handmind/config.py`](backend/handmind/config.py)
 - A reproducible subject split (`data/splits.json`, seed 42). The scripts refuse to run if a demo subject leaks into training.
