@@ -61,7 +61,7 @@ class ReplaySource:#relire un enregistrement EEG qui existe déjà.
                     wait = start + (ts[-1] + 1 / self.sfreq) / self.speed - time.perf_counter()
                     if wait > 0:
                         time.sleep(wait)
-                yield self.data[:, i:j].T, ts, new
+                yield self.data[:, i:j].T, ts, new#yield renvoie une valeur et suspend temporairement la fonction. Elle pourra reprendre exactement là où elle s'est arrêtée.
             if not self.loop:
                 return
             offset += n_times / self.sfreq
@@ -88,7 +88,8 @@ class LSLSource:
             raise RuntimeError(
                 f"No LSL stream {eeg_name!r} (type {eeg_type!r}) found. Is the "
                 "dataset player running? (or use --replay SUBJECT)")
-        self.inlet = pylsl.StreamInlet(eeg[0], max_buflen=10)
+        self.inlet = pylsl.StreamInlet(eeg[0], max_buflen=10)#StreamInlet : celui qui reçoit les données.
+        #Le buffer permet de conserver temporairement les données reçues avant qu'elles soient récupérées par le backend.
         info = self.inlet.info()
         self.sfreq = info.nominal_srate()
         self.ch_names = self._channel_names(info)
@@ -107,7 +108,7 @@ class LSLSource:
         found = self._pylsl.resolve_byprop("name", name, 1, timeout)
         return found or self._pylsl.resolve_byprop("type", stype, 1, 1.0)
 
-    def _sync_clock(self):
+    def _sync_clock(self):#Synchronisation des horloges car lsl a sa propre horloge et python(backend) a l'horloge en unix.
         """LSL clock -> Unix clock (+ correction if the player runs elsewhere)."""
         try:
             corr = self.inlet.time_correction(1.0)

@@ -27,15 +27,15 @@ Lancement (3 terminaux, depuis backend/) :
     python -m handmind.server.pont_classifieur
     (puis la scène Godot)
 """
-import argparse
-import asyncio
+import argparse#écupérer les paramètres donnés au programme depuis le terminal.
+import asyncio#gérer plusieurs opérations de manière asynchrone.
 import csv
 import json
 import time
-from collections import Counter
+from collections import Counter#compter le nombre d'occurrences de chaque élément dans une séquence.
 from pathlib import Path
 
-import joblib
+import joblib#permet de sauvegarder et de recharger des objets Python. 
 import numpy as np
 import websockets
 
@@ -45,8 +45,8 @@ from handmind.online.sources import LSLSource
 
 CLIENTS = set()
 
-
-async def handler(ws, *_):
+# ce fichier sert à preparer et transmettre les messages json via websocket
+async def handler(ws, *_):#gérer les connexions WebSocket
     CLIENTS.add(ws)
     print(f"Client connecté ({len(CLIENTS)} au total)")
     try:
@@ -58,10 +58,10 @@ async def handler(ws, *_):
 
 def envoyer(message):
     if CLIENTS:
-        websockets.broadcast(CLIENTS, json.dumps(message, ensure_ascii=False))
+        websockets.broadcast(CLIENTS, json.dumps(message, ensure_ascii=False))#dumps transforme un objet Python en chaîne JSON.
 
 
-def chemin_modele(path=None):
+def chemin_modele(path=None):#retrouver le modèle entraîné
     from scripts.train import online_model_path
     p = Path(path) if path else online_model_path()
     if not p.exists():
@@ -92,7 +92,7 @@ class Seance:
             self.writer.writerow(["numero", "t", "classe", "confiance",
                                   "vraie_classe", "latence_ms"])
 
-    def tour(self):
+    def tour(self):#récupérer et traiter les données EEG
         """Une lecture non bloquante du flux. Renvoie les messages produits."""
         samples, ts, marqueurs = self.source.pull(timeout=0.0)
         for t, label in marqueurs:
@@ -107,7 +107,7 @@ class Seance:
         etapes = {e["numero"]: e for e in self.clf.pop_steps()}
         for msg in nouveaux:
             e = etapes.get(msg["numero"])
-            if e is not None and msg["numero"] % max(1, getattr(self.args, "etapes_tous", 1)) == 0:
+            if e is not None and msg["numero"] % max(1, getattr(self.args, "etapes_tous", 1)) == 0:#getattr: permet de récupérer un attribut d'un objet.
                 sortie.append(e)     # S8: the steps first, then the decision
             self.messages.append(msg)
             if self.writer:
@@ -120,10 +120,10 @@ class Seance:
             sortie.append(msg)
         return sortie
 
-    def terminee(self, attente_max):
+    def terminee(self, attente_max):#savoir si la séance est terminée
         """FIN reçu, lecteur arrêté (plus d'EEG), ou flux mort dès le départ
         (on a retrouvé le flux d'un lecteur en train de se fermer)."""
-        maintenant = time.time()
+        maintenant = time.time()#écupère le timestamp actuel.
         if self.clf.ended:
             return True
         if self.dernier_eeg:
@@ -160,7 +160,7 @@ async def boucle(bundle, args):
         # 1) connexion au lecteur (dans un thread : la recherche LSL bloque)
         if seance is None:
             try:
-                source = await asyncio.to_thread(LSLSource, timeout=1.0)
+                source = await asyncio.to_thread(LSLSource, timeout=1.0)#asyncio.to_thread() exécute donc cette opération dans un thread séparé.
                 seance = Seance(source, bundle, args)
                 print("Lecteur trouvé, classifieur prêt "
                       f"(modèle {bundle['model_name']}, config {bundle['config']}, "

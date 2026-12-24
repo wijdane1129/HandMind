@@ -87,7 +87,7 @@ class Run:
                                   msg["vraie_classe"],
                                   round(self.clf.proc_ms[-1], 2)])
 
-    async def broadcast(self, msg):
+    async def broadcast(self, msg):# envoyer le message à tous les clients connectés via WebSocket
         text = json.dumps(msg, ensure_ascii=False)
         for ws in list(self.clients):
             try:
