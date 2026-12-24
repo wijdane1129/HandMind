@@ -59,3 +59,22 @@ Avec les figures S7 (`s7_t10.png`, `s7_t9_2classes.png`) et S8
 - L'écart intra → calibré montre combien les 20 essais de calibration (~2 min) récupèrent.
 - En ligne, citer la **précision équilibrée** : « repos » représente la majorité des
   fenêtres, une précision simple serait trompeuse (voir `s6_t15`).
+
+## 5. Résultats (24/12/2026, Riemann, config B, 10 sujets de démo)
+
+| Protocole | 2 classes (hasard 0,50) | 3 classes (hasard 0,33) |
+|---|---|---|
+| intra | 0,565 | 0,495 |
+| inter (sans calibration) | 0,594 | 0,429 |
+| calibré (20 essais) | 0,619 | 0,449 |
+| en ligne, décision, sans calibration* | n/a | 0,421 |
+| en ligne, décision, calibré* | n/a | 0,431 |
+
+\* Précision équilibrée, mesurée après la fin de la calibration.
+
+- La précision est **très variable selon la personne** : S072 atteint 0,95 en intra
+  2 classes, la plupart des autres sont proches du hasard. S072 est donc le sujet le plus
+  lisible pour la démo, mais il n'est pas représentatif ; le dire à la soutenance.
+- En ligne, la calibration n'apporte presque rien en 3 classes (+0,5 point en brut).
+- Avec 10 sujets et ~45 essais chacun, les écarts de quelques points entre modèles ou
+  configurations ne sont pas significatifs.

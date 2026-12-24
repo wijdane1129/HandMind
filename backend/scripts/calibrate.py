@@ -194,7 +194,7 @@ def write_markdown(df, args, path):
     k = args.classes
     has_base = "sans_calibration_online_raw_bal" in df
     lines = [f"# S7 - Calibration en ligne des sujets de démo ({k} classes)", "",
-             f"{args.n_calib} premiers essais de chaque sujet de démo = calibration ; "
+             f"{args.n_calib // k * k} premiers essais de chaque sujet de démo = calibration ; "
              "la précision est mesurée **uniquement après** la fin de la calibration, "
              "sur l'enregistrement rejoué morceau par morceau (comme le pont). "
              f"Précision équilibrée, hasard = {1 / k:.2f}.", "",

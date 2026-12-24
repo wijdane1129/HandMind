@@ -46,8 +46,8 @@ python -m scripts.eval_online --all      # les 10 sujets de démo (S9)
 
 | Test | Résultat | Date |
 |---|---|---|
-| T15 (3 sujets de démo) | à remplir avec `s6_t15.md` | |
-| T12 | à remplir avec `s6_t12.md` | |
+| T15 (10 sujets de démo, 3 classes) | écart moyen 0,9 pt, max 2,1 pts : OK (`s9_t15.md`) | 24/12/2026 |
+| T12 | médiane 2,0 ms, p95 2,3 ms : OK (`s9_t12.md`) | 24/12/2026 |
 
 ## 3. Problèmes de format corrigés
 

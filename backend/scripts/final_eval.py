@@ -43,7 +43,7 @@ import pandas as pd  # noqa: E402
 from sklearn.metrics import accuracy_score, cohen_kappa_score  # noqa: E402
 
 from handmind import config  # noqa: E402
-from handmind.calibration import calib_split, fit_method  # noqa: E402
+from handmind.calibration import calib_split, covariances, fit_method  # noqa: E402
 from handmind.evaluation import balance_classes, chance_level, evaluate_subject  # noqa: E402
 from handmind.models import ALL_MODELS, MODELS, make_model  # noqa: E402
 from handmind.preprocessing import load_epochs  # noqa: E402
@@ -100,10 +100,11 @@ def run_calibrated(train, demo, balance, n_calib=config.N_CALIB_TRIALS,
                    n_repeats=config.N_CALIB_REPEATS,
                    method=config.T9_PRIMARY_METHOD):
     """S7 method, Riemann only. Scored on the trials NOT used to calibrate."""
-    sources = [(X, y) for _, X, y in _prep(train, balance)]
+    sources = [(covariances(X), y) for _, X, y in _prep(train, balance)]
     n_classes = len(np.unique(np.concatenate([y for _, y in sources])))
     rows = []
     for s, X, y in _prep(demo, balance):
+        X = covariances(X)
         accs, kaps = [], []
         for r in range(n_repeats):
             cal, test = calib_split(y, n_calib, seed=config.RANDOM_SEED + r)
@@ -137,7 +138,9 @@ def online_scores(k):
     f = config.RESULTS_DIR / "s9_t15.csv"
     if f.exists():
         d = pd.read_csv(f)
-        out["en ligne (sans calibration)"] = d.set_index("subject").online_decision_bal
+        d = d[d.n_classes == k]     # the online model has ONE class count
+        if len(d):
+            out["en ligne (sans calibration)"] = d.set_index("subject").online_decision_bal
     f = config.RESULTS_DIR / f"s7_calibration_en_ligne_{k}c.csv"
     if f.exists():
         d = pd.read_csv(f)

@@ -9,7 +9,7 @@ T9 (cahier, section 6), 2 classes:
     calibration gain    >= +5 points   (primary method: recentrage_pooled)
 
 Usage (from backend/):
-    python -m scripts.evaluate_calibration                    # 20 subjects, 2 classes, config B
+    python -m scripts.evaluate_calibration                    # 95 train subjects, 2 classes, config B (~40 min)
     python -m scripts.evaluate_calibration --classes 3
     python -m scripts.evaluate_calibration --n-calib 10 20 40 # learning curve
     python -m scripts.evaluate_calibration --subjects 1 2 3 4 # quick check
@@ -110,8 +110,9 @@ def to_markdown(df, n_classes):
               "recentrées sur leur moyenne (Zanini et al., 2018). La moyenne du nouveau "
               "sujet vient de ses essais de calibration, sans utiliser leurs étiquettes.",
               "- *+ calibration* : les essais de calibration étiquetés sont ajoutés à "
-              "l'entraînement avec un poids tel qu'ils pèsent autant que tous les autres "
-              "sujets réunis."]
+              f"l'entraînement ; ensemble ils pèsent {config.CALIB_SOURCE_SHARE:g} × tous les "
+              "autres sujets réunis (poids choisi sur les 20 premiers sujets "
+              "d'entraînement, vérifié sur les 75 autres)."]
     return "\n".join(lines) + "\n"
 
 
@@ -158,12 +159,13 @@ def main():
     p.add_argument("--n-calib", type=int, nargs="+", default=[config.N_CALIB_TRIALS])
     p.add_argument("--repeats", type=int, default=config.N_CALIB_REPEATS)
     p.add_argument("--methods", nargs="+", choices=METHODS, default=METHODS)
+    p.add_argument("--jobs", type=int, default=2, help="subjects evaluated in parallel")
     args = p.parse_args()
     if "sans_calibration" not in args.methods:
         args.methods = ["sans_calibration"] + args.methods
 
     classes = config.CLASS_SETS[args.classes]
-    subjects = args.subjects or default_subjects()
+    subjects = args.subjects or default_subjects(config.T9_SUBJECTS)
     datasets = []
     for s in subjects:
         ensure_epochs(s)
@@ -173,7 +175,8 @@ def main():
     rows = []
     for n in args.n_calib:
         for r in evaluate_calibration(datasets, args.methods, n_calib=n,
-                                      n_repeats=args.repeats, balance=args.classes > 2):
+                                      n_repeats=args.repeats, balance=args.classes > 2,
+                                      n_jobs=args.jobs):
             r.update(config=args.config, n_calib=n)
             rows.append(r)
         print(f"  {n} trials: done")

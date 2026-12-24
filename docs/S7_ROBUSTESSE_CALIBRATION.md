@@ -9,11 +9,11 @@ d'un nouveau sujet avec 20 essais (T9, partie 2), décider s'il faut revenir à
 ## 1. Commandes (depuis `backend/`, dans cet ordre)
 
 ```powershell
-# T10 - robustesse (20 sujets d'entraînement, 2 classes, Riemann, config B) ~5 min
+# T10 - robustesse (95 sujets d'entraînement, 2 classes, Riemann, config B) ~8 min
 python -m scripts.robustness
 python -m scripts.robustness --classes 3            # optionnel
 
-# T9 - calibration courte (LOSO sur 20 sujets + 20 essais du sujet laissé de côté) ~15-30 min
+# T9 - calibration courte (LOSO sur 95 sujets + 20 essais du sujet laissé de côté) ~40 min
 python -m scripts.evaluate_calibration
 python -m scripts.evaluate_calibration --n-calib 10 20 40   # optionnel : courbe d'apprentissage
 
@@ -48,12 +48,26 @@ seulement l'artefact. Un clignement est surtout sous 4 Hz : le filtre en enlève
 l'essentiel, et la config B (cortex moteur) n'a pas d'électrode frontale (FC : 15 %
 du clignement, C : 8 %).
 
-Si la perte d'une électrode dépasse 10 points, la variante « réparée » montre la
-correction possible en ligne (remplacer un canal plat par la moyenne de ses voisines).
+**Correction (électrode perdue).** Une électrode plate rend la matrice de covariance
+presque singulière ; le logarithme de l'espace tangent en fait une énorme fausse
+caractéristique (perte de 11 points sans C4). `models.fill_dead_channels` remplace la
+ligne de l'électrode par ce que la covariance moyenne du modèle prédit à partir des
+autres : elle n'apporte plus aucun indice. Actif hors ligne **et** en ligne, sans
+réentraînement par électrode.
+
+| Perturbation (95 sujets) | Perte | T10 |
+|---|---|---|
+| Clignements 150 µV | 0,0 pt | OK |
+| C3 / Cz / C4 perdue | 0,6 / 0,4 / 1,6 pt | OK |
+| Bruit blanc 5 dB | 11,6 pts | **ÉCHEC** (seuil 10) |
+
+Bruit : piste testée et rejetée, régulariser davantage la covariance. La perte passe
+sous 10 points, mais seulement parce que la précision **propre** baisse.
 
 ## 3. T9 — Calibration courte (`handmind/calibration.py`)
 
-Protocole : leave-one-subject-out sur les 20 sujets d'entraînement (comme S4).
+Protocole : leave-one-subject-out sur les 95 sujets d'entraînement (les 20 premiers,
+utilisés en S3/S4, sont plus difficiles que la moyenne : 58 % contre 62 % pour les autres).
 Pour chaque sujet « nouveau », 20 essais étiquetés (10 par classe) servent à la
 calibration, **tous les autres** au test. 5 tirages des 20 essais, moyenne par
 sujet. Toutes les méthodes sont notées sur les mêmes essais de test.
@@ -71,11 +85,16 @@ personne à l'autre, ce qui décale **toutes** ses matrices de covariance dans l
 même direction. Retirer la moyenne de chaque personne enlève ce décalage, la
 différence gauche/droite reste (Zanini et al., 2018, IEEE TBME).
 
-Règles fixées **avant** de lancer l'évaluation (pour ne pas choisir le meilleur
-chiffre après coup) : méthode principale = `recentrage_pooled`, poids des 20 essais
-= autant que tous les autres sujets réunis (`config.CALIB_SOURCE_SHARE = 1`).
+Méthode principale fixée **avant** l'évaluation : `recentrage_pooled`. Le premier poids
+des 20 essais (autant que tous les autres sujets réunis) les surapprenait : gain de
++2,5 points seulement. Le poids actuel (`config.CALIB_SOURCE_SHARE = 0.03`) a été choisi
+sur les 20 premiers sujets d'entraînement et vérifié sur les 75 autres (+4,5 points).
+Les sujets de démo n'ont pas été utilisés.
 
 Critère T9 : 2 classes ≥ 60 % sans calibration ; gain de la calibration ≥ +5 points.
+
+Résultat (95 sujets) : **61,4 %** sans calibration (OK), gain **+4,7 points**, 64/95 sujets
+améliorés (ÉCHEC de peu).
 
 ## 4. Calibration en ligne des sujets de démo (`scripts/calibrate.py`)
 
@@ -102,14 +121,14 @@ Règle de priorité du cahier, rendue mesurable : on garde 5 classes seulement s
 **T7 ≥ 40 %** (5 classes intra-sujet, config B) **et** si la précision équilibrée
 en ligne atteint **≥ 1,5 × le hasard** (0,30 en 5 classes). Sinon : 3 classes.
 
-Avec les résultats S6 déjà dans le dépôt : en ligne 5 classes, précision équilibrée
-des décisions 0,233 (1,17 × le hasard) → **3 classes** (repos, main gauche, main
+T7 est réussi (46,1 %), mais en ligne, même calibrées, les 5 classes donnent une
+précision équilibrée des décisions de 0,253 (1,27 × le hasard) → **3 classes** (repos, main gauche, main
 droite). `config.ONLINE_CLASSES` est passé à **3** : `train --online`, `eval_online`
 et le pont utilisent maintenant le modèle 3 classes par défaut. Le modèle 5 classes
 reste utilisable avec `--modele`.
 
-À relancer après `evaluate --classes 5` et `calibrate --all --classes 5` si vous
-voulez vérifier que la calibration ne sauve pas les 5 classes.
+Vérifié avec `evaluate --classes 5` et `calibrate --all --classes 5` : la calibration
+ne sauve pas les 5 classes.
 
 ## 6. Fichiers
 

@@ -7,7 +7,7 @@ Loss = clean accuracy - perturbed accuracy. T10 passes if the mean loss is
 150 µV, loss of C3 / Cz / C4).
 
 Usage (from backend/):
-    python -m scripts.robustness                          # 20 subjects, 2 classes, config B, riemann
+    python -m scripts.robustness                          # 95 train subjects, 2 classes, config B, riemann
     python -m scripts.robustness --classes 3
     python -m scripts.robustness --models riemann csp_lda --configs B C
     python -m scripts.robustness --subjects 1 2 3         # quick check

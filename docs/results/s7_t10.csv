@@ -1,0 +1,1331 @@
+subject,model,config,perturbation,famille,niveau,acc,acc_propre,perte
+1,riemann,B,propre,propre,,0.8667,0.8667,0.0000
+1,riemann,B,bruit 20 dB,bruit,20 dB,0.6444,0.8667,0.2222
+1,riemann,B,bruit 10 dB,bruit,10 dB,0.5333,0.8667,0.3333
+1,riemann,B,bruit 5 dB,bruit,5 dB,0.5111,0.8667,0.3556
+1,riemann,B,bruit 0 dB,bruit,0 dB,0.5111,0.8667,0.3556
+1,riemann,B,clignements 100 µV,clignement,100 µV,0.8667,0.8667,0.0000
+1,riemann,B,clignements 150 µV,clignement,150 µV,0.8667,0.8667,0.0000
+1,riemann,B,clignements 200 µV,clignement,200 µV,0.8667,0.8667,0.0000
+1,riemann,B,canal C3 perdu,canal,C3,0.8667,0.8667,0.0000
+1,riemann,B,canal C3 perdu + réparé,canal_repare,C3,0.6667,0.8667,0.2000
+1,riemann,B,canal Cz perdu,canal,Cz,0.8222,0.8667,0.0444
+1,riemann,B,canal Cz perdu + réparé,canal_repare,Cz,0.6222,0.8667,0.2444
+1,riemann,B,canal C4 perdu,canal,C4,0.7778,0.8667,0.0889
+1,riemann,B,canal C4 perdu + réparé,canal_repare,C4,0.5556,0.8667,0.3111
+2,riemann,B,propre,propre,,0.9111,0.9111,0.0000
+2,riemann,B,bruit 20 dB,bruit,20 dB,0.8667,0.9111,0.0444
+2,riemann,B,bruit 10 dB,bruit,10 dB,0.6222,0.9111,0.2889
+2,riemann,B,bruit 5 dB,bruit,5 dB,0.5778,0.9111,0.3333
+2,riemann,B,bruit 0 dB,bruit,0 dB,0.5111,0.9111,0.4000
+2,riemann,B,clignements 100 µV,clignement,100 µV,0.9111,0.9111,0.0000
+2,riemann,B,clignements 150 µV,clignement,150 µV,0.9111,0.9111,0.0000
+2,riemann,B,clignements 200 µV,clignement,200 µV,0.9111,0.9111,0.0000
+2,riemann,B,canal C3 perdu,canal,C3,0.8889,0.9111,0.0222
+2,riemann,B,canal C3 perdu + réparé,canal_repare,C3,0.5778,0.9111,0.3333
+2,riemann,B,canal Cz perdu,canal,Cz,0.9111,0.9111,0.0000
+2,riemann,B,canal Cz perdu + réparé,canal_repare,Cz,0.6222,0.9111,0.2889
+2,riemann,B,canal C4 perdu,canal,C4,0.8444,0.9111,0.0667
+2,riemann,B,canal C4 perdu + réparé,canal_repare,C4,0.6222,0.9111,0.2889
+3,riemann,B,propre,propre,,0.4667,0.4667,0.0000
+3,riemann,B,bruit 20 dB,bruit,20 dB,0.4889,0.4667,-0.0222
+3,riemann,B,bruit 10 dB,bruit,10 dB,0.5111,0.4667,-0.0444
+3,riemann,B,bruit 5 dB,bruit,5 dB,0.5111,0.4667,-0.0444
+3,riemann,B,bruit 0 dB,bruit,0 dB,0.4889,0.4667,-0.0222
+3,riemann,B,clignements 100 µV,clignement,100 µV,0.4667,0.4667,0.0000
+3,riemann,B,clignements 150 µV,clignement,150 µV,0.4667,0.4667,0.0000
+3,riemann,B,clignements 200 µV,clignement,200 µV,0.4667,0.4667,0.0000
+3,riemann,B,canal C3 perdu,canal,C3,0.4444,0.4667,0.0222
+3,riemann,B,canal C3 perdu + réparé,canal_repare,C3,0.4000,0.4667,0.0667
+3,riemann,B,canal Cz perdu,canal,Cz,0.5111,0.4667,-0.0444
+3,riemann,B,canal Cz perdu + réparé,canal_repare,Cz,0.5111,0.4667,-0.0444
+3,riemann,B,canal C4 perdu,canal,C4,0.4889,0.4667,-0.0222
+3,riemann,B,canal C4 perdu + réparé,canal_repare,C4,0.4667,0.4667,-0.0000
+4,riemann,B,propre,propre,,0.7111,0.7111,0.0000
+4,riemann,B,bruit 20 dB,bruit,20 dB,0.6667,0.7111,0.0444
+4,riemann,B,bruit 10 dB,bruit,10 dB,0.5556,0.7111,0.1556
+4,riemann,B,bruit 5 dB,bruit,5 dB,0.5111,0.7111,0.2000
+4,riemann,B,bruit 0 dB,bruit,0 dB,0.5111,0.7111,0.2000
+4,riemann,B,clignements 100 µV,clignement,100 µV,0.6889,0.7111,0.0222
+4,riemann,B,clignements 150 µV,clignement,150 µV,0.6889,0.7111,0.0222
+4,riemann,B,clignements 200 µV,clignement,200 µV,0.6889,0.7111,0.0222
+4,riemann,B,canal C3 perdu,canal,C3,0.6444,0.7111,0.0667
+4,riemann,B,canal C3 perdu + réparé,canal_repare,C3,0.6000,0.7111,0.1111
+4,riemann,B,canal Cz perdu,canal,Cz,0.7111,0.7111,0.0000
+4,riemann,B,canal Cz perdu + réparé,canal_repare,Cz,0.7333,0.7111,-0.0222
+4,riemann,B,canal C4 perdu,canal,C4,0.7111,0.7111,0.0000
+4,riemann,B,canal C4 perdu + réparé,canal_repare,C4,0.6000,0.7111,0.1111
+5,riemann,B,propre,propre,,0.4889,0.4889,0.0000
+5,riemann,B,bruit 20 dB,bruit,20 dB,0.5111,0.4889,-0.0222
+5,riemann,B,bruit 10 dB,bruit,10 dB,0.4667,0.4889,0.0222
+5,riemann,B,bruit 5 dB,bruit,5 dB,0.4889,0.4889,0.0000
+5,riemann,B,bruit 0 dB,bruit,0 dB,0.4667,0.4889,0.0222
+5,riemann,B,clignements 100 µV,clignement,100 µV,0.4667,0.4889,0.0222
+5,riemann,B,clignements 150 µV,clignement,150 µV,0.4667,0.4889,0.0222
+5,riemann,B,clignements 200 µV,clignement,200 µV,0.4667,0.4889,0.0222
+5,riemann,B,canal C3 perdu,canal,C3,0.4889,0.4889,0.0000
+5,riemann,B,canal C3 perdu + réparé,canal_repare,C3,0.4222,0.4889,0.0667
+5,riemann,B,canal Cz perdu,canal,Cz,0.4222,0.4889,0.0667
+5,riemann,B,canal Cz perdu + réparé,canal_repare,Cz,0.5333,0.4889,-0.0444
+5,riemann,B,canal C4 perdu,canal,C4,0.4444,0.4889,0.0444
+5,riemann,B,canal C4 perdu + réparé,canal_repare,C4,0.5556,0.4889,-0.0667
+6,riemann,B,propre,propre,,0.5778,0.5778,0.0000
+6,riemann,B,bruit 20 dB,bruit,20 dB,0.4889,0.5778,0.0889
+6,riemann,B,bruit 10 dB,bruit,10 dB,0.5333,0.5778,0.0444
+6,riemann,B,bruit 5 dB,bruit,5 dB,0.5333,0.5778,0.0444
+6,riemann,B,bruit 0 dB,bruit,0 dB,0.5333,0.5778,0.0444
+6,riemann,B,clignements 100 µV,clignement,100 µV,0.5778,0.5778,0.0000
+6,riemann,B,clignements 150 µV,clignement,150 µV,0.5778,0.5778,0.0000
+6,riemann,B,clignements 200 µV,clignement,200 µV,0.5778,0.5778,0.0000
+6,riemann,B,canal C3 perdu,canal,C3,0.5778,0.5778,0.0000
+6,riemann,B,canal C3 perdu + réparé,canal_repare,C3,0.4222,0.5778,0.1556
+6,riemann,B,canal Cz perdu,canal,Cz,0.5778,0.5778,0.0000
+6,riemann,B,canal Cz perdu + réparé,canal_repare,Cz,0.4222,0.5778,0.1556
+6,riemann,B,canal C4 perdu,canal,C4,0.5778,0.5778,0.0000
+6,riemann,B,canal C4 perdu + réparé,canal_repare,C4,0.5111,0.5778,0.0667
+7,riemann,B,propre,propre,,0.9556,0.9556,0.0000
+7,riemann,B,bruit 20 dB,bruit,20 dB,0.9333,0.9556,0.0222
+7,riemann,B,bruit 10 dB,bruit,10 dB,0.8444,0.9556,0.1111
+7,riemann,B,bruit 5 dB,bruit,5 dB,0.6889,0.9556,0.2667
+7,riemann,B,bruit 0 dB,bruit,0 dB,0.5333,0.9556,0.4222
+7,riemann,B,clignements 100 µV,clignement,100 µV,0.9556,0.9556,0.0000
+7,riemann,B,clignements 150 µV,clignement,150 µV,0.9556,0.9556,0.0000
+7,riemann,B,clignements 200 µV,clignement,200 µV,0.9556,0.9556,0.0000
+7,riemann,B,canal C3 perdu,canal,C3,0.9333,0.9556,0.0222
+7,riemann,B,canal C3 perdu + réparé,canal_repare,C3,0.4889,0.9556,0.4667
+7,riemann,B,canal Cz perdu,canal,Cz,0.9556,0.9556,0.0000
+7,riemann,B,canal Cz perdu + réparé,canal_repare,Cz,0.8889,0.9556,0.0667
+7,riemann,B,canal C4 perdu,canal,C4,0.9556,0.9556,0.0000
+7,riemann,B,canal C4 perdu + réparé,canal_repare,C4,0.7556,0.9556,0.2000
+8,riemann,B,propre,propre,,0.3556,0.3556,0.0000
+8,riemann,B,bruit 20 dB,bruit,20 dB,0.4000,0.3556,-0.0444
+8,riemann,B,bruit 10 dB,bruit,10 dB,0.5333,0.3556,-0.1778
+8,riemann,B,bruit 5 dB,bruit,5 dB,0.5333,0.3556,-0.1778
+8,riemann,B,bruit 0 dB,bruit,0 dB,0.5333,0.3556,-0.1778
+8,riemann,B,clignements 100 µV,clignement,100 µV,0.3556,0.3556,0.0000
+8,riemann,B,clignements 150 µV,clignement,150 µV,0.3556,0.3556,0.0000
+8,riemann,B,clignements 200 µV,clignement,200 µV,0.3556,0.3556,0.0000
+8,riemann,B,canal C3 perdu,canal,C3,0.4000,0.3556,-0.0444
+8,riemann,B,canal C3 perdu + réparé,canal_repare,C3,0.4667,0.3556,-0.1111
+8,riemann,B,canal Cz perdu,canal,Cz,0.4000,0.3556,-0.0444
+8,riemann,B,canal Cz perdu + réparé,canal_repare,Cz,0.4222,0.3556,-0.0667
+8,riemann,B,canal C4 perdu,canal,C4,0.3111,0.3556,0.0444
+8,riemann,B,canal C4 perdu + réparé,canal_repare,C4,0.4889,0.3556,-0.1333
+11,riemann,B,propre,propre,,0.5111,0.5111,0.0000
+11,riemann,B,bruit 20 dB,bruit,20 dB,0.6000,0.5111,-0.0889
+11,riemann,B,bruit 10 dB,bruit,10 dB,0.4889,0.5111,0.0222
+11,riemann,B,bruit 5 dB,bruit,5 dB,0.5111,0.5111,0.0000
+11,riemann,B,bruit 0 dB,bruit,0 dB,0.5111,0.5111,0.0000
+11,riemann,B,clignements 100 µV,clignement,100 µV,0.5111,0.5111,0.0000
+11,riemann,B,clignements 150 µV,clignement,150 µV,0.5333,0.5111,-0.0222
+11,riemann,B,clignements 200 µV,clignement,200 µV,0.5333,0.5111,-0.0222
+11,riemann,B,canal C3 perdu,canal,C3,0.5333,0.5111,-0.0222
+11,riemann,B,canal C3 perdu + réparé,canal_repare,C3,0.5111,0.5111,0.0000
+11,riemann,B,canal Cz perdu,canal,Cz,0.5778,0.5111,-0.0667
+11,riemann,B,canal Cz perdu + réparé,canal_repare,Cz,0.5556,0.5111,-0.0444
+11,riemann,B,canal C4 perdu,canal,C4,0.5111,0.5111,0.0000
+11,riemann,B,canal C4 perdu + réparé,canal_repare,C4,0.5333,0.5111,-0.0222
+12,riemann,B,propre,propre,,0.8000,0.8000,0.0000
+12,riemann,B,bruit 20 dB,bruit,20 dB,0.6444,0.8000,0.1556
+12,riemann,B,bruit 10 dB,bruit,10 dB,0.5778,0.8000,0.2222
+12,riemann,B,bruit 5 dB,bruit,5 dB,0.5556,0.8000,0.2444
+12,riemann,B,bruit 0 dB,bruit,0 dB,0.5556,0.8000,0.2444
+12,riemann,B,clignements 100 µV,clignement,100 µV,0.8000,0.8000,0.0000
+12,riemann,B,clignements 150 µV,clignement,150 µV,0.8000,0.8000,0.0000
+12,riemann,B,clignements 200 µV,clignement,200 µV,0.8000,0.8000,0.0000
+12,riemann,B,canal C3 perdu,canal,C3,0.7333,0.8000,0.0667
+12,riemann,B,canal C3 perdu + réparé,canal_repare,C3,0.5778,0.8000,0.2222
+12,riemann,B,canal Cz perdu,canal,Cz,0.7778,0.8000,0.0222
+12,riemann,B,canal Cz perdu + réparé,canal_repare,Cz,0.6889,0.8000,0.1111
+12,riemann,B,canal C4 perdu,canal,C4,0.7556,0.8000,0.0444
+12,riemann,B,canal C4 perdu + réparé,canal_repare,C4,0.5556,0.8000,0.2444
+13,riemann,B,propre,propre,,0.7556,0.7556,0.0000
+13,riemann,B,bruit 20 dB,bruit,20 dB,0.6889,0.7556,0.0667
+13,riemann,B,bruit 10 dB,bruit,10 dB,0.5111,0.7556,0.2444
+13,riemann,B,bruit 5 dB,bruit,5 dB,0.5111,0.7556,0.2444
+13,riemann,B,bruit 0 dB,bruit,0 dB,0.5111,0.7556,0.2444
+13,riemann,B,clignements 100 µV,clignement,100 µV,0.7556,0.7556,0.0000
+13,riemann,B,clignements 150 µV,clignement,150 µV,0.7556,0.7556,0.0000
+13,riemann,B,clignements 200 µV,clignement,200 µV,0.7556,0.7556,0.0000
+13,riemann,B,canal C3 perdu,canal,C3,0.7556,0.7556,0.0000
+13,riemann,B,canal C3 perdu + réparé,canal_repare,C3,0.4889,0.7556,0.2667
+13,riemann,B,canal Cz perdu,canal,Cz,0.7778,0.7556,-0.0222
+13,riemann,B,canal Cz perdu + réparé,canal_repare,Cz,0.6889,0.7556,0.0667
+13,riemann,B,canal C4 perdu,canal,C4,0.7333,0.7556,0.0222
+13,riemann,B,canal C4 perdu + réparé,canal_repare,C4,0.6000,0.7556,0.1556
+14,riemann,B,propre,propre,,0.4667,0.4667,0.0000
+14,riemann,B,bruit 20 dB,bruit,20 dB,0.4667,0.4667,0.0000
+14,riemann,B,bruit 10 dB,bruit,10 dB,0.5556,0.4667,-0.0889
+14,riemann,B,bruit 5 dB,bruit,5 dB,0.5778,0.4667,-0.1111
+14,riemann,B,bruit 0 dB,bruit,0 dB,0.6000,0.4667,-0.1333
+14,riemann,B,clignements 100 µV,clignement,100 µV,0.4667,0.4667,0.0000
+14,riemann,B,clignements 150 µV,clignement,150 µV,0.4667,0.4667,0.0000
+14,riemann,B,clignements 200 µV,clignement,200 µV,0.4667,0.4667,0.0000
+14,riemann,B,canal C3 perdu,canal,C3,0.4889,0.4667,-0.0222
+14,riemann,B,canal C3 perdu + réparé,canal_repare,C3,0.5111,0.4667,-0.0444
+14,riemann,B,canal Cz perdu,canal,Cz,0.5111,0.4667,-0.0444
+14,riemann,B,canal Cz perdu + réparé,canal_repare,Cz,0.4889,0.4667,-0.0222
+14,riemann,B,canal C4 perdu,canal,C4,0.5111,0.4667,-0.0444
+14,riemann,B,canal C4 perdu + réparé,canal_repare,C4,0.4889,0.4667,-0.0222
+15,riemann,B,propre,propre,,0.7333,0.7333,0.0000
+15,riemann,B,bruit 20 dB,bruit,20 dB,0.6222,0.7333,0.1111
+15,riemann,B,bruit 10 dB,bruit,10 dB,0.5333,0.7333,0.2000
+15,riemann,B,bruit 5 dB,bruit,5 dB,0.5333,0.7333,0.2000
+15,riemann,B,bruit 0 dB,bruit,0 dB,0.5333,0.7333,0.2000
+15,riemann,B,clignements 100 µV,clignement,100 µV,0.7333,0.7333,0.0000
+15,riemann,B,clignements 150 µV,clignement,150 µV,0.7333,0.7333,0.0000
+15,riemann,B,clignements 200 µV,clignement,200 µV,0.7333,0.7333,0.0000
+15,riemann,B,canal C3 perdu,canal,C3,0.6667,0.7333,0.0667
+15,riemann,B,canal C3 perdu + réparé,canal_repare,C3,0.6000,0.7333,0.1333
+15,riemann,B,canal Cz perdu,canal,Cz,0.7111,0.7333,0.0222
+15,riemann,B,canal Cz perdu + réparé,canal_repare,Cz,0.6889,0.7333,0.0444
+15,riemann,B,canal C4 perdu,canal,C4,0.7111,0.7333,0.0222
+15,riemann,B,canal C4 perdu + réparé,canal_repare,C4,0.6222,0.7333,0.1111
+16,riemann,B,propre,propre,,0.6222,0.6222,0.0000
+16,riemann,B,bruit 20 dB,bruit,20 dB,0.4889,0.6222,0.1333
+16,riemann,B,bruit 10 dB,bruit,10 dB,0.4889,0.6222,0.1333
+16,riemann,B,bruit 5 dB,bruit,5 dB,0.4889,0.6222,0.1333
+16,riemann,B,bruit 0 dB,bruit,0 dB,0.4889,0.6222,0.1333
+16,riemann,B,clignements 100 µV,clignement,100 µV,0.6222,0.6222,0.0000
+16,riemann,B,clignements 150 µV,clignement,150 µV,0.6222,0.6222,0.0000
+16,riemann,B,clignements 200 µV,clignement,200 µV,0.6222,0.6222,0.0000
+16,riemann,B,canal C3 perdu,canal,C3,0.6222,0.6222,0.0000
+16,riemann,B,canal C3 perdu + réparé,canal_repare,C3,0.5333,0.6222,0.0889
+16,riemann,B,canal Cz perdu,canal,Cz,0.6222,0.6222,0.0000
+16,riemann,B,canal Cz perdu + réparé,canal_repare,Cz,0.5111,0.6222,0.1111
+16,riemann,B,canal C4 perdu,canal,C4,0.6222,0.6222,0.0000
+16,riemann,B,canal C4 perdu + réparé,canal_repare,C4,0.5333,0.6222,0.0889
+17,riemann,B,propre,propre,,0.4222,0.4222,0.0000
+17,riemann,B,bruit 20 dB,bruit,20 dB,0.4667,0.4222,-0.0444
+17,riemann,B,bruit 10 dB,bruit,10 dB,0.4889,0.4222,-0.0667
+17,riemann,B,bruit 5 dB,bruit,5 dB,0.4889,0.4222,-0.0667
+17,riemann,B,bruit 0 dB,bruit,0 dB,0.4889,0.4222,-0.0667
+17,riemann,B,clignements 100 µV,clignement,100 µV,0.4222,0.4222,0.0000
+17,riemann,B,clignements 150 µV,clignement,150 µV,0.4222,0.4222,0.0000
+17,riemann,B,clignements 200 µV,clignement,200 µV,0.4222,0.4222,0.0000
+17,riemann,B,canal C3 perdu,canal,C3,0.4444,0.4222,-0.0222
+17,riemann,B,canal C3 perdu + réparé,canal_repare,C3,0.5111,0.4222,-0.0889
+17,riemann,B,canal Cz perdu,canal,Cz,0.4444,0.4222,-0.0222
+17,riemann,B,canal Cz perdu + réparé,canal_repare,Cz,0.3778,0.4222,0.0444
+17,riemann,B,canal C4 perdu,canal,C4,0.4222,0.4222,0.0000
+17,riemann,B,canal C4 perdu + réparé,canal_repare,C4,0.5333,0.4222,-0.1111
+18,riemann,B,propre,propre,,0.4667,0.4667,0.0000
+18,riemann,B,bruit 20 dB,bruit,20 dB,0.4222,0.4667,0.0444
+18,riemann,B,bruit 10 dB,bruit,10 dB,0.4444,0.4667,0.0222
+18,riemann,B,bruit 5 dB,bruit,5 dB,0.4889,0.4667,-0.0222
+18,riemann,B,bruit 0 dB,bruit,0 dB,0.4889,0.4667,-0.0222
+18,riemann,B,clignements 100 µV,clignement,100 µV,0.4222,0.4667,0.0444
+18,riemann,B,clignements 150 µV,clignement,150 µV,0.4222,0.4667,0.0444
+18,riemann,B,clignements 200 µV,clignement,200 µV,0.4222,0.4667,0.0444
+18,riemann,B,canal C3 perdu,canal,C3,0.4222,0.4667,0.0444
+18,riemann,B,canal C3 perdu + réparé,canal_repare,C3,0.4000,0.4667,0.0667
+18,riemann,B,canal Cz perdu,canal,Cz,0.4444,0.4667,0.0222
+18,riemann,B,canal Cz perdu + réparé,canal_repare,Cz,0.3778,0.4667,0.0889
+18,riemann,B,canal C4 perdu,canal,C4,0.4667,0.4667,0.0000
+18,riemann,B,canal C4 perdu + réparé,canal_repare,C4,0.4667,0.4667,-0.0000
+19,riemann,B,propre,propre,,0.5556,0.5556,0.0000
+19,riemann,B,bruit 20 dB,bruit,20 dB,0.5556,0.5556,0.0000
+19,riemann,B,bruit 10 dB,bruit,10 dB,0.4889,0.5556,0.0667
+19,riemann,B,bruit 5 dB,bruit,5 dB,0.5778,0.5556,-0.0222
+19,riemann,B,bruit 0 dB,bruit,0 dB,0.5111,0.5556,0.0444
+19,riemann,B,clignements 100 µV,clignement,100 µV,0.5556,0.5556,0.0000
+19,riemann,B,clignements 150 µV,clignement,150 µV,0.5556,0.5556,0.0000
+19,riemann,B,clignements 200 µV,clignement,200 µV,0.5556,0.5556,0.0000
+19,riemann,B,canal C3 perdu,canal,C3,0.5333,0.5556,0.0222
+19,riemann,B,canal C3 perdu + réparé,canal_repare,C3,0.5111,0.5556,0.0444
+19,riemann,B,canal Cz perdu,canal,Cz,0.5111,0.5556,0.0444
+19,riemann,B,canal Cz perdu + réparé,canal_repare,Cz,0.5333,0.5556,0.0222
+19,riemann,B,canal C4 perdu,canal,C4,0.5556,0.5556,0.0000
+19,riemann,B,canal C4 perdu + réparé,canal_repare,C4,0.5556,0.5556,0.0000
+20,riemann,B,propre,propre,,0.3556,0.3556,0.0000
+20,riemann,B,bruit 20 dB,bruit,20 dB,0.4000,0.3556,-0.0444
+20,riemann,B,bruit 10 dB,bruit,10 dB,0.4889,0.3556,-0.1333
+20,riemann,B,bruit 5 dB,bruit,5 dB,0.4444,0.3556,-0.0889
+20,riemann,B,bruit 0 dB,bruit,0 dB,0.4667,0.3556,-0.1111
+20,riemann,B,clignements 100 µV,clignement,100 µV,0.3778,0.3556,-0.0222
+20,riemann,B,clignements 150 µV,clignement,150 µV,0.3778,0.3556,-0.0222
+20,riemann,B,clignements 200 µV,clignement,200 µV,0.3778,0.3556,-0.0222
+20,riemann,B,canal C3 perdu,canal,C3,0.3333,0.3556,0.0222
+20,riemann,B,canal C3 perdu + réparé,canal_repare,C3,0.4444,0.3556,-0.0889
+20,riemann,B,canal Cz perdu,canal,Cz,0.3556,0.3556,0.0000
+20,riemann,B,canal Cz perdu + réparé,canal_repare,Cz,0.4222,0.3556,-0.0667
+20,riemann,B,canal C4 perdu,canal,C4,0.4000,0.3556,-0.0444
+20,riemann,B,canal C4 perdu + réparé,canal_repare,C4,0.4667,0.3556,-0.1111
+22,riemann,B,propre,propre,,0.7556,0.7556,0.0000
+22,riemann,B,bruit 20 dB,bruit,20 dB,0.5556,0.7556,0.2000
+22,riemann,B,bruit 10 dB,bruit,10 dB,0.5111,0.7556,0.2444
+22,riemann,B,bruit 5 dB,bruit,5 dB,0.4889,0.7556,0.2667
+22,riemann,B,bruit 0 dB,bruit,0 dB,0.4889,0.7556,0.2667
+22,riemann,B,clignements 100 µV,clignement,100 µV,0.7556,0.7556,0.0000
+22,riemann,B,clignements 150 µV,clignement,150 µV,0.7556,0.7556,0.0000
+22,riemann,B,clignements 200 µV,clignement,200 µV,0.7333,0.7556,0.0222
+22,riemann,B,canal C3 perdu,canal,C3,0.6889,0.7556,0.0667
+22,riemann,B,canal C3 perdu + réparé,canal_repare,C3,0.5556,0.7556,0.2000
+22,riemann,B,canal Cz perdu,canal,Cz,0.7333,0.7556,0.0222
+22,riemann,B,canal Cz perdu + réparé,canal_repare,Cz,0.6444,0.7556,0.1111
+22,riemann,B,canal C4 perdu,canal,C4,0.6444,0.7556,0.1111
+22,riemann,B,canal C4 perdu + réparé,canal_repare,C4,0.5111,0.7556,0.2444
+23,riemann,B,propre,propre,,0.6667,0.6667,0.0000
+23,riemann,B,bruit 20 dB,bruit,20 dB,0.6444,0.6667,0.0222
+23,riemann,B,bruit 10 dB,bruit,10 dB,0.5111,0.6667,0.1556
+23,riemann,B,bruit 5 dB,bruit,5 dB,0.5111,0.6667,0.1556
+23,riemann,B,bruit 0 dB,bruit,0 dB,0.5111,0.6667,0.1556
+23,riemann,B,clignements 100 µV,clignement,100 µV,0.6667,0.6667,0.0000
+23,riemann,B,clignements 150 µV,clignement,150 µV,0.6667,0.6667,0.0000
+23,riemann,B,clignements 200 µV,clignement,200 µV,0.6667,0.6667,0.0000
+23,riemann,B,canal C3 perdu,canal,C3,0.6222,0.6667,0.0444
+23,riemann,B,canal C3 perdu + réparé,canal_repare,C3,0.6222,0.6667,0.0444
+23,riemann,B,canal Cz perdu,canal,Cz,0.6667,0.6667,0.0000
+23,riemann,B,canal Cz perdu + réparé,canal_repare,Cz,0.6667,0.6667,0.0000
+23,riemann,B,canal C4 perdu,canal,C4,0.6222,0.6667,0.0444
+23,riemann,B,canal C4 perdu + réparé,canal_repare,C4,0.4667,0.6667,0.2000
+24,riemann,B,propre,propre,,0.6222,0.6222,0.0000
+24,riemann,B,bruit 20 dB,bruit,20 dB,0.6000,0.6222,0.0222
+24,riemann,B,bruit 10 dB,bruit,10 dB,0.5556,0.6222,0.0667
+24,riemann,B,bruit 5 dB,bruit,5 dB,0.5556,0.6222,0.0667
+24,riemann,B,bruit 0 dB,bruit,0 dB,0.5333,0.6222,0.0889
+24,riemann,B,clignements 100 µV,clignement,100 µV,0.6222,0.6222,0.0000
+24,riemann,B,clignements 150 µV,clignement,150 µV,0.6222,0.6222,0.0000
+24,riemann,B,clignements 200 µV,clignement,200 µV,0.6222,0.6222,0.0000
+24,riemann,B,canal C3 perdu,canal,C3,0.6889,0.6222,-0.0667
+24,riemann,B,canal C3 perdu + réparé,canal_repare,C3,0.5333,0.6222,0.0889
+24,riemann,B,canal Cz perdu,canal,Cz,0.6222,0.6222,0.0000
+24,riemann,B,canal Cz perdu + réparé,canal_repare,Cz,0.6222,0.6222,0.0000
+24,riemann,B,canal C4 perdu,canal,C4,0.6444,0.6222,-0.0222
+24,riemann,B,canal C4 perdu + réparé,canal_repare,C4,0.6222,0.6222,0.0000
+25,riemann,B,propre,propre,,0.7556,0.7556,0.0000
+25,riemann,B,bruit 20 dB,bruit,20 dB,0.6000,0.7556,0.1556
+25,riemann,B,bruit 10 dB,bruit,10 dB,0.4889,0.7556,0.2667
+25,riemann,B,bruit 5 dB,bruit,5 dB,0.5111,0.7556,0.2444
+25,riemann,B,bruit 0 dB,bruit,0 dB,0.5111,0.7556,0.2444
+25,riemann,B,clignements 100 µV,clignement,100 µV,0.7556,0.7556,0.0000
+25,riemann,B,clignements 150 µV,clignement,150 µV,0.7556,0.7556,0.0000
+25,riemann,B,clignements 200 µV,clignement,200 µV,0.7556,0.7556,0.0000
+25,riemann,B,canal C3 perdu,canal,C3,0.6222,0.7556,0.1333
+25,riemann,B,canal C3 perdu + réparé,canal_repare,C3,0.5111,0.7556,0.2444
+25,riemann,B,canal Cz perdu,canal,Cz,0.7333,0.7556,0.0222
+25,riemann,B,canal Cz perdu + réparé,canal_repare,Cz,0.6889,0.7556,0.0667
+25,riemann,B,canal C4 perdu,canal,C4,0.6667,0.7556,0.0889
+25,riemann,B,canal C4 perdu + réparé,canal_repare,C4,0.4889,0.7556,0.2667
+26,riemann,B,propre,propre,,0.7778,0.7778,0.0000
+26,riemann,B,bruit 20 dB,bruit,20 dB,0.8000,0.7778,-0.0222
+26,riemann,B,bruit 10 dB,bruit,10 dB,0.6222,0.7778,0.1556
+26,riemann,B,bruit 5 dB,bruit,5 dB,0.5556,0.7778,0.2222
+26,riemann,B,bruit 0 dB,bruit,0 dB,0.5333,0.7778,0.2444
+26,riemann,B,clignements 100 µV,clignement,100 µV,0.7778,0.7778,0.0000
+26,riemann,B,clignements 150 µV,clignement,150 µV,0.7778,0.7778,0.0000
+26,riemann,B,clignements 200 µV,clignement,200 µV,0.7778,0.7778,0.0000
+26,riemann,B,canal C3 perdu,canal,C3,0.8000,0.7778,-0.0222
+26,riemann,B,canal C3 perdu + réparé,canal_repare,C3,0.7111,0.7778,0.0667
+26,riemann,B,canal Cz perdu,canal,Cz,0.7778,0.7778,0.0000
+26,riemann,B,canal Cz perdu + réparé,canal_repare,Cz,0.7778,0.7778,0.0000
+26,riemann,B,canal C4 perdu,canal,C4,0.7778,0.7778,0.0000
+26,riemann,B,canal C4 perdu + réparé,canal_repare,C4,0.7333,0.7778,0.0444
+27,riemann,B,propre,propre,,0.6222,0.6222,0.0000
+27,riemann,B,bruit 20 dB,bruit,20 dB,0.6222,0.6222,-0.0000
+27,riemann,B,bruit 10 dB,bruit,10 dB,0.5556,0.6222,0.0667
+27,riemann,B,bruit 5 dB,bruit,5 dB,0.5111,0.6222,0.1111
+27,riemann,B,bruit 0 dB,bruit,0 dB,0.4889,0.6222,0.1333
+27,riemann,B,clignements 100 µV,clignement,100 µV,0.6222,0.6222,0.0000
+27,riemann,B,clignements 150 µV,clignement,150 µV,0.6222,0.6222,0.0000
+27,riemann,B,clignements 200 µV,clignement,200 µV,0.6222,0.6222,0.0000
+27,riemann,B,canal C3 perdu,canal,C3,0.6444,0.6222,-0.0222
+27,riemann,B,canal C3 perdu + réparé,canal_repare,C3,0.5778,0.6222,0.0444
+27,riemann,B,canal Cz perdu,canal,Cz,0.6222,0.6222,0.0000
+27,riemann,B,canal Cz perdu + réparé,canal_repare,Cz,0.5778,0.6222,0.0444
+27,riemann,B,canal C4 perdu,canal,C4,0.6000,0.6222,0.0222
+27,riemann,B,canal C4 perdu + réparé,canal_repare,C4,0.5111,0.6222,0.1111
+28,riemann,B,propre,propre,,0.4000,0.4000,0.0000
+28,riemann,B,bruit 20 dB,bruit,20 dB,0.4222,0.4000,-0.0222
+28,riemann,B,bruit 10 dB,bruit,10 dB,0.4667,0.4000,-0.0667
+28,riemann,B,bruit 5 dB,bruit,5 dB,0.5111,0.4000,-0.1111
+28,riemann,B,bruit 0 dB,bruit,0 dB,0.5111,0.4000,-0.1111
+28,riemann,B,clignements 100 µV,clignement,100 µV,0.4000,0.4000,0.0000
+28,riemann,B,clignements 150 µV,clignement,150 µV,0.4000,0.4000,0.0000
+28,riemann,B,clignements 200 µV,clignement,200 µV,0.4000,0.4000,0.0000
+28,riemann,B,canal C3 perdu,canal,C3,0.4222,0.4000,-0.0222
+28,riemann,B,canal C3 perdu + réparé,canal_repare,C3,0.4667,0.4000,-0.0667
+28,riemann,B,canal Cz perdu,canal,Cz,0.4000,0.4000,0.0000
+28,riemann,B,canal Cz perdu + réparé,canal_repare,Cz,0.4222,0.4000,-0.0222
+28,riemann,B,canal C4 perdu,canal,C4,0.4222,0.4000,-0.0222
+28,riemann,B,canal C4 perdu + réparé,canal_repare,C4,0.4222,0.4000,-0.0222
+29,riemann,B,propre,propre,,1.0000,1.0000,0.0000
+29,riemann,B,bruit 20 dB,bruit,20 dB,1.0000,1.0000,0.0000
+29,riemann,B,bruit 10 dB,bruit,10 dB,0.8222,1.0000,0.1778
+29,riemann,B,bruit 5 dB,bruit,5 dB,0.6222,1.0000,0.3778
+29,riemann,B,bruit 0 dB,bruit,0 dB,0.5556,1.0000,0.4444
+29,riemann,B,clignements 100 µV,clignement,100 µV,1.0000,1.0000,0.0000
+29,riemann,B,clignements 150 µV,clignement,150 µV,1.0000,1.0000,0.0000
+29,riemann,B,clignements 200 µV,clignement,200 µV,1.0000,1.0000,0.0000
+29,riemann,B,canal C3 perdu,canal,C3,1.0000,1.0000,0.0000
+29,riemann,B,canal C3 perdu + réparé,canal_repare,C3,0.6000,1.0000,0.4000
+29,riemann,B,canal Cz perdu,canal,Cz,1.0000,1.0000,0.0000
+29,riemann,B,canal Cz perdu + réparé,canal_repare,Cz,1.0000,1.0000,0.0000
+29,riemann,B,canal C4 perdu,canal,C4,1.0000,1.0000,0.0000
+29,riemann,B,canal C4 perdu + réparé,canal_repare,C4,0.5111,1.0000,0.4889
+30,riemann,B,propre,propre,,0.3556,0.3556,0.0000
+30,riemann,B,bruit 20 dB,bruit,20 dB,0.4222,0.3556,-0.0667
+30,riemann,B,bruit 10 dB,bruit,10 dB,0.4667,0.3556,-0.1111
+30,riemann,B,bruit 5 dB,bruit,5 dB,0.4667,0.3556,-0.1111
+30,riemann,B,bruit 0 dB,bruit,0 dB,0.4667,0.3556,-0.1111
+30,riemann,B,clignements 100 µV,clignement,100 µV,0.3556,0.3556,0.0000
+30,riemann,B,clignements 150 µV,clignement,150 µV,0.3556,0.3556,0.0000
+30,riemann,B,clignements 200 µV,clignement,200 µV,0.3556,0.3556,0.0000
+30,riemann,B,canal C3 perdu,canal,C3,0.3778,0.3556,-0.0222
+30,riemann,B,canal C3 perdu + réparé,canal_repare,C3,0.3778,0.3556,-0.0222
+30,riemann,B,canal Cz perdu,canal,Cz,0.3333,0.3556,0.0222
+30,riemann,B,canal Cz perdu + réparé,canal_repare,Cz,0.3778,0.3556,-0.0222
+30,riemann,B,canal C4 perdu,canal,C4,0.3333,0.3556,0.0222
+30,riemann,B,canal C4 perdu + réparé,canal_repare,C4,0.4222,0.3556,-0.0667
+31,riemann,B,propre,propre,,0.8222,0.8222,0.0000
+31,riemann,B,bruit 20 dB,bruit,20 dB,0.7111,0.8222,0.1111
+31,riemann,B,bruit 10 dB,bruit,10 dB,0.6222,0.8222,0.2000
+31,riemann,B,bruit 5 dB,bruit,5 dB,0.6222,0.8222,0.2000
+31,riemann,B,bruit 0 dB,bruit,0 dB,0.6000,0.8222,0.2222
+31,riemann,B,clignements 100 µV,clignement,100 µV,0.8222,0.8222,0.0000
+31,riemann,B,clignements 150 µV,clignement,150 µV,0.8222,0.8222,0.0000
+31,riemann,B,clignements 200 µV,clignement,200 µV,0.8222,0.8222,0.0000
+31,riemann,B,canal C3 perdu,canal,C3,0.8222,0.8222,0.0000
+31,riemann,B,canal C3 perdu + réparé,canal_repare,C3,0.8222,0.8222,0.0000
+31,riemann,B,canal Cz perdu,canal,Cz,0.8444,0.8222,-0.0222
+31,riemann,B,canal Cz perdu + réparé,canal_repare,Cz,0.8667,0.8222,-0.0444
+31,riemann,B,canal C4 perdu,canal,C4,0.8000,0.8222,0.0222
+31,riemann,B,canal C4 perdu + réparé,canal_repare,C4,0.8444,0.8222,-0.0222
+32,riemann,B,propre,propre,,0.9333,0.9333,0.0000
+32,riemann,B,bruit 20 dB,bruit,20 dB,0.9111,0.9333,0.0222
+32,riemann,B,bruit 10 dB,bruit,10 dB,0.7333,0.9333,0.2000
+32,riemann,B,bruit 5 dB,bruit,5 dB,0.6000,0.9333,0.3333
+32,riemann,B,bruit 0 dB,bruit,0 dB,0.5556,0.9333,0.3778
+32,riemann,B,clignements 100 µV,clignement,100 µV,0.9333,0.9333,0.0000
+32,riemann,B,clignements 150 µV,clignement,150 µV,0.9333,0.9333,0.0000
+32,riemann,B,clignements 200 µV,clignement,200 µV,0.9333,0.9333,0.0000
+32,riemann,B,canal C3 perdu,canal,C3,0.8889,0.9333,0.0444
+32,riemann,B,canal C3 perdu + réparé,canal_repare,C3,0.6444,0.9333,0.2889
+32,riemann,B,canal Cz perdu,canal,Cz,0.9111,0.9333,0.0222
+32,riemann,B,canal Cz perdu + réparé,canal_repare,Cz,0.8889,0.9333,0.0444
+32,riemann,B,canal C4 perdu,canal,C4,0.8444,0.9333,0.0889
+32,riemann,B,canal C4 perdu + réparé,canal_repare,C4,0.8000,0.9333,0.1333
+33,riemann,B,propre,propre,,0.7556,0.7556,0.0000
+33,riemann,B,bruit 20 dB,bruit,20 dB,0.7111,0.7556,0.0444
+33,riemann,B,bruit 10 dB,bruit,10 dB,0.6444,0.7556,0.1111
+33,riemann,B,bruit 5 dB,bruit,5 dB,0.5333,0.7556,0.2222
+33,riemann,B,bruit 0 dB,bruit,0 dB,0.4889,0.7556,0.2667
+33,riemann,B,clignements 100 µV,clignement,100 µV,0.7556,0.7556,0.0000
+33,riemann,B,clignements 150 µV,clignement,150 µV,0.7556,0.7556,0.0000
+33,riemann,B,clignements 200 µV,clignement,200 µV,0.7556,0.7556,0.0000
+33,riemann,B,canal C3 perdu,canal,C3,0.7556,0.7556,0.0000
+33,riemann,B,canal C3 perdu + réparé,canal_repare,C3,0.6222,0.7556,0.1333
+33,riemann,B,canal Cz perdu,canal,Cz,0.7556,0.7556,0.0000
+33,riemann,B,canal Cz perdu + réparé,canal_repare,Cz,0.7333,0.7556,0.0222
+33,riemann,B,canal C4 perdu,canal,C4,0.7333,0.7556,0.0222
+33,riemann,B,canal C4 perdu + réparé,canal_repare,C4,0.5333,0.7556,0.2222
+34,riemann,B,propre,propre,,0.9278,0.9278,0.0000
+34,riemann,B,bruit 20 dB,bruit,20 dB,0.9278,0.9278,0.0000
+34,riemann,B,bruit 10 dB,bruit,10 dB,0.6694,0.9278,0.2583
+34,riemann,B,bruit 5 dB,bruit,5 dB,0.5111,0.9278,0.4167
+34,riemann,B,bruit 0 dB,bruit,0 dB,0.5111,0.9278,0.4167
+34,riemann,B,clignements 100 µV,clignement,100 µV,0.9278,0.9278,0.0000
+34,riemann,B,clignements 150 µV,clignement,150 µV,0.9278,0.9278,0.0000
+34,riemann,B,clignements 200 µV,clignement,200 µV,0.9278,0.9278,0.0000
+34,riemann,B,canal C3 perdu,canal,C3,0.9306,0.9278,-0.0028
+34,riemann,B,canal C3 perdu + réparé,canal_repare,C3,0.5778,0.9278,0.3500
+34,riemann,B,canal Cz perdu,canal,Cz,0.9306,0.9278,-0.0028
+34,riemann,B,canal Cz perdu + réparé,canal_repare,Cz,0.8639,0.9278,0.0639
+34,riemann,B,canal C4 perdu,canal,C4,0.9056,0.9278,0.0222
+34,riemann,B,canal C4 perdu + réparé,canal_repare,C4,0.5611,0.9278,0.3667
+35,riemann,B,propre,propre,,0.6444,0.6444,0.0000
+35,riemann,B,bruit 20 dB,bruit,20 dB,0.7111,0.6444,-0.0667
+35,riemann,B,bruit 10 dB,bruit,10 dB,0.6444,0.6444,-0.0000
+35,riemann,B,bruit 5 dB,bruit,5 dB,0.5778,0.6444,0.0667
+35,riemann,B,bruit 0 dB,bruit,0 dB,0.5778,0.6444,0.0667
+35,riemann,B,clignements 100 µV,clignement,100 µV,0.6444,0.6444,0.0000
+35,riemann,B,clignements 150 µV,clignement,150 µV,0.6444,0.6444,0.0000
+35,riemann,B,clignements 200 µV,clignement,200 µV,0.6444,0.6444,0.0000
+35,riemann,B,canal C3 perdu,canal,C3,0.6444,0.6444,0.0000
+35,riemann,B,canal C3 perdu + réparé,canal_repare,C3,0.5556,0.6444,0.0889
+35,riemann,B,canal Cz perdu,canal,Cz,0.6667,0.6444,-0.0222
+35,riemann,B,canal Cz perdu + réparé,canal_repare,Cz,0.6222,0.6444,0.0222
+35,riemann,B,canal C4 perdu,canal,C4,0.6889,0.6444,-0.0444
+35,riemann,B,canal C4 perdu + réparé,canal_repare,C4,0.6444,0.6444,0.0000
+36,riemann,B,propre,propre,,0.3111,0.3111,0.0000
+36,riemann,B,bruit 20 dB,bruit,20 dB,0.4222,0.3111,-0.1111
+36,riemann,B,bruit 10 dB,bruit,10 dB,0.4667,0.3111,-0.1556
+36,riemann,B,bruit 5 dB,bruit,5 dB,0.4667,0.3111,-0.1556
+36,riemann,B,bruit 0 dB,bruit,0 dB,0.5333,0.3111,-0.2222
+36,riemann,B,clignements 100 µV,clignement,100 µV,0.3111,0.3111,0.0000
+36,riemann,B,clignements 150 µV,clignement,150 µV,0.3111,0.3111,0.0000
+36,riemann,B,clignements 200 µV,clignement,200 µV,0.3111,0.3111,0.0000
+36,riemann,B,canal C3 perdu,canal,C3,0.3111,0.3111,0.0000
+36,riemann,B,canal C3 perdu + réparé,canal_repare,C3,0.4444,0.3111,-0.1333
+36,riemann,B,canal Cz perdu,canal,Cz,0.3111,0.3111,0.0000
+36,riemann,B,canal Cz perdu + réparé,canal_repare,Cz,0.3778,0.3111,-0.0667
+36,riemann,B,canal C4 perdu,canal,C4,0.3333,0.3111,-0.0222
+36,riemann,B,canal C4 perdu + réparé,canal_repare,C4,0.4444,0.3111,-0.1333
+37,riemann,B,propre,propre,,0.3972,0.3972,0.0000
+37,riemann,B,bruit 20 dB,bruit,20 dB,0.4889,0.3972,-0.0917
+37,riemann,B,bruit 10 dB,bruit,10 dB,0.4861,0.3972,-0.0889
+37,riemann,B,bruit 5 dB,bruit,5 dB,0.4889,0.3972,-0.0917
+37,riemann,B,bruit 0 dB,bruit,0 dB,0.5111,0.3972,-0.1139
+37,riemann,B,clignements 100 µV,clignement,100 µV,0.4194,0.3972,-0.0222
+37,riemann,B,clignements 150 µV,clignement,150 µV,0.4194,0.3972,-0.0222
+37,riemann,B,clignements 200 µV,clignement,200 µV,0.4194,0.3972,-0.0222
+37,riemann,B,canal C3 perdu,canal,C3,0.3500,0.3972,0.0472
+37,riemann,B,canal C3 perdu + réparé,canal_repare,C3,0.4667,0.3972,-0.0694
+37,riemann,B,canal Cz perdu,canal,Cz,0.3750,0.3972,0.0222
+37,riemann,B,canal Cz perdu + réparé,canal_repare,Cz,0.3944,0.3972,0.0028
+37,riemann,B,canal C4 perdu,canal,C4,0.4194,0.3972,-0.0222
+37,riemann,B,canal C4 perdu + réparé,canal_repare,C4,0.4194,0.3972,-0.0222
+38,riemann,B,propre,propre,,0.5778,0.5778,0.0000
+38,riemann,B,bruit 20 dB,bruit,20 dB,0.5778,0.5778,0.0000
+38,riemann,B,bruit 10 dB,bruit,10 dB,0.4889,0.5778,0.0889
+38,riemann,B,bruit 5 dB,bruit,5 dB,0.4667,0.5778,0.1111
+38,riemann,B,bruit 0 dB,bruit,0 dB,0.4889,0.5778,0.0889
+38,riemann,B,clignements 100 µV,clignement,100 µV,0.5556,0.5778,0.0222
+38,riemann,B,clignements 150 µV,clignement,150 µV,0.5556,0.5778,0.0222
+38,riemann,B,clignements 200 µV,clignement,200 µV,0.5556,0.5778,0.0222
+38,riemann,B,canal C3 perdu,canal,C3,0.5333,0.5778,0.0444
+38,riemann,B,canal C3 perdu + réparé,canal_repare,C3,0.5556,0.5778,0.0222
+38,riemann,B,canal Cz perdu,canal,Cz,0.5111,0.5778,0.0667
+38,riemann,B,canal Cz perdu + réparé,canal_repare,Cz,0.4889,0.5778,0.0889
+38,riemann,B,canal C4 perdu,canal,C4,0.5556,0.5778,0.0222
+38,riemann,B,canal C4 perdu + réparé,canal_repare,C4,0.4889,0.5778,0.0889
+39,riemann,B,propre,propre,,0.5111,0.5111,0.0000
+39,riemann,B,bruit 20 dB,bruit,20 dB,0.6000,0.5111,-0.0889
+39,riemann,B,bruit 10 dB,bruit,10 dB,0.5333,0.5111,-0.0222
+39,riemann,B,bruit 5 dB,bruit,5 dB,0.4889,0.5111,0.0222
+39,riemann,B,bruit 0 dB,bruit,0 dB,0.4444,0.5111,0.0667
+39,riemann,B,clignements 100 µV,clignement,100 µV,0.5111,0.5111,0.0000
+39,riemann,B,clignements 150 µV,clignement,150 µV,0.5111,0.5111,0.0000
+39,riemann,B,clignements 200 µV,clignement,200 µV,0.5111,0.5111,0.0000
+39,riemann,B,canal C3 perdu,canal,C3,0.5333,0.5111,-0.0222
+39,riemann,B,canal C3 perdu + réparé,canal_repare,C3,0.4444,0.5111,0.0667
+39,riemann,B,canal Cz perdu,canal,Cz,0.4889,0.5111,0.0222
+39,riemann,B,canal Cz perdu + réparé,canal_repare,Cz,0.5556,0.5111,-0.0444
+39,riemann,B,canal C4 perdu,canal,C4,0.5556,0.5111,-0.0444
+39,riemann,B,canal C4 perdu + réparé,canal_repare,C4,0.5556,0.5111,-0.0444
+40,riemann,B,propre,propre,,0.5556,0.5556,0.0000
+40,riemann,B,bruit 20 dB,bruit,20 dB,0.5778,0.5556,-0.0222
+40,riemann,B,bruit 10 dB,bruit,10 dB,0.4889,0.5556,0.0667
+40,riemann,B,bruit 5 dB,bruit,5 dB,0.4667,0.5556,0.0889
+40,riemann,B,bruit 0 dB,bruit,0 dB,0.4222,0.5556,0.1333
+40,riemann,B,clignements 100 µV,clignement,100 µV,0.5556,0.5556,0.0000
+40,riemann,B,clignements 150 µV,clignement,150 µV,0.5556,0.5556,0.0000
+40,riemann,B,clignements 200 µV,clignement,200 µV,0.5333,0.5556,0.0222
+40,riemann,B,canal C3 perdu,canal,C3,0.5111,0.5556,0.0444
+40,riemann,B,canal C3 perdu + réparé,canal_repare,C3,0.5333,0.5556,0.0222
+40,riemann,B,canal Cz perdu,canal,Cz,0.5111,0.5556,0.0444
+40,riemann,B,canal Cz perdu + réparé,canal_repare,Cz,0.4667,0.5556,0.0889
+40,riemann,B,canal C4 perdu,canal,C4,0.5111,0.5556,0.0444
+40,riemann,B,canal C4 perdu + réparé,canal_repare,C4,0.5111,0.5556,0.0444
+41,riemann,B,propre,propre,,0.5500,0.5500,0.0000
+41,riemann,B,bruit 20 dB,bruit,20 dB,0.5472,0.5500,0.0028
+41,riemann,B,bruit 10 dB,bruit,10 dB,0.5000,0.5500,0.0500
+41,riemann,B,bruit 5 dB,bruit,5 dB,0.5222,0.5500,0.0278
+41,riemann,B,bruit 0 dB,bruit,0 dB,0.5222,0.5500,0.0278
+41,riemann,B,clignements 100 µV,clignement,100 µV,0.5500,0.5500,0.0000
+41,riemann,B,clignements 150 µV,clignement,150 µV,0.5500,0.5500,0.0000
+41,riemann,B,clignements 200 µV,clignement,200 µV,0.5500,0.5500,0.0000
+41,riemann,B,canal C3 perdu,canal,C3,0.5500,0.5500,0.0000
+41,riemann,B,canal C3 perdu + réparé,canal_repare,C3,0.5278,0.5500,0.0222
+41,riemann,B,canal Cz perdu,canal,Cz,0.5278,0.5500,0.0222
+41,riemann,B,canal Cz perdu + réparé,canal_repare,Cz,0.5694,0.5500,-0.0194
+41,riemann,B,canal C4 perdu,canal,C4,0.5056,0.5500,0.0444
+41,riemann,B,canal C4 perdu + réparé,canal_repare,C4,0.5722,0.5500,-0.0222
+42,riemann,B,propre,propre,,0.9333,0.9333,0.0000
+42,riemann,B,bruit 20 dB,bruit,20 dB,0.8667,0.9333,0.0667
+42,riemann,B,bruit 10 dB,bruit,10 dB,0.5778,0.9333,0.3556
+42,riemann,B,bruit 5 dB,bruit,5 dB,0.5111,0.9333,0.4222
+42,riemann,B,bruit 0 dB,bruit,0 dB,0.4889,0.9333,0.4444
+42,riemann,B,clignements 100 µV,clignement,100 µV,0.9333,0.9333,0.0000
+42,riemann,B,clignements 150 µV,clignement,150 µV,0.9333,0.9333,0.0000
+42,riemann,B,clignements 200 µV,clignement,200 µV,0.9333,0.9333,0.0000
+42,riemann,B,canal C3 perdu,canal,C3,0.9333,0.9333,0.0000
+42,riemann,B,canal C3 perdu + réparé,canal_repare,C3,0.8444,0.9333,0.0889
+42,riemann,B,canal Cz perdu,canal,Cz,0.9333,0.9333,0.0000
+42,riemann,B,canal Cz perdu + réparé,canal_repare,Cz,0.9333,0.9333,0.0000
+42,riemann,B,canal C4 perdu,canal,C4,0.9556,0.9333,-0.0222
+42,riemann,B,canal C4 perdu + réparé,canal_repare,C4,0.4889,0.9333,0.4444
+43,riemann,B,propre,propre,,0.8222,0.8222,0.0000
+43,riemann,B,bruit 20 dB,bruit,20 dB,0.7556,0.8222,0.0667
+43,riemann,B,bruit 10 dB,bruit,10 dB,0.6667,0.8222,0.1556
+43,riemann,B,bruit 5 dB,bruit,5 dB,0.4889,0.8222,0.3333
+43,riemann,B,bruit 0 dB,bruit,0 dB,0.4889,0.8222,0.3333
+43,riemann,B,clignements 100 µV,clignement,100 µV,0.8222,0.8222,0.0000
+43,riemann,B,clignements 150 µV,clignement,150 µV,0.8222,0.8222,0.0000
+43,riemann,B,clignements 200 µV,clignement,200 µV,0.8222,0.8222,0.0000
+43,riemann,B,canal C3 perdu,canal,C3,0.8000,0.8222,0.0222
+43,riemann,B,canal C3 perdu + réparé,canal_repare,C3,0.5778,0.8222,0.2444
+43,riemann,B,canal Cz perdu,canal,Cz,0.8444,0.8222,-0.0222
+43,riemann,B,canal Cz perdu + réparé,canal_repare,Cz,0.8222,0.8222,0.0000
+43,riemann,B,canal C4 perdu,canal,C4,0.7778,0.8222,0.0444
+43,riemann,B,canal C4 perdu + réparé,canal_repare,C4,0.7111,0.8222,0.1111
+45,riemann,B,propre,propre,,0.6667,0.6667,0.0000
+45,riemann,B,bruit 20 dB,bruit,20 dB,0.5778,0.6667,0.0889
+45,riemann,B,bruit 10 dB,bruit,10 dB,0.5333,0.6667,0.1333
+45,riemann,B,bruit 5 dB,bruit,5 dB,0.5333,0.6667,0.1333
+45,riemann,B,bruit 0 dB,bruit,0 dB,0.5333,0.6667,0.1333
+45,riemann,B,clignements 100 µV,clignement,100 µV,0.6667,0.6667,0.0000
+45,riemann,B,clignements 150 µV,clignement,150 µV,0.6667,0.6667,0.0000
+45,riemann,B,clignements 200 µV,clignement,200 µV,0.6667,0.6667,0.0000
+45,riemann,B,canal C3 perdu,canal,C3,0.5556,0.6667,0.1111
+45,riemann,B,canal C3 perdu + réparé,canal_repare,C3,0.5111,0.6667,0.1556
+45,riemann,B,canal Cz perdu,canal,Cz,0.6667,0.6667,0.0000
+45,riemann,B,canal Cz perdu + réparé,canal_repare,Cz,0.5556,0.6667,0.1111
+45,riemann,B,canal C4 perdu,canal,C4,0.6000,0.6667,0.0667
+45,riemann,B,canal C4 perdu + réparé,canal_repare,C4,0.5111,0.6667,0.1556
+46,riemann,B,propre,propre,,0.5333,0.5333,0.0000
+46,riemann,B,bruit 20 dB,bruit,20 dB,0.4667,0.5333,0.0667
+46,riemann,B,bruit 10 dB,bruit,10 dB,0.5556,0.5333,-0.0222
+46,riemann,B,bruit 5 dB,bruit,5 dB,0.5111,0.5333,0.0222
+46,riemann,B,bruit 0 dB,bruit,0 dB,0.5111,0.5333,0.0222
+46,riemann,B,clignements 100 µV,clignement,100 µV,0.5333,0.5333,0.0000
+46,riemann,B,clignements 150 µV,clignement,150 µV,0.5333,0.5333,0.0000
+46,riemann,B,clignements 200 µV,clignement,200 µV,0.5333,0.5333,0.0000
+46,riemann,B,canal C3 perdu,canal,C3,0.5556,0.5333,-0.0222
+46,riemann,B,canal C3 perdu + réparé,canal_repare,C3,0.5333,0.5333,-0.0000
+46,riemann,B,canal Cz perdu,canal,Cz,0.5556,0.5333,-0.0222
+46,riemann,B,canal Cz perdu + réparé,canal_repare,Cz,0.4444,0.5333,0.0889
+46,riemann,B,canal C4 perdu,canal,C4,0.4667,0.5333,0.0667
+46,riemann,B,canal C4 perdu + réparé,canal_repare,C4,0.5556,0.5333,-0.0222
+47,riemann,B,propre,propre,,0.4889,0.4889,0.0000
+47,riemann,B,bruit 20 dB,bruit,20 dB,0.5333,0.4889,-0.0444
+47,riemann,B,bruit 10 dB,bruit,10 dB,0.5333,0.4889,-0.0444
+47,riemann,B,bruit 5 dB,bruit,5 dB,0.5333,0.4889,-0.0444
+47,riemann,B,bruit 0 dB,bruit,0 dB,0.5333,0.4889,-0.0444
+47,riemann,B,clignements 100 µV,clignement,100 µV,0.4889,0.4889,0.0000
+47,riemann,B,clignements 150 µV,clignement,150 µV,0.4889,0.4889,0.0000
+47,riemann,B,clignements 200 µV,clignement,200 µV,0.4889,0.4889,0.0000
+47,riemann,B,canal C3 perdu,canal,C3,0.5333,0.4889,-0.0444
+47,riemann,B,canal C3 perdu + réparé,canal_repare,C3,0.5111,0.4889,-0.0222
+47,riemann,B,canal Cz perdu,canal,Cz,0.4889,0.4889,0.0000
+47,riemann,B,canal Cz perdu + réparé,canal_repare,Cz,0.4222,0.4889,0.0667
+47,riemann,B,canal C4 perdu,canal,C4,0.5333,0.4889,-0.0444
+47,riemann,B,canal C4 perdu + réparé,canal_repare,C4,0.5111,0.4889,-0.0222
+48,riemann,B,propre,propre,,0.7556,0.7556,0.0000
+48,riemann,B,bruit 20 dB,bruit,20 dB,0.7111,0.7556,0.0444
+48,riemann,B,bruit 10 dB,bruit,10 dB,0.6000,0.7556,0.1556
+48,riemann,B,bruit 5 dB,bruit,5 dB,0.5556,0.7556,0.2000
+48,riemann,B,bruit 0 dB,bruit,0 dB,0.5333,0.7556,0.2222
+48,riemann,B,clignements 100 µV,clignement,100 µV,0.7556,0.7556,0.0000
+48,riemann,B,clignements 150 µV,clignement,150 µV,0.7556,0.7556,0.0000
+48,riemann,B,clignements 200 µV,clignement,200 µV,0.7556,0.7556,0.0000
+48,riemann,B,canal C3 perdu,canal,C3,0.7778,0.7556,-0.0222
+48,riemann,B,canal C3 perdu + réparé,canal_repare,C3,0.6222,0.7556,0.1333
+48,riemann,B,canal Cz perdu,canal,Cz,0.7778,0.7556,-0.0222
+48,riemann,B,canal Cz perdu + réparé,canal_repare,Cz,0.7556,0.7556,0.0000
+48,riemann,B,canal C4 perdu,canal,C4,0.7333,0.7556,0.0222
+48,riemann,B,canal C4 perdu + réparé,canal_repare,C4,0.6222,0.7556,0.1333
+49,riemann,B,propre,propre,,0.8222,0.8222,0.0000
+49,riemann,B,bruit 20 dB,bruit,20 dB,0.6444,0.8222,0.1778
+49,riemann,B,bruit 10 dB,bruit,10 dB,0.5333,0.8222,0.2889
+49,riemann,B,bruit 5 dB,bruit,5 dB,0.5111,0.8222,0.3111
+49,riemann,B,bruit 0 dB,bruit,0 dB,0.5111,0.8222,0.3111
+49,riemann,B,clignements 100 µV,clignement,100 µV,0.8222,0.8222,0.0000
+49,riemann,B,clignements 150 µV,clignement,150 µV,0.8222,0.8222,0.0000
+49,riemann,B,clignements 200 µV,clignement,200 µV,0.8222,0.8222,0.0000
+49,riemann,B,canal C3 perdu,canal,C3,0.8222,0.8222,0.0000
+49,riemann,B,canal C3 perdu + réparé,canal_repare,C3,0.4889,0.8222,0.3333
+49,riemann,B,canal Cz perdu,canal,Cz,0.8444,0.8222,-0.0222
+49,riemann,B,canal Cz perdu + réparé,canal_repare,Cz,0.6222,0.8222,0.2000
+49,riemann,B,canal C4 perdu,canal,C4,0.8000,0.8222,0.0222
+49,riemann,B,canal C4 perdu + réparé,canal_repare,C4,0.5111,0.8222,0.3111
+50,riemann,B,propre,propre,,0.5556,0.5556,0.0000
+50,riemann,B,bruit 20 dB,bruit,20 dB,0.5111,0.5556,0.0444
+50,riemann,B,bruit 10 dB,bruit,10 dB,0.5111,0.5556,0.0444
+50,riemann,B,bruit 5 dB,bruit,5 dB,0.5111,0.5556,0.0444
+50,riemann,B,bruit 0 dB,bruit,0 dB,0.5111,0.5556,0.0444
+50,riemann,B,clignements 100 µV,clignement,100 µV,0.5556,0.5556,0.0000
+50,riemann,B,clignements 150 µV,clignement,150 µV,0.5556,0.5556,0.0000
+50,riemann,B,clignements 200 µV,clignement,200 µV,0.5556,0.5556,0.0000
+50,riemann,B,canal C3 perdu,canal,C3,0.6667,0.5556,-0.1111
+50,riemann,B,canal C3 perdu + réparé,canal_repare,C3,0.6444,0.5556,-0.0889
+50,riemann,B,canal Cz perdu,canal,Cz,0.5778,0.5556,-0.0222
+50,riemann,B,canal Cz perdu + réparé,canal_repare,Cz,0.6000,0.5556,-0.0444
+50,riemann,B,canal C4 perdu,canal,C4,0.5333,0.5556,0.0222
+50,riemann,B,canal C4 perdu + réparé,canal_repare,C4,0.6000,0.5556,-0.0444
+51,riemann,B,propre,propre,,0.3778,0.3778,0.0000
+51,riemann,B,bruit 20 dB,bruit,20 dB,0.4000,0.3778,-0.0222
+51,riemann,B,bruit 10 dB,bruit,10 dB,0.4889,0.3778,-0.1111
+51,riemann,B,bruit 5 dB,bruit,5 dB,0.4889,0.3778,-0.1111
+51,riemann,B,bruit 0 dB,bruit,0 dB,0.4667,0.3778,-0.0889
+51,riemann,B,clignements 100 µV,clignement,100 µV,0.3778,0.3778,0.0000
+51,riemann,B,clignements 150 µV,clignement,150 µV,0.3778,0.3778,0.0000
+51,riemann,B,clignements 200 µV,clignement,200 µV,0.4000,0.3778,-0.0222
+51,riemann,B,canal C3 perdu,canal,C3,0.4444,0.3778,-0.0667
+51,riemann,B,canal C3 perdu + réparé,canal_repare,C3,0.4444,0.3778,-0.0667
+51,riemann,B,canal Cz perdu,canal,Cz,0.3778,0.3778,0.0000
+51,riemann,B,canal Cz perdu + réparé,canal_repare,Cz,0.4889,0.3778,-0.1111
+51,riemann,B,canal C4 perdu,canal,C4,0.4222,0.3778,-0.0444
+51,riemann,B,canal C4 perdu + réparé,canal_repare,C4,0.4222,0.3778,-0.0444
+52,riemann,B,propre,propre,,0.7778,0.7778,0.0000
+52,riemann,B,bruit 20 dB,bruit,20 dB,0.7333,0.7778,0.0444
+52,riemann,B,bruit 10 dB,bruit,10 dB,0.6444,0.7778,0.1333
+52,riemann,B,bruit 5 dB,bruit,5 dB,0.6000,0.7778,0.1778
+52,riemann,B,bruit 0 dB,bruit,0 dB,0.5111,0.7778,0.2667
+52,riemann,B,clignements 100 µV,clignement,100 µV,0.7778,0.7778,0.0000
+52,riemann,B,clignements 150 µV,clignement,150 µV,0.7778,0.7778,0.0000
+52,riemann,B,clignements 200 µV,clignement,200 µV,0.7778,0.7778,0.0000
+52,riemann,B,canal C3 perdu,canal,C3,0.8000,0.7778,-0.0222
+52,riemann,B,canal C3 perdu + réparé,canal_repare,C3,0.5778,0.7778,0.2000
+52,riemann,B,canal Cz perdu,canal,Cz,0.7556,0.7778,0.0222
+52,riemann,B,canal Cz perdu + réparé,canal_repare,Cz,0.6667,0.7778,0.1111
+52,riemann,B,canal C4 perdu,canal,C4,0.7333,0.7778,0.0444
+52,riemann,B,canal C4 perdu + réparé,canal_repare,C4,0.6444,0.7778,0.1333
+53,riemann,B,propre,propre,,0.7556,0.7556,0.0000
+53,riemann,B,bruit 20 dB,bruit,20 dB,0.5778,0.7556,0.1778
+53,riemann,B,bruit 10 dB,bruit,10 dB,0.4889,0.7556,0.2667
+53,riemann,B,bruit 5 dB,bruit,5 dB,0.4889,0.7556,0.2667
+53,riemann,B,bruit 0 dB,bruit,0 dB,0.4889,0.7556,0.2667
+53,riemann,B,clignements 100 µV,clignement,100 µV,0.7556,0.7556,0.0000
+53,riemann,B,clignements 150 µV,clignement,150 µV,0.7556,0.7556,0.0000
+53,riemann,B,clignements 200 µV,clignement,200 µV,0.7556,0.7556,0.0000
+53,riemann,B,canal C3 perdu,canal,C3,0.8000,0.7556,-0.0444
+53,riemann,B,canal C3 perdu + réparé,canal_repare,C3,0.6444,0.7556,0.1111
+53,riemann,B,canal Cz perdu,canal,Cz,0.7556,0.7556,0.0000
+53,riemann,B,canal Cz perdu + réparé,canal_repare,Cz,0.7111,0.7556,0.0444
+53,riemann,B,canal C4 perdu,canal,C4,0.7556,0.7556,0.0000
+53,riemann,B,canal C4 perdu + réparé,canal_repare,C4,0.7556,0.7556,0.0000
+54,riemann,B,propre,propre,,0.8222,0.8222,0.0000
+54,riemann,B,bruit 20 dB,bruit,20 dB,0.6667,0.8222,0.1556
+54,riemann,B,bruit 10 dB,bruit,10 dB,0.4889,0.8222,0.3333
+54,riemann,B,bruit 5 dB,bruit,5 dB,0.4889,0.8222,0.3333
+54,riemann,B,bruit 0 dB,bruit,0 dB,0.4889,0.8222,0.3333
+54,riemann,B,clignements 100 µV,clignement,100 µV,0.8222,0.8222,0.0000
+54,riemann,B,clignements 150 µV,clignement,150 µV,0.8222,0.8222,0.0000
+54,riemann,B,clignements 200 µV,clignement,200 µV,0.8222,0.8222,0.0000
+54,riemann,B,canal C3 perdu,canal,C3,0.8222,0.8222,0.0000
+54,riemann,B,canal C3 perdu + réparé,canal_repare,C3,0.7111,0.8222,0.1111
+54,riemann,B,canal Cz perdu,canal,Cz,0.8222,0.8222,0.0000
+54,riemann,B,canal Cz perdu + réparé,canal_repare,Cz,0.8000,0.8222,0.0222
+54,riemann,B,canal C4 perdu,canal,C4,0.8000,0.8222,0.0222
+54,riemann,B,canal C4 perdu + réparé,canal_repare,C4,0.6667,0.8222,0.1556
+55,riemann,B,propre,propre,,0.8444,0.8444,0.0000
+55,riemann,B,bruit 20 dB,bruit,20 dB,0.8222,0.8444,0.0222
+55,riemann,B,bruit 10 dB,bruit,10 dB,0.6000,0.8444,0.2444
+55,riemann,B,bruit 5 dB,bruit,5 dB,0.5111,0.8444,0.3333
+55,riemann,B,bruit 0 dB,bruit,0 dB,0.4889,0.8444,0.3556
+55,riemann,B,clignements 100 µV,clignement,100 µV,0.8667,0.8444,-0.0222
+55,riemann,B,clignements 150 µV,clignement,150 µV,0.8667,0.8444,-0.0222
+55,riemann,B,clignements 200 µV,clignement,200 µV,0.8667,0.8444,-0.0222
+55,riemann,B,canal C3 perdu,canal,C3,0.8444,0.8444,0.0000
+55,riemann,B,canal C3 perdu + réparé,canal_repare,C3,0.8000,0.8444,0.0444
+55,riemann,B,canal Cz perdu,canal,Cz,0.8667,0.8444,-0.0222
+55,riemann,B,canal Cz perdu + réparé,canal_repare,Cz,0.8667,0.8444,-0.0222
+55,riemann,B,canal C4 perdu,canal,C4,0.8444,0.8444,0.0000
+55,riemann,B,canal C4 perdu + réparé,canal_repare,C4,0.5111,0.8444,0.3333
+56,riemann,B,propre,propre,,0.9111,0.9111,0.0000
+56,riemann,B,bruit 20 dB,bruit,20 dB,0.7333,0.9111,0.1778
+56,riemann,B,bruit 10 dB,bruit,10 dB,0.4889,0.9111,0.4222
+56,riemann,B,bruit 5 dB,bruit,5 dB,0.4889,0.9111,0.4222
+56,riemann,B,bruit 0 dB,bruit,0 dB,0.4889,0.9111,0.4222
+56,riemann,B,clignements 100 µV,clignement,100 µV,0.9111,0.9111,0.0000
+56,riemann,B,clignements 150 µV,clignement,150 µV,0.9111,0.9111,0.0000
+56,riemann,B,clignements 200 µV,clignement,200 µV,0.9111,0.9111,0.0000
+56,riemann,B,canal C3 perdu,canal,C3,0.8444,0.9111,0.0667
+56,riemann,B,canal C3 perdu + réparé,canal_repare,C3,0.7778,0.9111,0.1333
+56,riemann,B,canal Cz perdu,canal,Cz,0.8889,0.9111,0.0222
+56,riemann,B,canal Cz perdu + réparé,canal_repare,Cz,0.8667,0.9111,0.0444
+56,riemann,B,canal C4 perdu,canal,C4,0.8889,0.9111,0.0222
+56,riemann,B,canal C4 perdu + réparé,canal_repare,C4,0.8222,0.9111,0.0889
+57,riemann,B,propre,propre,,0.5333,0.5333,0.0000
+57,riemann,B,bruit 20 dB,bruit,20 dB,0.4889,0.5333,0.0444
+57,riemann,B,bruit 10 dB,bruit,10 dB,0.4667,0.5333,0.0667
+57,riemann,B,bruit 5 dB,bruit,5 dB,0.4667,0.5333,0.0667
+57,riemann,B,bruit 0 dB,bruit,0 dB,0.5111,0.5333,0.0222
+57,riemann,B,clignements 100 µV,clignement,100 µV,0.5333,0.5333,0.0000
+57,riemann,B,clignements 150 µV,clignement,150 µV,0.5333,0.5333,0.0000
+57,riemann,B,clignements 200 µV,clignement,200 µV,0.5333,0.5333,0.0000
+57,riemann,B,canal C3 perdu,canal,C3,0.5333,0.5333,-0.0000
+57,riemann,B,canal C3 perdu + réparé,canal_repare,C3,0.4667,0.5333,0.0667
+57,riemann,B,canal Cz perdu,canal,Cz,0.5556,0.5333,-0.0222
+57,riemann,B,canal Cz perdu + réparé,canal_repare,Cz,0.5111,0.5333,0.0222
+57,riemann,B,canal C4 perdu,canal,C4,0.5333,0.5333,-0.0000
+57,riemann,B,canal C4 perdu + réparé,canal_repare,C4,0.5333,0.5333,-0.0000
+58,riemann,B,propre,propre,,0.4667,0.4667,0.0000
+58,riemann,B,bruit 20 dB,bruit,20 dB,0.4889,0.4667,-0.0222
+58,riemann,B,bruit 10 dB,bruit,10 dB,0.5111,0.4667,-0.0444
+58,riemann,B,bruit 5 dB,bruit,5 dB,0.5333,0.4667,-0.0667
+58,riemann,B,bruit 0 dB,bruit,0 dB,0.4889,0.4667,-0.0222
+58,riemann,B,clignements 100 µV,clignement,100 µV,0.4667,0.4667,0.0000
+58,riemann,B,clignements 150 µV,clignement,150 µV,0.4667,0.4667,0.0000
+58,riemann,B,clignements 200 µV,clignement,200 µV,0.4667,0.4667,0.0000
+58,riemann,B,canal C3 perdu,canal,C3,0.5333,0.4667,-0.0667
+58,riemann,B,canal C3 perdu + réparé,canal_repare,C3,0.5333,0.4667,-0.0667
+58,riemann,B,canal Cz perdu,canal,Cz,0.4667,0.4667,0.0000
+58,riemann,B,canal Cz perdu + réparé,canal_repare,Cz,0.4444,0.4667,0.0222
+58,riemann,B,canal C4 perdu,canal,C4,0.4667,0.4667,0.0000
+58,riemann,B,canal C4 perdu + réparé,canal_repare,C4,0.4889,0.4667,-0.0222
+59,riemann,B,propre,propre,,0.4889,0.4889,0.0000
+59,riemann,B,bruit 20 dB,bruit,20 dB,0.4444,0.4889,0.0444
+59,riemann,B,bruit 10 dB,bruit,10 dB,0.5333,0.4889,-0.0444
+59,riemann,B,bruit 5 dB,bruit,5 dB,0.5111,0.4889,-0.0222
+59,riemann,B,bruit 0 dB,bruit,0 dB,0.5111,0.4889,-0.0222
+59,riemann,B,clignements 100 µV,clignement,100 µV,0.4889,0.4889,0.0000
+59,riemann,B,clignements 150 µV,clignement,150 µV,0.4889,0.4889,0.0000
+59,riemann,B,clignements 200 µV,clignement,200 µV,0.4889,0.4889,0.0000
+59,riemann,B,canal C3 perdu,canal,C3,0.5111,0.4889,-0.0222
+59,riemann,B,canal C3 perdu + réparé,canal_repare,C3,0.5556,0.4889,-0.0667
+59,riemann,B,canal Cz perdu,canal,Cz,0.5111,0.4889,-0.0222
+59,riemann,B,canal Cz perdu + réparé,canal_repare,Cz,0.4889,0.4889,0.0000
+59,riemann,B,canal C4 perdu,canal,C4,0.4667,0.4889,0.0222
+59,riemann,B,canal C4 perdu + réparé,canal_repare,C4,0.4222,0.4889,0.0667
+60,riemann,B,propre,propre,,0.8667,0.8667,0.0000
+60,riemann,B,bruit 20 dB,bruit,20 dB,0.8222,0.8667,0.0444
+60,riemann,B,bruit 10 dB,bruit,10 dB,0.7556,0.8667,0.1111
+60,riemann,B,bruit 5 dB,bruit,5 dB,0.6222,0.8667,0.2444
+60,riemann,B,bruit 0 dB,bruit,0 dB,0.5333,0.8667,0.3333
+60,riemann,B,clignements 100 µV,clignement,100 µV,0.8667,0.8667,0.0000
+60,riemann,B,clignements 150 µV,clignement,150 µV,0.8667,0.8667,0.0000
+60,riemann,B,clignements 200 µV,clignement,200 µV,0.8667,0.8667,0.0000
+60,riemann,B,canal C3 perdu,canal,C3,0.7111,0.8667,0.1556
+60,riemann,B,canal C3 perdu + réparé,canal_repare,C3,0.4889,0.8667,0.3778
+60,riemann,B,canal Cz perdu,canal,Cz,0.8667,0.8667,0.0000
+60,riemann,B,canal Cz perdu + réparé,canal_repare,Cz,0.8222,0.8667,0.0444
+60,riemann,B,canal C4 perdu,canal,C4,0.8667,0.8667,0.0000
+60,riemann,B,canal C4 perdu + réparé,canal_repare,C4,0.5111,0.8667,0.3556
+61,riemann,B,propre,propre,,0.7556,0.7556,0.0000
+61,riemann,B,bruit 20 dB,bruit,20 dB,0.7556,0.7556,0.0000
+61,riemann,B,bruit 10 dB,bruit,10 dB,0.6000,0.7556,0.1556
+61,riemann,B,bruit 5 dB,bruit,5 dB,0.5333,0.7556,0.2222
+61,riemann,B,bruit 0 dB,bruit,0 dB,0.5333,0.7556,0.2222
+61,riemann,B,clignements 100 µV,clignement,100 µV,0.7778,0.7556,-0.0222
+61,riemann,B,clignements 150 µV,clignement,150 µV,0.7778,0.7556,-0.0222
+61,riemann,B,clignements 200 µV,clignement,200 µV,0.7778,0.7556,-0.0222
+61,riemann,B,canal C3 perdu,canal,C3,0.7333,0.7556,0.0222
+61,riemann,B,canal C3 perdu + réparé,canal_repare,C3,0.5111,0.7556,0.2444
+61,riemann,B,canal Cz perdu,canal,Cz,0.7556,0.7556,0.0000
+61,riemann,B,canal Cz perdu + réparé,canal_repare,Cz,0.7556,0.7556,0.0000
+61,riemann,B,canal C4 perdu,canal,C4,0.7333,0.7556,0.0222
+61,riemann,B,canal C4 perdu + réparé,canal_repare,C4,0.7111,0.7556,0.0444
+62,riemann,B,propre,propre,,1.0000,1.0000,0.0000
+62,riemann,B,bruit 20 dB,bruit,20 dB,1.0000,1.0000,0.0000
+62,riemann,B,bruit 10 dB,bruit,10 dB,0.9333,1.0000,0.0667
+62,riemann,B,bruit 5 dB,bruit,5 dB,0.6889,1.0000,0.3111
+62,riemann,B,bruit 0 dB,bruit,0 dB,0.6222,1.0000,0.3778
+62,riemann,B,clignements 100 µV,clignement,100 µV,1.0000,1.0000,0.0000
+62,riemann,B,clignements 150 µV,clignement,150 µV,1.0000,1.0000,0.0000
+62,riemann,B,clignements 200 µV,clignement,200 µV,1.0000,1.0000,0.0000
+62,riemann,B,canal C3 perdu,canal,C3,1.0000,1.0000,0.0000
+62,riemann,B,canal C3 perdu + réparé,canal_repare,C3,0.6889,1.0000,0.3111
+62,riemann,B,canal Cz perdu,canal,Cz,1.0000,1.0000,0.0000
+62,riemann,B,canal Cz perdu + réparé,canal_repare,Cz,0.9556,1.0000,0.0444
+62,riemann,B,canal C4 perdu,canal,C4,1.0000,1.0000,0.0000
+62,riemann,B,canal C4 perdu + réparé,canal_repare,C4,0.5111,1.0000,0.4889
+63,riemann,B,propre,propre,,0.5111,0.5111,0.0000
+63,riemann,B,bruit 20 dB,bruit,20 dB,0.4667,0.5111,0.0444
+63,riemann,B,bruit 10 dB,bruit,10 dB,0.4889,0.5111,0.0222
+63,riemann,B,bruit 5 dB,bruit,5 dB,0.5111,0.5111,0.0000
+63,riemann,B,bruit 0 dB,bruit,0 dB,0.5111,0.5111,0.0000
+63,riemann,B,clignements 100 µV,clignement,100 µV,0.5111,0.5111,0.0000
+63,riemann,B,clignements 150 µV,clignement,150 µV,0.5111,0.5111,0.0000
+63,riemann,B,clignements 200 µV,clignement,200 µV,0.5111,0.5111,0.0000
+63,riemann,B,canal C3 perdu,canal,C3,0.5333,0.5111,-0.0222
+63,riemann,B,canal C3 perdu + réparé,canal_repare,C3,0.5556,0.5111,-0.0444
+63,riemann,B,canal Cz perdu,canal,Cz,0.5333,0.5111,-0.0222
+63,riemann,B,canal Cz perdu + réparé,canal_repare,Cz,0.5333,0.5111,-0.0222
+63,riemann,B,canal C4 perdu,canal,C4,0.4889,0.5111,0.0222
+63,riemann,B,canal C4 perdu + réparé,canal_repare,C4,0.5111,0.5111,-0.0000
+64,riemann,B,propre,propre,,0.5722,0.5722,0.0000
+64,riemann,B,bruit 20 dB,bruit,20 dB,0.4778,0.5722,0.0944
+64,riemann,B,bruit 10 dB,bruit,10 dB,0.5222,0.5722,0.0500
+64,riemann,B,bruit 5 dB,bruit,5 dB,0.5000,0.5722,0.0722
+64,riemann,B,bruit 0 dB,bruit,0 dB,0.5000,0.5722,0.0722
+64,riemann,B,clignements 100 µV,clignement,100 µV,0.5722,0.5722,0.0000
+64,riemann,B,clignements 150 µV,clignement,150 µV,0.5722,0.5722,0.0000
+64,riemann,B,clignements 200 µV,clignement,200 µV,0.5722,0.5722,0.0000
+64,riemann,B,canal C3 perdu,canal,C3,0.5278,0.5722,0.0444
+64,riemann,B,canal C3 perdu + réparé,canal_repare,C3,0.5222,0.5722,0.0500
+64,riemann,B,canal Cz perdu,canal,Cz,0.5722,0.5722,0.0000
+64,riemann,B,canal Cz perdu + réparé,canal_repare,Cz,0.5500,0.5722,0.0222
+64,riemann,B,canal C4 perdu,canal,C4,0.5278,0.5722,0.0444
+64,riemann,B,canal C4 perdu + réparé,canal_repare,C4,0.5500,0.5722,0.0222
+66,riemann,B,propre,propre,,0.6000,0.6000,0.0000
+66,riemann,B,bruit 20 dB,bruit,20 dB,0.4444,0.6000,0.1556
+66,riemann,B,bruit 10 dB,bruit,10 dB,0.5333,0.6000,0.0667
+66,riemann,B,bruit 5 dB,bruit,5 dB,0.5111,0.6000,0.0889
+66,riemann,B,bruit 0 dB,bruit,0 dB,0.5111,0.6000,0.0889
+66,riemann,B,clignements 100 µV,clignement,100 µV,0.6000,0.6000,0.0000
+66,riemann,B,clignements 150 µV,clignement,150 µV,0.6000,0.6000,0.0000
+66,riemann,B,clignements 200 µV,clignement,200 µV,0.6000,0.6000,0.0000
+66,riemann,B,canal C3 perdu,canal,C3,0.5778,0.6000,0.0222
+66,riemann,B,canal C3 perdu + réparé,canal_repare,C3,0.5778,0.6000,0.0222
+66,riemann,B,canal Cz perdu,canal,Cz,0.6222,0.6000,-0.0222
+66,riemann,B,canal Cz perdu + réparé,canal_repare,Cz,0.5111,0.6000,0.0889
+66,riemann,B,canal C4 perdu,canal,C4,0.5778,0.6000,0.0222
+66,riemann,B,canal C4 perdu + réparé,canal_repare,C4,0.5778,0.6000,0.0222
+67,riemann,B,propre,propre,,0.5111,0.5111,0.0000
+67,riemann,B,bruit 20 dB,bruit,20 dB,0.5111,0.5111,0.0000
+67,riemann,B,bruit 10 dB,bruit,10 dB,0.4667,0.5111,0.0444
+67,riemann,B,bruit 5 dB,bruit,5 dB,0.4889,0.5111,0.0222
+67,riemann,B,bruit 0 dB,bruit,0 dB,0.4889,0.5111,0.0222
+67,riemann,B,clignements 100 µV,clignement,100 µV,0.5111,0.5111,0.0000
+67,riemann,B,clignements 150 µV,clignement,150 µV,0.5111,0.5111,0.0000
+67,riemann,B,clignements 200 µV,clignement,200 µV,0.5111,0.5111,0.0000
+67,riemann,B,canal C3 perdu,canal,C3,0.4889,0.5111,0.0222
+67,riemann,B,canal C3 perdu + réparé,canal_repare,C3,0.5333,0.5111,-0.0222
+67,riemann,B,canal Cz perdu,canal,Cz,0.4889,0.5111,0.0222
+67,riemann,B,canal Cz perdu + réparé,canal_repare,Cz,0.5778,0.5111,-0.0667
+67,riemann,B,canal C4 perdu,canal,C4,0.5333,0.5111,-0.0222
+67,riemann,B,canal C4 perdu + réparé,canal_repare,C4,0.4444,0.5111,0.0667
+68,riemann,B,propre,propre,,0.5556,0.5556,0.0000
+68,riemann,B,bruit 20 dB,bruit,20 dB,0.5778,0.5556,-0.0222
+68,riemann,B,bruit 10 dB,bruit,10 dB,0.4667,0.5556,0.0889
+68,riemann,B,bruit 5 dB,bruit,5 dB,0.4889,0.5556,0.0667
+68,riemann,B,bruit 0 dB,bruit,0 dB,0.5111,0.5556,0.0444
+68,riemann,B,clignements 100 µV,clignement,100 µV,0.5556,0.5556,0.0000
+68,riemann,B,clignements 150 µV,clignement,150 µV,0.5556,0.5556,0.0000
+68,riemann,B,clignements 200 µV,clignement,200 µV,0.5556,0.5556,0.0000
+68,riemann,B,canal C3 perdu,canal,C3,0.5111,0.5556,0.0444
+68,riemann,B,canal C3 perdu + réparé,canal_repare,C3,0.5333,0.5556,0.0222
+68,riemann,B,canal Cz perdu,canal,Cz,0.5333,0.5556,0.0222
+68,riemann,B,canal Cz perdu + réparé,canal_repare,Cz,0.5556,0.5556,0.0000
+68,riemann,B,canal C4 perdu,canal,C4,0.5556,0.5556,0.0000
+68,riemann,B,canal C4 perdu + réparé,canal_repare,C4,0.5333,0.5556,0.0222
+69,riemann,B,propre,propre,,0.5333,0.5333,0.0000
+69,riemann,B,bruit 20 dB,bruit,20 dB,0.6444,0.5333,-0.1111
+69,riemann,B,bruit 10 dB,bruit,10 dB,0.4667,0.5333,0.0667
+69,riemann,B,bruit 5 dB,bruit,5 dB,0.4667,0.5333,0.0667
+69,riemann,B,bruit 0 dB,bruit,0 dB,0.4667,0.5333,0.0667
+69,riemann,B,clignements 100 µV,clignement,100 µV,0.5333,0.5333,0.0000
+69,riemann,B,clignements 150 µV,clignement,150 µV,0.5333,0.5333,0.0000
+69,riemann,B,clignements 200 µV,clignement,200 µV,0.5333,0.5333,0.0000
+69,riemann,B,canal C3 perdu,canal,C3,0.5556,0.5333,-0.0222
+69,riemann,B,canal C3 perdu + réparé,canal_repare,C3,0.5556,0.5333,-0.0222
+69,riemann,B,canal Cz perdu,canal,Cz,0.5778,0.5333,-0.0444
+69,riemann,B,canal Cz perdu + réparé,canal_repare,Cz,0.6000,0.5333,-0.0667
+69,riemann,B,canal C4 perdu,canal,C4,0.5556,0.5333,-0.0222
+69,riemann,B,canal C4 perdu + réparé,canal_repare,C4,0.6000,0.5333,-0.0667
+70,riemann,B,propre,propre,,0.8889,0.8889,0.0000
+70,riemann,B,bruit 20 dB,bruit,20 dB,0.7778,0.8889,0.1111
+70,riemann,B,bruit 10 dB,bruit,10 dB,0.5333,0.8889,0.3556
+70,riemann,B,bruit 5 dB,bruit,5 dB,0.4889,0.8889,0.4000
+70,riemann,B,bruit 0 dB,bruit,0 dB,0.4889,0.8889,0.4000
+70,riemann,B,clignements 100 µV,clignement,100 µV,0.8889,0.8889,0.0000
+70,riemann,B,clignements 150 µV,clignement,150 µV,0.8889,0.8889,0.0000
+70,riemann,B,clignements 200 µV,clignement,200 µV,0.8889,0.8889,0.0000
+70,riemann,B,canal C3 perdu,canal,C3,0.8667,0.8889,0.0222
+70,riemann,B,canal C3 perdu + réparé,canal_repare,C3,0.5333,0.8889,0.3556
+70,riemann,B,canal Cz perdu,canal,Cz,0.8667,0.8889,0.0222
+70,riemann,B,canal Cz perdu + réparé,canal_repare,Cz,0.8444,0.8889,0.0444
+70,riemann,B,canal C4 perdu,canal,C4,0.8444,0.8889,0.0444
+70,riemann,B,canal C4 perdu + réparé,canal_repare,C4,0.6889,0.8889,0.2000
+71,riemann,B,propre,propre,,0.8222,0.8222,0.0000
+71,riemann,B,bruit 20 dB,bruit,20 dB,0.8000,0.8222,0.0222
+71,riemann,B,bruit 10 dB,bruit,10 dB,0.4889,0.8222,0.3333
+71,riemann,B,bruit 5 dB,bruit,5 dB,0.4889,0.8222,0.3333
+71,riemann,B,bruit 0 dB,bruit,0 dB,0.4889,0.8222,0.3333
+71,riemann,B,clignements 100 µV,clignement,100 µV,0.8222,0.8222,0.0000
+71,riemann,B,clignements 150 µV,clignement,150 µV,0.8222,0.8222,0.0000
+71,riemann,B,clignements 200 µV,clignement,200 µV,0.8222,0.8222,0.0000
+71,riemann,B,canal C3 perdu,canal,C3,0.7778,0.8222,0.0444
+71,riemann,B,canal C3 perdu + réparé,canal_repare,C3,0.5556,0.8222,0.2667
+71,riemann,B,canal Cz perdu,canal,Cz,0.8000,0.8222,0.0222
+71,riemann,B,canal Cz perdu + réparé,canal_repare,Cz,0.7333,0.8222,0.0889
+71,riemann,B,canal C4 perdu,canal,C4,0.8667,0.8222,-0.0444
+71,riemann,B,canal C4 perdu + réparé,canal_repare,C4,0.4889,0.8222,0.3333
+73,riemann,B,propre,propre,,0.7222,0.7222,0.0000
+73,riemann,B,bruit 20 dB,bruit,20 dB,0.7861,0.7222,-0.0639
+73,riemann,B,bruit 10 dB,bruit,10 dB,0.5722,0.7222,0.1500
+73,riemann,B,bruit 5 dB,bruit,5 dB,0.5000,0.7222,0.2222
+73,riemann,B,bruit 0 dB,bruit,0 dB,0.5000,0.7222,0.2222
+73,riemann,B,clignements 100 µV,clignement,100 µV,0.6972,0.7222,0.0250
+73,riemann,B,clignements 150 µV,clignement,150 µV,0.6972,0.7222,0.0250
+73,riemann,B,clignements 200 µV,clignement,200 µV,0.6722,0.7222,0.0500
+73,riemann,B,canal C3 perdu,canal,C3,0.6944,0.7222,0.0278
+73,riemann,B,canal C3 perdu + réparé,canal_repare,C3,0.6222,0.7222,0.1000
+73,riemann,B,canal Cz perdu,canal,Cz,0.6944,0.7222,0.0278
+73,riemann,B,canal Cz perdu + réparé,canal_repare,Cz,0.6944,0.7222,0.0278
+73,riemann,B,canal C4 perdu,canal,C4,0.6722,0.7222,0.0500
+73,riemann,B,canal C4 perdu + réparé,canal_repare,C4,0.6250,0.7222,0.0972
+74,riemann,B,propre,propre,,0.3472,0.3472,0.0000
+74,riemann,B,bruit 20 dB,bruit,20 dB,0.4139,0.3472,-0.0667
+74,riemann,B,bruit 10 dB,bruit,10 dB,0.4889,0.3472,-0.1417
+74,riemann,B,bruit 5 dB,bruit,5 dB,0.4889,0.3472,-0.1417
+74,riemann,B,bruit 0 dB,bruit,0 dB,0.4889,0.3472,-0.1417
+74,riemann,B,clignements 100 µV,clignement,100 µV,0.3222,0.3472,0.0250
+74,riemann,B,clignements 150 µV,clignement,150 µV,0.3222,0.3472,0.0250
+74,riemann,B,clignements 200 µV,clignement,200 µV,0.3222,0.3472,0.0250
+74,riemann,B,canal C3 perdu,canal,C3,0.3000,0.3472,0.0472
+74,riemann,B,canal C3 perdu + réparé,canal_repare,C3,0.4139,0.3472,-0.0667
+74,riemann,B,canal Cz perdu,canal,Cz,0.3972,0.3472,-0.0500
+74,riemann,B,canal Cz perdu + réparé,canal_repare,Cz,0.4139,0.3472,-0.0667
+74,riemann,B,canal C4 perdu,canal,C4,0.3417,0.3472,0.0056
+74,riemann,B,canal C4 perdu + réparé,canal_repare,C4,0.4139,0.3472,-0.0667
+75,riemann,B,propre,propre,,0.7778,0.7778,0.0000
+75,riemann,B,bruit 20 dB,bruit,20 dB,0.7333,0.7778,0.0444
+75,riemann,B,bruit 10 dB,bruit,10 dB,0.6889,0.7778,0.0889
+75,riemann,B,bruit 5 dB,bruit,5 dB,0.5778,0.7778,0.2000
+75,riemann,B,bruit 0 dB,bruit,0 dB,0.5111,0.7778,0.2667
+75,riemann,B,clignements 100 µV,clignement,100 µV,0.7778,0.7778,0.0000
+75,riemann,B,clignements 150 µV,clignement,150 µV,0.7778,0.7778,0.0000
+75,riemann,B,clignements 200 µV,clignement,200 µV,0.7778,0.7778,0.0000
+75,riemann,B,canal C3 perdu,canal,C3,0.8222,0.7778,-0.0444
+75,riemann,B,canal C3 perdu + réparé,canal_repare,C3,0.6222,0.7778,0.1556
+75,riemann,B,canal Cz perdu,canal,Cz,0.7556,0.7778,0.0222
+75,riemann,B,canal Cz perdu + réparé,canal_repare,Cz,0.6444,0.7778,0.1333
+75,riemann,B,canal C4 perdu,canal,C4,0.6444,0.7778,0.1333
+75,riemann,B,canal C4 perdu + réparé,canal_repare,C4,0.5333,0.7778,0.2444
+77,riemann,B,propre,propre,,0.3333,0.3333,0.0000
+77,riemann,B,bruit 20 dB,bruit,20 dB,0.4000,0.3333,-0.0667
+77,riemann,B,bruit 10 dB,bruit,10 dB,0.5111,0.3333,-0.1778
+77,riemann,B,bruit 5 dB,bruit,5 dB,0.5111,0.3333,-0.1778
+77,riemann,B,bruit 0 dB,bruit,0 dB,0.5111,0.3333,-0.1778
+77,riemann,B,clignements 100 µV,clignement,100 µV,0.3556,0.3333,-0.0222
+77,riemann,B,clignements 150 µV,clignement,150 µV,0.3556,0.3333,-0.0222
+77,riemann,B,clignements 200 µV,clignement,200 µV,0.3556,0.3333,-0.0222
+77,riemann,B,canal C3 perdu,canal,C3,0.4222,0.3333,-0.0889
+77,riemann,B,canal C3 perdu + réparé,canal_repare,C3,0.5556,0.3333,-0.2222
+77,riemann,B,canal Cz perdu,canal,Cz,0.4000,0.3333,-0.0667
+77,riemann,B,canal Cz perdu + réparé,canal_repare,Cz,0.3111,0.3333,0.0222
+77,riemann,B,canal C4 perdu,canal,C4,0.4000,0.3333,-0.0667
+77,riemann,B,canal C4 perdu + réparé,canal_repare,C4,0.4000,0.3333,-0.0667
+78,riemann,B,propre,propre,,0.3556,0.3556,0.0000
+78,riemann,B,bruit 20 dB,bruit,20 dB,0.4000,0.3556,-0.0444
+78,riemann,B,bruit 10 dB,bruit,10 dB,0.4889,0.3556,-0.1333
+78,riemann,B,bruit 5 dB,bruit,5 dB,0.4889,0.3556,-0.1333
+78,riemann,B,bruit 0 dB,bruit,0 dB,0.4889,0.3556,-0.1333
+78,riemann,B,clignements 100 µV,clignement,100 µV,0.3556,0.3556,0.0000
+78,riemann,B,clignements 150 µV,clignement,150 µV,0.3556,0.3556,0.0000
+78,riemann,B,clignements 200 µV,clignement,200 µV,0.3556,0.3556,0.0000
+78,riemann,B,canal C3 perdu,canal,C3,0.3556,0.3556,0.0000
+78,riemann,B,canal C3 perdu + réparé,canal_repare,C3,0.4000,0.3556,-0.0444
+78,riemann,B,canal Cz perdu,canal,Cz,0.4000,0.3556,-0.0444
+78,riemann,B,canal Cz perdu + réparé,canal_repare,Cz,0.4222,0.3556,-0.0667
+78,riemann,B,canal C4 perdu,canal,C4,0.3778,0.3556,-0.0222
+78,riemann,B,canal C4 perdu + réparé,canal_repare,C4,0.4444,0.3556,-0.0889
+79,riemann,B,propre,propre,,0.5556,0.5556,0.0000
+79,riemann,B,bruit 20 dB,bruit,20 dB,0.5111,0.5556,0.0444
+79,riemann,B,bruit 10 dB,bruit,10 dB,0.4444,0.5556,0.1111
+79,riemann,B,bruit 5 dB,bruit,5 dB,0.5111,0.5556,0.0444
+79,riemann,B,bruit 0 dB,bruit,0 dB,0.5111,0.5556,0.0444
+79,riemann,B,clignements 100 µV,clignement,100 µV,0.5556,0.5556,0.0000
+79,riemann,B,clignements 150 µV,clignement,150 µV,0.5556,0.5556,0.0000
+79,riemann,B,clignements 200 µV,clignement,200 µV,0.5556,0.5556,0.0000
+79,riemann,B,canal C3 perdu,canal,C3,0.6000,0.5556,-0.0444
+79,riemann,B,canal C3 perdu + réparé,canal_repare,C3,0.5778,0.5556,-0.0222
+79,riemann,B,canal Cz perdu,canal,Cz,0.6000,0.5556,-0.0444
+79,riemann,B,canal Cz perdu + réparé,canal_repare,Cz,0.6000,0.5556,-0.0444
+79,riemann,B,canal C4 perdu,canal,C4,0.5778,0.5556,-0.0222
+79,riemann,B,canal C4 perdu + réparé,canal_repare,C4,0.5778,0.5556,-0.0222
+80,riemann,B,propre,propre,,0.4667,0.4667,0.0000
+80,riemann,B,bruit 20 dB,bruit,20 dB,0.4444,0.4667,0.0222
+80,riemann,B,bruit 10 dB,bruit,10 dB,0.4889,0.4667,-0.0222
+80,riemann,B,bruit 5 dB,bruit,5 dB,0.4667,0.4667,0.0000
+80,riemann,B,bruit 0 dB,bruit,0 dB,0.4889,0.4667,-0.0222
+80,riemann,B,clignements 100 µV,clignement,100 µV,0.4667,0.4667,0.0000
+80,riemann,B,clignements 150 µV,clignement,150 µV,0.4667,0.4667,0.0000
+80,riemann,B,clignements 200 µV,clignement,200 µV,0.4667,0.4667,0.0000
+80,riemann,B,canal C3 perdu,canal,C3,0.4667,0.4667,0.0000
+80,riemann,B,canal C3 perdu + réparé,canal_repare,C3,0.4000,0.4667,0.0667
+80,riemann,B,canal Cz perdu,canal,Cz,0.4222,0.4667,0.0444
+80,riemann,B,canal Cz perdu + réparé,canal_repare,Cz,0.5111,0.4667,-0.0444
+80,riemann,B,canal C4 perdu,canal,C4,0.4222,0.4667,0.0444
+80,riemann,B,canal C4 perdu + réparé,canal_repare,C4,0.5111,0.4667,-0.0444
+81,riemann,B,propre,propre,,0.4889,0.4889,0.0000
+81,riemann,B,bruit 20 dB,bruit,20 dB,0.5111,0.4889,-0.0222
+81,riemann,B,bruit 10 dB,bruit,10 dB,0.5111,0.4889,-0.0222
+81,riemann,B,bruit 5 dB,bruit,5 dB,0.5111,0.4889,-0.0222
+81,riemann,B,bruit 0 dB,bruit,0 dB,0.5111,0.4889,-0.0222
+81,riemann,B,clignements 100 µV,clignement,100 µV,0.4889,0.4889,0.0000
+81,riemann,B,clignements 150 µV,clignement,150 µV,0.4889,0.4889,0.0000
+81,riemann,B,clignements 200 µV,clignement,200 µV,0.4889,0.4889,0.0000
+81,riemann,B,canal C3 perdu,canal,C3,0.4889,0.4889,0.0000
+81,riemann,B,canal C3 perdu + réparé,canal_repare,C3,0.5333,0.4889,-0.0444
+81,riemann,B,canal Cz perdu,canal,Cz,0.5111,0.4889,-0.0222
+81,riemann,B,canal Cz perdu + réparé,canal_repare,Cz,0.5778,0.4889,-0.0889
+81,riemann,B,canal C4 perdu,canal,C4,0.5111,0.4889,-0.0222
+81,riemann,B,canal C4 perdu + réparé,canal_repare,C4,0.6000,0.4889,-0.1111
+82,riemann,B,propre,propre,,0.6222,0.6222,0.0000
+82,riemann,B,bruit 20 dB,bruit,20 dB,0.6000,0.6222,0.0222
+82,riemann,B,bruit 10 dB,bruit,10 dB,0.5556,0.6222,0.0667
+82,riemann,B,bruit 5 dB,bruit,5 dB,0.5778,0.6222,0.0444
+82,riemann,B,bruit 0 dB,bruit,0 dB,0.4889,0.6222,0.1333
+82,riemann,B,clignements 100 µV,clignement,100 µV,0.6222,0.6222,0.0000
+82,riemann,B,clignements 150 µV,clignement,150 µV,0.6222,0.6222,0.0000
+82,riemann,B,clignements 200 µV,clignement,200 µV,0.6222,0.6222,0.0000
+82,riemann,B,canal C3 perdu,canal,C3,0.6222,0.6222,0.0000
+82,riemann,B,canal C3 perdu + réparé,canal_repare,C3,0.5778,0.6222,0.0444
+82,riemann,B,canal Cz perdu,canal,Cz,0.6000,0.6222,0.0222
+82,riemann,B,canal Cz perdu + réparé,canal_repare,Cz,0.6222,0.6222,0.0000
+82,riemann,B,canal C4 perdu,canal,C4,0.6000,0.6222,0.0222
+82,riemann,B,canal C4 perdu + réparé,canal_repare,C4,0.5111,0.6222,0.1111
+83,riemann,B,propre,propre,,0.6667,0.6667,0.0000
+83,riemann,B,bruit 20 dB,bruit,20 dB,0.6889,0.6667,-0.0222
+83,riemann,B,bruit 10 dB,bruit,10 dB,0.4889,0.6667,0.1778
+83,riemann,B,bruit 5 dB,bruit,5 dB,0.4667,0.6667,0.2000
+83,riemann,B,bruit 0 dB,bruit,0 dB,0.4444,0.6667,0.2222
+83,riemann,B,clignements 100 µV,clignement,100 µV,0.6667,0.6667,0.0000
+83,riemann,B,clignements 150 µV,clignement,150 µV,0.6667,0.6667,0.0000
+83,riemann,B,clignements 200 µV,clignement,200 µV,0.6667,0.6667,0.0000
+83,riemann,B,canal C3 perdu,canal,C3,0.6444,0.6667,0.0222
+83,riemann,B,canal C3 perdu + réparé,canal_repare,C3,0.6222,0.6667,0.0444
+83,riemann,B,canal Cz perdu,canal,Cz,0.6667,0.6667,0.0000
+83,riemann,B,canal Cz perdu + réparé,canal_repare,Cz,0.7111,0.6667,-0.0444
+83,riemann,B,canal C4 perdu,canal,C4,0.6000,0.6667,0.0667
+83,riemann,B,canal C4 perdu + réparé,canal_repare,C4,0.4667,0.6667,0.2000
+84,riemann,B,propre,propre,,0.6444,0.6444,0.0000
+84,riemann,B,bruit 20 dB,bruit,20 dB,0.6444,0.6444,0.0000
+84,riemann,B,bruit 10 dB,bruit,10 dB,0.7333,0.6444,-0.0889
+84,riemann,B,bruit 5 dB,bruit,5 dB,0.6444,0.6444,0.0000
+84,riemann,B,bruit 0 dB,bruit,0 dB,0.5333,0.6444,0.1111
+84,riemann,B,clignements 100 µV,clignement,100 µV,0.6444,0.6444,0.0000
+84,riemann,B,clignements 150 µV,clignement,150 µV,0.6444,0.6444,0.0000
+84,riemann,B,clignements 200 µV,clignement,200 µV,0.6444,0.6444,0.0000
+84,riemann,B,canal C3 perdu,canal,C3,0.6444,0.6444,0.0000
+84,riemann,B,canal C3 perdu + réparé,canal_repare,C3,0.6000,0.6444,0.0444
+84,riemann,B,canal Cz perdu,canal,Cz,0.6222,0.6444,0.0222
+84,riemann,B,canal Cz perdu + réparé,canal_repare,Cz,0.6889,0.6444,-0.0444
+84,riemann,B,canal C4 perdu,canal,C4,0.6667,0.6444,-0.0222
+84,riemann,B,canal C4 perdu + réparé,canal_repare,C4,0.6222,0.6444,0.0222
+85,riemann,B,propre,propre,,0.9333,0.9333,0.0000
+85,riemann,B,bruit 20 dB,bruit,20 dB,0.9333,0.9333,0.0000
+85,riemann,B,bruit 10 dB,bruit,10 dB,0.9111,0.9333,0.0222
+85,riemann,B,bruit 5 dB,bruit,5 dB,0.9111,0.9333,0.0222
+85,riemann,B,bruit 0 dB,bruit,0 dB,0.8444,0.9333,0.0889
+85,riemann,B,clignements 100 µV,clignement,100 µV,0.9333,0.9333,0.0000
+85,riemann,B,clignements 150 µV,clignement,150 µV,0.9333,0.9333,0.0000
+85,riemann,B,clignements 200 µV,clignement,200 µV,0.9333,0.9333,0.0000
+85,riemann,B,canal C3 perdu,canal,C3,0.9333,0.9333,0.0000
+85,riemann,B,canal C3 perdu + réparé,canal_repare,C3,0.8444,0.9333,0.0889
+85,riemann,B,canal Cz perdu,canal,Cz,0.9333,0.9333,0.0000
+85,riemann,B,canal Cz perdu + réparé,canal_repare,Cz,0.8667,0.9333,0.0667
+85,riemann,B,canal C4 perdu,canal,C4,0.9333,0.9333,0.0000
+85,riemann,B,canal C4 perdu + réparé,canal_repare,C4,0.7778,0.9333,0.1556
+86,riemann,B,propre,propre,,0.6667,0.6667,0.0000
+86,riemann,B,bruit 20 dB,bruit,20 dB,0.6000,0.6667,0.0667
+86,riemann,B,bruit 10 dB,bruit,10 dB,0.4889,0.6667,0.1778
+86,riemann,B,bruit 5 dB,bruit,5 dB,0.4889,0.6667,0.1778
+86,riemann,B,bruit 0 dB,bruit,0 dB,0.4889,0.6667,0.1778
+86,riemann,B,clignements 100 µV,clignement,100 µV,0.6667,0.6667,0.0000
+86,riemann,B,clignements 150 µV,clignement,150 µV,0.6667,0.6667,0.0000
+86,riemann,B,clignements 200 µV,clignement,200 µV,0.6667,0.6667,0.0000
+86,riemann,B,canal C3 perdu,canal,C3,0.6667,0.6667,0.0000
+86,riemann,B,canal C3 perdu + réparé,canal_repare,C3,0.6222,0.6667,0.0444
+86,riemann,B,canal Cz perdu,canal,Cz,0.6222,0.6667,0.0444
+86,riemann,B,canal Cz perdu + réparé,canal_repare,Cz,0.6222,0.6667,0.0444
+86,riemann,B,canal C4 perdu,canal,C4,0.6667,0.6667,0.0000
+86,riemann,B,canal C4 perdu + réparé,canal_repare,C4,0.5778,0.6667,0.0889
+89,riemann,B,propre,propre,,0.5778,0.5778,0.0000
+89,riemann,B,bruit 20 dB,bruit,20 dB,0.6000,0.5778,-0.0222
+89,riemann,B,bruit 10 dB,bruit,10 dB,0.5556,0.5778,0.0222
+89,riemann,B,bruit 5 dB,bruit,5 dB,0.5556,0.5778,0.0222
+89,riemann,B,bruit 0 dB,bruit,0 dB,0.5111,0.5778,0.0667
+89,riemann,B,clignements 100 µV,clignement,100 µV,0.5778,0.5778,0.0000
+89,riemann,B,clignements 150 µV,clignement,150 µV,0.5778,0.5778,0.0000
+89,riemann,B,clignements 200 µV,clignement,200 µV,0.6000,0.5778,-0.0222
+89,riemann,B,canal C3 perdu,canal,C3,0.5778,0.5778,0.0000
+89,riemann,B,canal C3 perdu + réparé,canal_repare,C3,0.7111,0.5778,-0.1333
+89,riemann,B,canal Cz perdu,canal,Cz,0.6000,0.5778,-0.0222
+89,riemann,B,canal Cz perdu + réparé,canal_repare,Cz,0.6889,0.5778,-0.1111
+89,riemann,B,canal C4 perdu,canal,C4,0.5333,0.5778,0.0444
+89,riemann,B,canal C4 perdu + réparé,canal_repare,C4,0.4667,0.5778,0.1111
+90,riemann,B,propre,propre,,0.7111,0.7111,0.0000
+90,riemann,B,bruit 20 dB,bruit,20 dB,0.5556,0.7111,0.1556
+90,riemann,B,bruit 10 dB,bruit,10 dB,0.4889,0.7111,0.2222
+90,riemann,B,bruit 5 dB,bruit,5 dB,0.4889,0.7111,0.2222
+90,riemann,B,bruit 0 dB,bruit,0 dB,0.4889,0.7111,0.2222
+90,riemann,B,clignements 100 µV,clignement,100 µV,0.7111,0.7111,0.0000
+90,riemann,B,clignements 150 µV,clignement,150 µV,0.7111,0.7111,0.0000
+90,riemann,B,clignements 200 µV,clignement,200 µV,0.7111,0.7111,0.0000
+90,riemann,B,canal C3 perdu,canal,C3,0.7111,0.7111,0.0000
+90,riemann,B,canal C3 perdu + réparé,canal_repare,C3,0.5556,0.7111,0.1556
+90,riemann,B,canal Cz perdu,canal,Cz,0.6444,0.7111,0.0667
+90,riemann,B,canal Cz perdu + réparé,canal_repare,Cz,0.5556,0.7111,0.1556
+90,riemann,B,canal C4 perdu,canal,C4,0.5333,0.7111,0.1778
+90,riemann,B,canal C4 perdu + réparé,canal_repare,C4,0.5778,0.7111,0.1333
+91,riemann,B,propre,propre,,0.4222,0.4222,0.0000
+91,riemann,B,bruit 20 dB,bruit,20 dB,0.5111,0.4222,-0.0889
+91,riemann,B,bruit 10 dB,bruit,10 dB,0.5111,0.4222,-0.0889
+91,riemann,B,bruit 5 dB,bruit,5 dB,0.5111,0.4222,-0.0889
+91,riemann,B,bruit 0 dB,bruit,0 dB,0.5111,0.4222,-0.0889
+91,riemann,B,clignements 100 µV,clignement,100 µV,0.4222,0.4222,0.0000
+91,riemann,B,clignements 150 µV,clignement,150 µV,0.4222,0.4222,0.0000
+91,riemann,B,clignements 200 µV,clignement,200 µV,0.4222,0.4222,0.0000
+91,riemann,B,canal C3 perdu,canal,C3,0.4444,0.4222,-0.0222
+91,riemann,B,canal C3 perdu + réparé,canal_repare,C3,0.4889,0.4222,-0.0667
+91,riemann,B,canal Cz perdu,canal,Cz,0.4444,0.4222,-0.0222
+91,riemann,B,canal Cz perdu + réparé,canal_repare,Cz,0.4444,0.4222,-0.0222
+91,riemann,B,canal C4 perdu,canal,C4,0.4444,0.4222,-0.0222
+91,riemann,B,canal C4 perdu + réparé,canal_repare,C4,0.4889,0.4222,-0.0667
+93,riemann,B,propre,propre,,0.8667,0.8667,0.0000
+93,riemann,B,bruit 20 dB,bruit,20 dB,0.8889,0.8667,-0.0222
+93,riemann,B,bruit 10 dB,bruit,10 dB,0.6889,0.8667,0.1778
+93,riemann,B,bruit 5 dB,bruit,5 dB,0.5111,0.8667,0.3556
+93,riemann,B,bruit 0 dB,bruit,0 dB,0.4889,0.8667,0.3778
+93,riemann,B,clignements 100 µV,clignement,100 µV,0.8667,0.8667,0.0000
+93,riemann,B,clignements 150 µV,clignement,150 µV,0.8667,0.8667,0.0000
+93,riemann,B,clignements 200 µV,clignement,200 µV,0.8667,0.8667,0.0000
+93,riemann,B,canal C3 perdu,canal,C3,0.8667,0.8667,0.0000
+93,riemann,B,canal C3 perdu + réparé,canal_repare,C3,0.7556,0.8667,0.1111
+93,riemann,B,canal Cz perdu,canal,Cz,0.8444,0.8667,0.0222
+93,riemann,B,canal Cz perdu + réparé,canal_repare,Cz,0.7333,0.8667,0.1333
+93,riemann,B,canal C4 perdu,canal,C4,0.8444,0.8667,0.0222
+93,riemann,B,canal C4 perdu + réparé,canal_repare,C4,0.5111,0.8667,0.3556
+94,riemann,B,propre,propre,,0.9333,0.9333,0.0000
+94,riemann,B,bruit 20 dB,bruit,20 dB,0.9778,0.9333,-0.0444
+94,riemann,B,bruit 10 dB,bruit,10 dB,0.6889,0.9333,0.2444
+94,riemann,B,bruit 5 dB,bruit,5 dB,0.5333,0.9333,0.4000
+94,riemann,B,bruit 0 dB,bruit,0 dB,0.4889,0.9333,0.4444
+94,riemann,B,clignements 100 µV,clignement,100 µV,0.9333,0.9333,0.0000
+94,riemann,B,clignements 150 µV,clignement,150 µV,0.9333,0.9333,0.0000
+94,riemann,B,clignements 200 µV,clignement,200 µV,0.9333,0.9333,0.0000
+94,riemann,B,canal C3 perdu,canal,C3,0.9556,0.9333,-0.0222
+94,riemann,B,canal C3 perdu + réparé,canal_repare,C3,0.8444,0.9333,0.0889
+94,riemann,B,canal Cz perdu,canal,Cz,0.9333,0.9333,0.0000
+94,riemann,B,canal Cz perdu + réparé,canal_repare,Cz,0.9556,0.9333,-0.0222
+94,riemann,B,canal C4 perdu,canal,C4,0.9333,0.9333,0.0000
+94,riemann,B,canal C4 perdu + réparé,canal_repare,C4,0.5111,0.9333,0.4222
+95,riemann,B,propre,propre,,0.5778,0.5778,0.0000
+95,riemann,B,bruit 20 dB,bruit,20 dB,0.6000,0.5778,-0.0222
+95,riemann,B,bruit 10 dB,bruit,10 dB,0.4889,0.5778,0.0889
+95,riemann,B,bruit 5 dB,bruit,5 dB,0.4889,0.5778,0.0889
+95,riemann,B,bruit 0 dB,bruit,0 dB,0.4889,0.5778,0.0889
+95,riemann,B,clignements 100 µV,clignement,100 µV,0.5778,0.5778,0.0000
+95,riemann,B,clignements 150 µV,clignement,150 µV,0.5778,0.5778,0.0000
+95,riemann,B,clignements 200 µV,clignement,200 µV,0.5778,0.5778,0.0000
+95,riemann,B,canal C3 perdu,canal,C3,0.5778,0.5778,-0.0000
+95,riemann,B,canal C3 perdu + réparé,canal_repare,C3,0.5556,0.5778,0.0222
+95,riemann,B,canal Cz perdu,canal,Cz,0.5556,0.5778,0.0222
+95,riemann,B,canal Cz perdu + réparé,canal_repare,Cz,0.5111,0.5778,0.0667
+95,riemann,B,canal C4 perdu,canal,C4,0.5111,0.5778,0.0667
+95,riemann,B,canal C4 perdu + réparé,canal_repare,C4,0.5111,0.5778,0.0667
+96,riemann,B,propre,propre,,0.5333,0.5333,0.0000
+96,riemann,B,bruit 20 dB,bruit,20 dB,0.5111,0.5333,0.0222
+96,riemann,B,bruit 10 dB,bruit,10 dB,0.5111,0.5333,0.0222
+96,riemann,B,bruit 5 dB,bruit,5 dB,0.5111,0.5333,0.0222
+96,riemann,B,bruit 0 dB,bruit,0 dB,0.5111,0.5333,0.0222
+96,riemann,B,clignements 100 µV,clignement,100 µV,0.5333,0.5333,0.0000
+96,riemann,B,clignements 150 µV,clignement,150 µV,0.5333,0.5333,0.0000
+96,riemann,B,clignements 200 µV,clignement,200 µV,0.5333,0.5333,0.0000
+96,riemann,B,canal C3 perdu,canal,C3,0.5111,0.5333,0.0222
+96,riemann,B,canal C3 perdu + réparé,canal_repare,C3,0.5111,0.5333,0.0222
+96,riemann,B,canal Cz perdu,canal,Cz,0.5111,0.5333,0.0222
+96,riemann,B,canal Cz perdu + réparé,canal_repare,Cz,0.5333,0.5333,0.0000
+96,riemann,B,canal C4 perdu,canal,C4,0.5111,0.5333,0.0222
+96,riemann,B,canal C4 perdu + réparé,canal_repare,C4,0.5111,0.5333,0.0222
+97,riemann,B,propre,propre,,0.5556,0.5556,0.0000
+97,riemann,B,bruit 20 dB,bruit,20 dB,0.5778,0.5556,-0.0222
+97,riemann,B,bruit 10 dB,bruit,10 dB,0.4667,0.5556,0.0889
+97,riemann,B,bruit 5 dB,bruit,5 dB,0.4889,0.5556,0.0667
+97,riemann,B,bruit 0 dB,bruit,0 dB,0.4889,0.5556,0.0667
+97,riemann,B,clignements 100 µV,clignement,100 µV,0.5556,0.5556,0.0000
+97,riemann,B,clignements 150 µV,clignement,150 µV,0.5556,0.5556,0.0000
+97,riemann,B,clignements 200 µV,clignement,200 µV,0.5556,0.5556,0.0000
+97,riemann,B,canal C3 perdu,canal,C3,0.5778,0.5556,-0.0222
+97,riemann,B,canal C3 perdu + réparé,canal_repare,C3,0.5333,0.5556,0.0222
+97,riemann,B,canal Cz perdu,canal,Cz,0.5333,0.5556,0.0222
+97,riemann,B,canal Cz perdu + réparé,canal_repare,Cz,0.6000,0.5556,-0.0444
+97,riemann,B,canal C4 perdu,canal,C4,0.5333,0.5556,0.0222
+97,riemann,B,canal C4 perdu + réparé,canal_repare,C4,0.5111,0.5556,0.0444
+98,riemann,B,propre,propre,,0.6222,0.6222,0.0000
+98,riemann,B,bruit 20 dB,bruit,20 dB,0.6222,0.6222,-0.0000
+98,riemann,B,bruit 10 dB,bruit,10 dB,0.5556,0.6222,0.0667
+98,riemann,B,bruit 5 dB,bruit,5 dB,0.5111,0.6222,0.1111
+98,riemann,B,bruit 0 dB,bruit,0 dB,0.5111,0.6222,0.1111
+98,riemann,B,clignements 100 µV,clignement,100 µV,0.6222,0.6222,0.0000
+98,riemann,B,clignements 150 µV,clignement,150 µV,0.6222,0.6222,0.0000
+98,riemann,B,clignements 200 µV,clignement,200 µV,0.6222,0.6222,0.0000
+98,riemann,B,canal C3 perdu,canal,C3,0.6222,0.6222,-0.0000
+98,riemann,B,canal C3 perdu + réparé,canal_repare,C3,0.7111,0.6222,-0.0889
+98,riemann,B,canal Cz perdu,canal,Cz,0.6222,0.6222,0.0000
+98,riemann,B,canal Cz perdu + réparé,canal_repare,Cz,0.6000,0.6222,0.0222
+98,riemann,B,canal C4 perdu,canal,C4,0.6000,0.6222,0.0222
+98,riemann,B,canal C4 perdu + réparé,canal_repare,C4,0.5333,0.6222,0.0889
+99,riemann,B,propre,propre,,0.5111,0.5111,0.0000
+99,riemann,B,bruit 20 dB,bruit,20 dB,0.5111,0.5111,0.0000
+99,riemann,B,bruit 10 dB,bruit,10 dB,0.5111,0.5111,0.0000
+99,riemann,B,bruit 5 dB,bruit,5 dB,0.5111,0.5111,0.0000
+99,riemann,B,bruit 0 dB,bruit,0 dB,0.4889,0.5111,0.0222
+99,riemann,B,clignements 100 µV,clignement,100 µV,0.5111,0.5111,0.0000
+99,riemann,B,clignements 150 µV,clignement,150 µV,0.5111,0.5111,0.0000
+99,riemann,B,clignements 200 µV,clignement,200 µV,0.5111,0.5111,0.0000
+99,riemann,B,canal C3 perdu,canal,C3,0.5778,0.5111,-0.0667
+99,riemann,B,canal C3 perdu + réparé,canal_repare,C3,0.5111,0.5111,0.0000
+99,riemann,B,canal Cz perdu,canal,Cz,0.5333,0.5111,-0.0222
+99,riemann,B,canal Cz perdu + réparé,canal_repare,Cz,0.5111,0.5111,0.0000
+99,riemann,B,canal C4 perdu,canal,C4,0.5111,0.5111,0.0000
+99,riemann,B,canal C4 perdu + réparé,canal_repare,C4,0.4667,0.5111,0.0444
+101,riemann,B,propre,propre,,0.4667,0.4667,0.0000
+101,riemann,B,bruit 20 dB,bruit,20 dB,0.4889,0.4667,-0.0222
+101,riemann,B,bruit 10 dB,bruit,10 dB,0.4667,0.4667,0.0000
+101,riemann,B,bruit 5 dB,bruit,5 dB,0.4667,0.4667,0.0000
+101,riemann,B,bruit 0 dB,bruit,0 dB,0.4667,0.4667,0.0000
+101,riemann,B,clignements 100 µV,clignement,100 µV,0.4667,0.4667,0.0000
+101,riemann,B,clignements 150 µV,clignement,150 µV,0.4667,0.4667,0.0000
+101,riemann,B,clignements 200 µV,clignement,200 µV,0.4667,0.4667,0.0000
+101,riemann,B,canal C3 perdu,canal,C3,0.4444,0.4667,0.0222
+101,riemann,B,canal C3 perdu + réparé,canal_repare,C3,0.4444,0.4667,0.0222
+101,riemann,B,canal Cz perdu,canal,Cz,0.4667,0.4667,-0.0000
+101,riemann,B,canal Cz perdu + réparé,canal_repare,Cz,0.4889,0.4667,-0.0222
+101,riemann,B,canal C4 perdu,canal,C4,0.4667,0.4667,0.0000
+101,riemann,B,canal C4 perdu + réparé,canal_repare,C4,0.5111,0.4667,-0.0444
+102,riemann,B,propre,propre,,0.7389,0.7389,0.0000
+102,riemann,B,bruit 20 dB,bruit,20 dB,0.6139,0.7389,0.1250
+102,riemann,B,bruit 10 dB,bruit,10 dB,0.5000,0.7389,0.2389
+102,riemann,B,bruit 5 dB,bruit,5 dB,0.5000,0.7389,0.2389
+102,riemann,B,bruit 0 dB,bruit,0 dB,0.5000,0.7389,0.2389
+102,riemann,B,clignements 100 µV,clignement,100 µV,0.7389,0.7389,0.0000
+102,riemann,B,clignements 150 µV,clignement,150 µV,0.7389,0.7389,0.0000
+102,riemann,B,clignements 200 µV,clignement,200 µV,0.7389,0.7389,0.0000
+102,riemann,B,canal C3 perdu,canal,C3,0.6889,0.7389,0.0500
+102,riemann,B,canal C3 perdu + réparé,canal_repare,C3,0.5000,0.7389,0.2389
+102,riemann,B,canal Cz perdu,canal,Cz,0.6444,0.7389,0.0944
+102,riemann,B,canal Cz perdu + réparé,canal_repare,Cz,0.6667,0.7389,0.0722
+102,riemann,B,canal C4 perdu,canal,C4,0.5694,0.7389,0.1694
+102,riemann,B,canal C4 perdu + réparé,canal_repare,C4,0.5000,0.7389,0.2389
+105,riemann,B,propre,propre,,0.7556,0.7556,0.0000
+105,riemann,B,bruit 20 dB,bruit,20 dB,0.6444,0.7556,0.1111
+105,riemann,B,bruit 10 dB,bruit,10 dB,0.4889,0.7556,0.2667
+105,riemann,B,bruit 5 dB,bruit,5 dB,0.4889,0.7556,0.2667
+105,riemann,B,bruit 0 dB,bruit,0 dB,0.4889,0.7556,0.2667
+105,riemann,B,clignements 100 µV,clignement,100 µV,0.7778,0.7556,-0.0222
+105,riemann,B,clignements 150 µV,clignement,150 µV,0.7778,0.7556,-0.0222
+105,riemann,B,clignements 200 µV,clignement,200 µV,0.7556,0.7556,0.0000
+105,riemann,B,canal C3 perdu,canal,C3,0.6889,0.7556,0.0667
+105,riemann,B,canal C3 perdu + réparé,canal_repare,C3,0.6000,0.7556,0.1556
+105,riemann,B,canal Cz perdu,canal,Cz,0.6222,0.7556,0.1333
+105,riemann,B,canal Cz perdu + réparé,canal_repare,Cz,0.5778,0.7556,0.1778
+105,riemann,B,canal C4 perdu,canal,C4,0.7556,0.7556,0.0000
+105,riemann,B,canal C4 perdu + réparé,canal_repare,C4,0.7556,0.7556,0.0000
+107,riemann,B,propre,propre,,0.5778,0.5778,0.0000
+107,riemann,B,bruit 20 dB,bruit,20 dB,0.5778,0.5778,0.0000
+107,riemann,B,bruit 10 dB,bruit,10 dB,0.4889,0.5778,0.0889
+107,riemann,B,bruit 5 dB,bruit,5 dB,0.5111,0.5778,0.0667
+107,riemann,B,bruit 0 dB,bruit,0 dB,0.5333,0.5778,0.0444
+107,riemann,B,clignements 100 µV,clignement,100 µV,0.5556,0.5778,0.0222
+107,riemann,B,clignements 150 µV,clignement,150 µV,0.5556,0.5778,0.0222
+107,riemann,B,clignements 200 µV,clignement,200 µV,0.5556,0.5778,0.0222
+107,riemann,B,canal C3 perdu,canal,C3,0.5333,0.5778,0.0444
+107,riemann,B,canal C3 perdu + réparé,canal_repare,C3,0.5778,0.5778,0.0000
+107,riemann,B,canal Cz perdu,canal,Cz,0.6000,0.5778,-0.0222
+107,riemann,B,canal Cz perdu + réparé,canal_repare,Cz,0.6444,0.5778,-0.0667
+107,riemann,B,canal C4 perdu,canal,C4,0.5778,0.5778,0.0000
+107,riemann,B,canal C4 perdu + réparé,canal_repare,C4,0.6000,0.5778,-0.0222
+108,riemann,B,propre,propre,,0.8889,0.8889,0.0000
+108,riemann,B,bruit 20 dB,bruit,20 dB,0.8667,0.8889,0.0222
+108,riemann,B,bruit 10 dB,bruit,10 dB,0.6000,0.8889,0.2889
+108,riemann,B,bruit 5 dB,bruit,5 dB,0.5778,0.8889,0.3111
+108,riemann,B,bruit 0 dB,bruit,0 dB,0.5111,0.8889,0.3778
+108,riemann,B,clignements 100 µV,clignement,100 µV,0.8889,0.8889,0.0000
+108,riemann,B,clignements 150 µV,clignement,150 µV,0.8889,0.8889,0.0000
+108,riemann,B,clignements 200 µV,clignement,200 µV,0.8889,0.8889,0.0000
+108,riemann,B,canal C3 perdu,canal,C3,0.9333,0.8889,-0.0444
+108,riemann,B,canal C3 perdu + réparé,canal_repare,C3,0.5111,0.8889,0.3778
+108,riemann,B,canal Cz perdu,canal,Cz,0.8889,0.8889,0.0000
+108,riemann,B,canal Cz perdu + réparé,canal_repare,Cz,0.8667,0.8889,0.0222
+108,riemann,B,canal C4 perdu,canal,C4,0.9111,0.8889,-0.0222
+108,riemann,B,canal C4 perdu + réparé,canal_repare,C4,0.8000,0.8889,0.0889
+109,riemann,B,propre,propre,,0.3778,0.3778,0.0000
+109,riemann,B,bruit 20 dB,bruit,20 dB,0.4000,0.3778,-0.0222
+109,riemann,B,bruit 10 dB,bruit,10 dB,0.4667,0.3778,-0.0889
+109,riemann,B,bruit 5 dB,bruit,5 dB,0.4667,0.3778,-0.0889
+109,riemann,B,bruit 0 dB,bruit,0 dB,0.4889,0.3778,-0.1111
+109,riemann,B,clignements 100 µV,clignement,100 µV,0.3778,0.3778,0.0000
+109,riemann,B,clignements 150 µV,clignement,150 µV,0.3778,0.3778,0.0000
+109,riemann,B,clignements 200 µV,clignement,200 µV,0.3778,0.3778,0.0000
+109,riemann,B,canal C3 perdu,canal,C3,0.3556,0.3778,0.0222
+109,riemann,B,canal C3 perdu + réparé,canal_repare,C3,0.3333,0.3778,0.0444
+109,riemann,B,canal Cz perdu,canal,Cz,0.3556,0.3778,0.0222
+109,riemann,B,canal Cz perdu + réparé,canal_repare,Cz,0.4000,0.3778,-0.0222
+109,riemann,B,canal C4 perdu,canal,C4,0.4667,0.3778,-0.0889
+109,riemann,B,canal C4 perdu + réparé,canal_repare,C4,0.5333,0.3778,-0.1556

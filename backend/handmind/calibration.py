@@ -29,6 +29,7 @@ OnlineClassifier / pont_classifieur without any change.
 """
 
 import numpy as np
+from joblib import Parallel, delayed
 from pyriemann.estimation import Covariances
 from pyriemann.tangentspace import TangentSpace
 try:                                    # pyriemann >= 0.10
@@ -42,7 +43,7 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import accuracy_score, cohen_kappa_score
 
 from . import config
-from .models import make_model
+from .models import fill_dead_channels, make_model
 
 METHODS = ["sans_calibration", "calibration_seule", "pooled",
            "recentrage", "recentrage_pooled"]
@@ -52,8 +53,12 @@ METHODS = ["sans_calibration", "calibration_seule", "pooled",
 # Re-centring
 # ---------------------------------------------------------------------------
 def covariances(X):
-    """Same covariance estimator as the Riemann model of S3 (OAS shrinkage)."""
-    return Covariances(estimator="oas").fit_transform(np.asarray(X, dtype=np.float64))
+    """Same covariance estimator as the Riemann model of S3 (OAS shrinkage).
+    Square matrices are already covariances: returned as they are."""
+    X = np.asarray(X, dtype=np.float64)
+    if X.shape[1] == X.shape[2]:
+        return X
+    return Covariances(estimator="oas").fit_transform(X)
 
 
 def reference(C):
@@ -101,7 +106,8 @@ class RecenteredRiemann(BaseEstimator, ClassifierMixin):
         return self
 
     def _features(self, X):
-        return self.ts_.transform(recenter(covariances(X), self.ref_))
+        C = fill_dead_channels(covariances(X), self.ref_)
+        return self.ts_.transform(recenter(C, self.ref_))
 
     def predict_proba(self, X):
         return self.clf_.predict_proba(self._features(X))
@@ -163,21 +169,25 @@ def fit_method(method, sources, X_cal, y_cal):
 
     sources : list of (X, y) of the OTHER subjects (never the new one).
     X_cal, y_cal : the calibration trials of the new subject.
+    X can be epochs, or covariance matrices computed once (much faster).
     """
     n_ch = X_cal.shape[1]
+    riemann = make_model("riemann", n_ch)
+    if X_cal.shape[1] == X_cal.shape[2]:
+        riemann = riemann[1:]              # skip the covariance step
     Xs = np.concatenate([X for X, _ in sources]) if sources else None
     ys = np.concatenate([y for _, y in sources]) if sources else None
     w = calib_weight(len(ys), len(y_cal)) if sources else 1.0
 
     if method == "sans_calibration":
-        return make_model("riemann", n_ch).fit(np.asarray(Xs, dtype=np.float64), ys)
+        return riemann.fit(np.asarray(Xs, dtype=np.float64), ys)
     if method == "calibration_seule":
-        return make_model("riemann", n_ch).fit(np.asarray(X_cal, dtype=np.float64), y_cal)
+        return riemann.fit(np.asarray(X_cal, dtype=np.float64), y_cal)
     if method == "pooled":
         X = np.concatenate([Xs, X_cal]).astype(np.float64)
         y = np.concatenate([ys, y_cal])
         sw = np.r_[np.ones(len(ys)), np.full(len(y_cal), w)]
-        return make_model("riemann", n_ch).fit(
+        return riemann.fit(
             X, y, logisticregression__sample_weight=sw)
 
     groups = np.concatenate([np.full(len(y), i) for i, (_, y) in enumerate(sources)])
@@ -199,7 +209,8 @@ def fit_method(method, sources, X_cal, y_cal):
 # Evaluation (T9 part 2)
 # ---------------------------------------------------------------------------
 def evaluate_calibration(datasets, methods=METHODS, n_calib=config.N_CALIB_TRIALS,
-                         n_repeats=config.N_CALIB_REPEATS, balance=False):
+                         n_repeats=config.N_CALIB_REPEATS, balance=False,
+                         n_jobs=1):
     """Leave-one-subject-out + short calibration.
 
     For each subject (the "new person"): the others are the sources; n_calib
@@ -214,19 +225,22 @@ def evaluate_calibration(datasets, methods=METHODS, n_calib=config.N_CALIB_TRIAL
     data = []
     for d in datasets:
         X, y = (balance_classes(d["X"], d["y"]) if balance else (d["X"], d["y"]))
-        data.append((d["subject"], np.asarray(X, dtype=np.float64), y))
+        data.append((d["subject"], covariances(X), y))
 
-    rows = []
-    for i, (subject, X, y) in enumerate(data):
+    def one_subject(i):
+        subject, X, y = data[i]
+        rows = []
         sources = [(Xo, yo) for j, (_, Xo, yo) in enumerate(data) if j != i]
-        base = None  # the no-calibration model does not depend on the draw
+        fixed = {}   # these two models do not use the labels of the draw: fit once
         for r in range(n_repeats):
             cal, test = calib_split(y, n_calib, seed=config.RANDOM_SEED + r)
             for method in methods:
-                if method == "sans_calibration":
-                    if base is None:
-                        base = fit_method(method, sources, X[cal], y[cal])
-                    model = base
+                if method in ("sans_calibration", "recentrage"):
+                    if method not in fixed:
+                        fixed[method] = fit_method(method, sources, X[cal], y[cal])
+                    model = fixed[method]
+                    if method == "recentrage":
+                        model.set_target(X[cal])
                 else:
                     model = fit_method(method, sources, X[cal], y[cal])
                 pred = model.predict(X[test])
@@ -236,4 +250,8 @@ def evaluate_calibration(datasets, methods=METHODS, n_calib=config.N_CALIB_TRIAL
                     "kappa": cohen_kappa_score(y[test], pred),
                     "n_test": len(test), "n_calib": len(cal),
                 })
-    return rows
+        return rows
+
+    per_subject = Parallel(n_jobs=n_jobs)(
+        delayed(one_subject)(i) for i in range(len(data)))
+    return [r for rows in per_subject for r in rows]

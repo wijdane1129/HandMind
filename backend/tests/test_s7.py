@@ -96,6 +96,33 @@ def test_robustness_clean_vs_heavy_noise():
     assert res2["bruit -20 dB"][2] < clean - 0.15
 
 
+def test_dead_electrode_brings_no_evidence():
+    from handmind.models import fill_dead_channels
+    X, _ = _filtered_mi(12)
+    C, i = covariances(X), CH_B.index("C4")
+    ref = reference(C)
+    assert np.array_equal(fill_dead_channels(C, ref), C)      # live: untouched
+    fixed = fill_dead_channels(covariances(drop_channel(X, CH_B, "C4")), ref)
+    live = [k for k in range(len(CH_B)) if k != i]
+    # same Riemannian distance to the reference as the model WITHOUT C4
+    from pyriemann.utils.distance import distance_riemann
+    for a in fixed:
+        assert np.isclose(distance_riemann(a, ref),
+                          distance_riemann(a[np.ix_(live, live)], ref[np.ix_(live, live)]))
+
+
+def test_fit_method_same_result_on_epochs_and_covariances():
+    ds = _subjects(4)
+    src, new = [(d["X"], d["y"]) for d in ds[:3]], ds[3]
+    csrc = [(covariances(X), y) for X, y in src]
+    cal, test = calib_split(new["y"], 20)
+    Cn = covariances(new["X"])
+    for m in METHODS:
+        a = fit_method(m, src, new["X"][cal], new["y"][cal]).predict_proba(new["X"][test])
+        b = fit_method(m, csrc, Cn[cal], new["y"][cal]).predict_proba(Cn[test])
+        assert np.allclose(a, b), m
+
+
 # ---------------------------------------------------------------------------
 # T9 - calibration
 # ---------------------------------------------------------------------------
@@ -131,7 +158,7 @@ def test_first_trials_in_time_order():
 
 
 def test_calib_weight():
-    assert calib_weight(1000, 20) == 50.0
+    assert calib_weight(1000, 20, share=1.0) == 50.0
 
 
 def test_recenter_makes_mean_identity():

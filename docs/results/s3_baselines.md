@@ -1,4 +1,4 @@
-# S3 - Baselines 2 classes (main gauche / main droite)
+# 2 classes, intra-subject (main_gauche, main_droite)
 
 Intra-subject, 5-fold stratified CV, seed 42, epochs 0.5-4.0 s, band-pass 8-30 Hz.
 
@@ -38,4 +38,4 @@ Intra-subject, 5-fold stratified CV, seed 42, epochs 0.5-4.0 s, band-pass 8-30 H
 | S022 | 0.82 | 0.42 | 0.47 | 0.84 | 0.76 | 0.47 |
 | S023 | 0.67 | 0.58 | 0.67 | 0.58 | 0.67 | 0.60 |
 
-Chance threshold (p < 0.05, 45 trials): 0.62
+Chance level: 0.50 in theory, significance threshold (p < 0.05, 45 trials): 0.62

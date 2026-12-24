@@ -42,18 +42,22 @@ Rien n'est recalculé : relancer `test_report` après chaque nouvelle mesure.
 **À faire côté B pour T16** : écrire `docs/resultats_T16.txt` avec une ligne
 `T16 : 30 min, 0 crash, FPS min …, mémoire … -> RÉUSSI` (même format que T13/T14).
 
-## 3. État avec les résultats déjà dans le dépôt (28/11)
+## 3. Résultats mesurés (24/12/2026)
+
+Tableau complet et à jour : `docs/results/s8_rapport_tests.md`.
 
 | Test | Mesure | Verdict |
 |---|---|---|
-| T2, T3, T4 | tous les tests pytest passent | OK |
-| T5 | 62,2 % (Riemann, config B) | ÉCHEC (seuil 70 %) |
-| T6 | 56,6 %, kappa 0,13 (config C) | ÉCHEC (62 %, kappa 0,25) |
-| T7 | `s4_5classes.csv` absent du dépôt | À FAIRE |
+| T1 à T4 | tests pytest | OK |
+| T5 | 62,2 % (Riemann, config B, 20 sujets) ; 64,0 % sur 95 sujets | ÉCHEC (seuil 70 %) |
+| T6 | 56,6 %, kappa 0,13 (config C, 20 sujets) ; 60,1 %, kappa 0,20 sur 95 sujets | ÉCHEC (62 %, kappa 0,25) |
+| T7 | 46,1 % (Riemann, config B) | OK (seuil 40 %) |
 | T8 | 67,4 %, kappa 0,56 (Riemann) | OK |
-| T9 | 58,3 % sans calibration, gain pas encore mesuré | ÉCHEC partiel → relancer avec S7 |
-| T10 | pas encore lancé | À FAIRE (S7) |
-| T11, T12, T13, T14, T15 | voir les fichiers | OK (T15 sur 10 sujets, modèle S6) |
+| T9 | 61,4 % sans calibration (OK), gain +4,7 points | ÉCHEC de peu (gain ≥ +5) |
+| T10 | électrode perdue et clignements ≤ 1,6 point ; bruit 5 dB 11,6 points | ÉCHEC sur le bruit seul |
+| T11, T13, T14 | fichiers de B | OK |
+| T12 | médiane 2,0 ms, p95 2,3 ms | OK |
+| T15 | écart moyen 0,9 point, max 2,1 points, 10 sujets | OK |
 | T16 | fichier de B absent | À FAIRE (B) |
 
 ## 4. Tests en échec : analyse et correction
@@ -72,8 +76,13 @@ Pistes, à présenter à l'encadrant plutôt qu'à régler en douce sur les suje
 3. Mesurer T5 sur les sujets de démo (S9, `s9_intra_2classes.csv`) pour un chiffre
    jamais vu pendant le développement.
 
-**T9.** Le LOSO (58 %) est juste sous 60 %. La calibration courte (S7) est la
-correction prévue par le cahier : relancer `scripts.evaluate_calibration`.
+**T9.** Mesuré sur les 95 sujets d'entraînement, le LOSO passe (61,4 %). Le gain de
+calibration reste juste sous le seuil (+4,7 points) : détail dans
+`S7_ROBUSTESSE_CALIBRATION.md`. Ne pas continuer à régler le poids jusqu'à passer 5 points.
+
+**T10.** La perte d'une électrode est corrigée (11 → 1,6 point). Le bruit blanc à 5 dB
+reste en échec : les directions les plus faibles de la covariance, que Riemann utilise,
+sont couvertes par le bruit.
 
 ## 5. Vue « du signal au mouvement » : export des étapes
 

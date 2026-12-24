@@ -55,7 +55,7 @@ def test_report_and_figures(tmp_path, monkeypatch):
 
 def test_online_scores_read_when_present(tmp_path, monkeypatch):
     monkeypatch.setattr(config, "RESULTS_DIR", tmp_path)
-    pd.DataFrame({"subject": [9], "online_decision_bal": [0.4]}).to_csv(
+    pd.DataFrame({"subject": [9], "n_classes": [3], "online_decision_bal": [0.4]}).to_csv(
         tmp_path / "s9_t15.csv", index=False)
     pd.DataFrame({"subject": [9], "calibre_online_decision_bal": [0.5]}).to_csv(
         tmp_path / "s7_calibration_en_ligne_3c.csv", index=False)
@@ -63,3 +63,11 @@ def test_online_scores_read_when_present(tmp_path, monkeypatch):
     assert on["en ligne (sans calibration)"][9] == 0.4
     assert on["en ligne (calibré)"][9] == 0.5
     assert np.isclose(sum(s.iloc[0] for s in on.values()), 0.9)
+
+
+def test_online_scores_ignore_another_class_count(tmp_path, monkeypatch):
+    # s9_t15.csv comes from the 3-class model: not comparable with 2 classes
+    monkeypatch.setattr(config, "RESULTS_DIR", tmp_path)
+    pd.DataFrame({"subject": [9], "n_classes": [3], "online_decision_bal": [0.4]}).to_csv(
+        tmp_path / "s9_t15.csv", index=False)
+    assert final_eval.online_scores(2) == {}

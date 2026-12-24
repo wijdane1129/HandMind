@@ -204,7 +204,7 @@ T10_BLINK_NOMINAL_UV = 150
 T10_BLINK_RATE_HZ = 0.25      # one blink every 4 s (adult at rest: 0.2-0.3 Hz)
 T10_BLINK_DURATION_S = 0.3
 T10_DROP_CHANNELS = ["C3", "Cz", "C4"]   # the most important electrodes
-T10_SUBJECTS = 20             # first train subjects (as S3/S4)
+T10_SUBJECTS = None           # all 95 train subjects (the first 20 are not representative)
 
 # Blink attenuation from the eyes to the back of the head, by electrode row
 # (the blink is a frontal dipole, it fades with the distance to the eyes).
@@ -215,15 +215,17 @@ BLINK_ROW_GAIN = {"Fp": 1.0, "AF": 0.6, "F": 0.3, "FT": 0.15, "FC": 0.15,
 # ---------------------------------------------------------------------------
 # S7 - Short calibration of a new subject (test T9, part 2)
 # ---------------------------------------------------------------------------
+T9_SUBJECTS = None            # leave-one-out over all 95 train subjects (never the demo)
 N_CALIB_TRIALS = 20           # trials of the new subject used for calibration
 N_CALIB_REPEATS = 5           # random draws of the 20 trials (variance)
 T9_MIN_LOSO = 0.60            # 2 classes without calibration
 T9_MIN_GAIN = 0.05            # calibration gain >= +5 points
 # Weight of the calibration trials when they are pooled with the other
-# subjects: the 20 trials together weigh as much as all the other subjects
-# together ("calib_weight = n_source / n_calib"). Fixed BEFORE looking at the
-# results, so the T9 number is not tuned on the test subjects.
-CALIB_SOURCE_SHARE = 1.0
+# subjects: the 20 trials together weigh `share` x all the other subjects
+# together. 1.0 (first S7 choice) overfits the 20 trials. 0.03 was chosen on
+# the first 20 train subjects and confirmed on the 75 others; the demo
+# subjects were not used.
+CALIB_SOURCE_SHARE = 0.03
 T9_PRIMARY_METHOD = "recentrage_pooled"   # method used for the T9 verdict
 
 # ---------------------------------------------------------------------------

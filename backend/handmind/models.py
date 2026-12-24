@@ -56,6 +56,38 @@ def make_csp_lda(n_channels, n_components=config.CSP_N_COMPONENTS, **_):
 # ---------------------------------------------------------------------------
 # S3 - Riemann
 # ---------------------------------------------------------------------------
+def fill_dead_channels(C, ref):
+    """S7 (T10): neutralise disconnected electrodes in covariance matrices.
+
+    A flat electrode makes the matrix almost singular, and the matrix
+    logarithm turns that into a huge fake feature. Its row is replaced by what
+    `ref` (the model's mean covariance) predicts from the other electrodes, so
+    it brings no evidence for any class.
+    """
+    n = C.shape[1]
+    if n < 2:
+        return C
+    diag = np.einsum("kii->ki", C)
+    off = np.abs(C - diag[:, :, None] * np.eye(n)).max(axis=2)
+    # live EEG electrodes are always correlated: 1e-3 only catches flat ones
+    dead = off < 1e-3 * np.median(diag, axis=1, keepdims=True)
+    C = C.copy()
+    for k in np.flatnonzero(dead.any(axis=1) & ~dead.all(axis=1)):
+        d, o = np.flatnonzero(dead[k]), np.flatnonzero(~dead[k])
+        B = np.linalg.solve(ref[np.ix_(o, o)], ref[np.ix_(o, d)]).T
+        cross = B @ C[k][np.ix_(o, o)]
+        C[k][np.ix_(d, o)], C[k][np.ix_(o, d)] = cross, cross.T
+        C[k][np.ix_(d, d)] = cross @ B.T + ref[np.ix_(d, d)] - B @ ref[np.ix_(o, d)]
+    return C
+
+
+class SafeTangentSpace(TangentSpace):
+    """TangentSpace that survives electrodes lost AFTER training (T10)."""
+
+    def transform(self, X):
+        return super().transform(fill_dead_channels(X, self.reference_))
+
+
 def make_riemann(n_channels=None, **_):
     """Covariances + tangent space + logistic regression.
 
@@ -67,7 +99,7 @@ def make_riemann(n_channels=None, **_):
     """
     return make_pipeline(
         Covariances(estimator="oas"),
-        TangentSpace(metric="riemann"),
+        SafeTangentSpace(metric="riemann"),
         LogisticRegression(max_iter=1000),
     )
 

@@ -152,7 +152,7 @@ def write_reports(df, lat, bundle, args):
     k = len(bundle["classes"])
     mean = df[["offline", "online_raw", "online_decision", "gap"]].mean()
     lines = [
-        "# S6 - T15 : précision en ligne vs hors ligne",
+        f"# {name.split('_')[0].upper()} - T15 : précision en ligne vs hors ligne",
         "",
         f"Modèle `{bundle['model_name']}`, config {bundle['config']}, {k} classes "
         f"({', '.join(bundle['classes'])}), entraîné sur "
@@ -199,7 +199,7 @@ def write_reports(df, lat, bundle, args):
 
     s = latency_summary(lat)
     (config.RESULTS_DIR / f"{name}_t12.md").write_text("\n".join([
-        "# S6 - T12 : temps de traitement (fenêtre reçue -> décision)",
+        f"# {name.split('_')[0].upper()} - T12 : temps de traitement (fenêtre reçue -> décision)",
         "",
         f"{s['n']} décisions sur {len(df)} sujets, modèle `{bundle['model_name']}` "
         f"config {bundle['config']} ({len(bundle['ch_names'])} canaux).",
@@ -248,7 +248,7 @@ def main(argv=None):
     for s in args.subjects:
         r, l = evaluate_subject(bundle, s, threshold=args.threshold,
                                 n_vote=args.vote)
-        rows.append({"subject": s, **r})
+        rows.append({"subject": s, "n_classes": len(bundle["classes"]), **r})
         lat += l
         print(f"  S{s:03d}: offline {r['offline']:.3f}  online raw "
               f"{r['online_raw']:.3f}  decision {r['online_decision']:.3f}  "
