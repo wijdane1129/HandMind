@@ -61,7 +61,11 @@ func _process(delta: float) -> void:
 				Bus.eeg_recu.emit(data)
 			"stats":
 				Bus.stats_recues.emit(data)
+			"etapes":
+				Bus.etapes_recues.emit(data)
 			_:
+				if genre != "" and genre != "prediction":
+					continue   # type inconnu : ignoré (règle du protocole)
 				# pas de "type" (ou "prediction") = message de prédiction
 				Bus.prediction_recue.emit(Bus.normaliser_prediction(data))
 

@@ -223,3 +223,9 @@ Message d'état, flux perdu :
 | --- | --- | --- |
 | v1 | 16/11/2026 | Première version : 4 champs du cahier des charges + `numero` optionnel |
 | v1.1 | 17/11/2026 | Ajout du message d'état du flux ; `t` défini comme heure Unix |
+{"cmd": "play"}
+{"cmd": "pause"}
+{"cmd": "stop"}
+{"cmd": "restart"}
+{"cmd": "set_speed", "value": 1}
+{"cmd": "load", "sujet": 42, "runs": [4, 8, 12]}
