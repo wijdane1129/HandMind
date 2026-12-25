@@ -25,7 +25,7 @@ le lecteur se lance à la main comme avant.
 
 Différences avec le classifieur factice :
 - la prédiction ne part plus du marqueur : elle vient du signal EEG (fenêtre
-  glissante de 1 s), le marqueur ne sert qu'à remplir "vraie_classe" ;
+  glissante de 2 s), le marqueur ne sert qu'à remplir "vraie_classe" ;
 - le lecteur envoie des microvolts, le modèle attend des volts : conversion
   automatique à partir de desc/unit du flux ;
 - "NOUVEAU_RUN" remet le filtre à zéro (le signal saute d'un run à l'autre),
@@ -53,7 +53,7 @@ import numpy as np
 import websockets
 
 from handmind import config
-from handmind.online.classifier import OnlineClassifier
+from handmind.online.classifier import OnlineClassifier, bundle_threshold
 from handmind.online.sources import LSLSource
 from handmind.server.pilote_lecteur import Pilote
 
@@ -89,6 +89,21 @@ def chemin_modele(path=None):#retrouver le modèle entraîné
         raise SystemExit(f"{p} introuvable : lancer d'abord "
                          "`python -m scripts.train --online`")
     return p
+
+
+def modele_pour(bundle, pilote, args):
+    """Le modèle calibré du sujet piloté, s'il existe et si le run de calibration
+    n'est pas rejoué : sinon on noterait le modèle sur ce qu'il a déjà appris."""
+    from scripts.calibrate_adaptive import calib_path
+    if pilote is None or args.modele:
+        return bundle
+    path = calib_path(pilote.sujet)
+    if not path.exists():
+        return bundle
+    calibre = joblib.load(path)
+    if set(calibre["calib_runs"]) & set(pilote.runs):
+        return bundle
+    return calibre
 
 
 class Seance:
@@ -151,6 +166,7 @@ class Seance:
         if self.clf.ended:
             return True
         if en_pause:
+            self.dernier_eeg = maintenant   # sinon la reprise passe pour un flux mort
             return False
         if self.dernier_eeg:
             return maintenant - self.dernier_eeg > attente_max
@@ -196,7 +212,9 @@ def message_etat(seance, bundle, args, pilote, maintenant):
         "duree": duree,
         "classifieur": str(bundle["model_name"]),
         "config": str(bundle["config"]),
-        "seuil": args.threshold,
+        "fenetre_s": bundle.get("window_s", config.ONLINE_WINDOW_S),
+        "seuil": (bundle_threshold(bundle) if args.threshold is None
+                  else args.threshold),
         "nb_classes": len(bundle["classes"]),
     }
     if pilote is not None:
@@ -212,6 +230,7 @@ def message_etat(seance, bundle, args, pilote, maintenant):
 
 async def boucle(bundle, args, pilote=None):
     seance = None
+    general = bundle            # sans calibration
     prochain_etat = 0.0
     flux_precedent = None
     t_fin = time.time() + args.duree if args.duree else None
@@ -229,6 +248,7 @@ async def boucle(bundle, args, pilote=None):
         if seance is None:
             try:
                 source = await asyncio.to_thread(LSLSource, timeout=1.0)#asyncio.to_thread() exécute donc cette opération dans un thread séparé.
+                bundle = modele_pour(general, pilote, args)
                 seance = Seance(source, bundle, args)
                 print("Lecteur trouvé, classifieur prêt "
                       f"(modèle {bundle['model_name']}, config {bundle['config']}, "
@@ -282,7 +302,8 @@ def lire_arguments(argv=None):
     p.add_argument("--port", type=int, default=config.WS_PORT)
     p.add_argument("--modele", default=None,
                    help="fichier .joblib (défaut : modèle en ligne du choix S4)")
-    p.add_argument("--threshold", type=float, default=config.ONLINE_THRESHOLD)
+    p.add_argument("--threshold", type=float, default=None,
+                   help="défaut : le seuil enregistré avec le modèle")
     p.add_argument("--vote", type=int, default=config.ONLINE_N_VOTE)
     p.add_argument("--envoi", choices=["tout", "changement"], default="tout",
                    help="tout = un message toutes les 250 ms ; changement = "

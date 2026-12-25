@@ -78,3 +78,78 @@ Avec les figures S7 (`s7_t10.png`, `s7_t9_2classes.png`) et S8
 - En ligne, la calibration n'apporte presque rien en 3 classes (+0,5 point en brut).
 - Avec 10 sujets et ~45 essais chacun, les écarts de quelques points entre modèles ou
   configurations ne sont pas significatifs.
+
+## 6. Modèle en ligne adaptatif (25/12/2026)
+
+Le modèle en direct est maintenant `models/online_adaptatif_A_3c.joblib`
+(`handmind/adaptive.py`, entraîné par `python -m scripts.train_adaptive`).
+Précision équilibrée des décisions en direct, 3 classes, hasard = 0,33 :
+
+| Personnes jamais vues | Ancien modèle | Modèle adaptatif | Améliorées |
+|---|---|---|---|
+| 18 sujets d'entraînement gardés de côté | 0,430 | **0,563** | 18/18 |
+| 10 sujets de démo (notés une seule fois) | 0,421 | **0,520** | 10/10 |
+
+Ce qui change : le centre de la personne est appris en continu, sans étiquette et
+avec le passé seulement ; 95 sujets d'entraînement au lieu de 20 ; 64 canaux
+(config A) au lieu de 17 ; fenêtre de 2 s ; moyenne sur 5 décisions.
+
+Contre le sur-apprentissage : réglages choisis sur 72 sujets d'entraînement,
+vérifiés sur 23 autres, puis une seule mesure sur les sujets de démo.
+
+Limites :
+- le cahier prévoit une fenêtre de 1 s : l'écart est volontaire (environ 9 points par fenêtre
+  sur les sujets de réglage) et l'avatar réagit plus lentement ;
+- T15 : écart moyen 2,9 points, mais S106 est à 5,1 (seuil 5) ;
+- 80 % en moyenne n'est pas atteint : S072 est à 0,74, S076 à 0,38 ;
+- « repos » = 67 % des fenêtres notées : la précision simple (0,586) reste sous
+  celle d'un modèle qui répondrait toujours « repos ». Citer la précision équilibrée.
+- les sections 1 à 5 (hors ligne, config B, calibration) décrivent les anciens modèles.
+
+L'écran Godot ne note plus les fenêtres qui mélangent deux mouvements (gris), comme T15.
+
+## 7. Vérification des réglages arbitraires (25/12/2026)
+
+Chaque réglage choisi « à la main » a été testé sur les 72 sujets d'entraînement de
+réglage (essais de 2 s, jamais sur la personne testée), puis le résultat final a été
+vérifié sur les 23 sujets gardés de côté. Ces 23 sujets avaient déjà servi une fois à
+vérifier la première version (section 6), jamais à choisir un réglage.
+
+| Réglage | Testé | Effet | Décision |
+|---|---|---|---|
+| Bande 8-30 Hz | mu (8-13) et bêta (13-30) séparés puis additionnés | +1,7 ± 0,6 | **changé** |
+| | 7-35 Hz ; mu seul ; bêta seul | -0,1 ; -4,9 ; -0,6 | rejeté |
+| | retards entre électrodes (8-30 et 4-40 Hz) | -3,1 ; -3,6 | rejeté |
+| Régularisation C = 1e-4 | 1e-5, 3e-5, 3e-4, 1e-3 | +0,1 ; +0,7 ; -1,4 ; -3,4 | **3e-5** |
+| Tirage au hasard des « repos » | tout garder | -0,1 ± 0,3 | inchangé |
+| Amplitude propre à chaque personne | normaliser | 0,0 ± 0,3 | rejeté |
+| Classifieur linéaire | noyau RBF | pas de gain | rejeté |
+| Seuil 0,40, moyenne sur 5 | seuil retiré, moyenne sur 3 (en direct) | +1,4 à +2,1 | **0,35 et 3** |
+| Vote sur 3 | sans vote | pas de gain net avec la moyenne sur 3 | gardé (cahier) |
+| Aucun apprentissage personnel | calibration sur R04 (~2 min) | +2,6 ± 1,7 | **ajouté** |
+
+La calibration part des poids appris sur les autres personnes et s'en éloigne peu.
+Sa constante de base n'est pas réapprise : la laisser libre faisait perdre 4 points.
+
+Résultats en direct, précision équilibrée, 3 classes (hasard 0,33). Sur chaque ligne,
+les modèles sont notés sur les mêmes enregistrements :
+
+| Personnes | Version section 6 | Nouveau, sans calibration | Nouveau, calibré 2 min |
+|---|---|---|---|
+| 23 sujets gardés de côté (R08, R12) | 0,566 | 0,588 | **0,619** |
+| 10 sujets de démo, six runs | 0,520 | 0,524 | |
+| 10 sujets de démo, sans R04 | 0,504 | 0,505 | **0,543** |
+
+À dire honnêtement :
+- sur les 10 sujets de démo, le gain **sans** calibration est presque nul ; il vient de
+  la calibration. S072 atteint 0,82 une fois calibré, mais S076 reste au hasard (0,33) ;
+- les sujets de démo ont été notés deux fois (sections 6 et 7), sans servir à choisir ;
+- T15 échoue : 4,0 points en moyenne, mais 5 sujets sur 10 dépassent 5 (`results/s9_t15.md`). Le direct est souvent *meilleur* que le hors
+  ligne. Le centre hors ligne est maintenant calculé sur tout l'enregistrement, comme
+  à l'entraînement (avant : fenêtres d'essais seulement) ; cela ne change pas le direct ;
+- le modèle calibré n'est utilisé que si R04 n'est pas rejoué. Dans Godot, choisir
+  « R08 + R12 (calibrated on R04) ». Avec R04, le pont prend le modèle général.
+
+Refaire : `python -m scripts.train_adaptive`, puis `python -m scripts.calibrate_adaptive --all`,
+puis `python -m scripts.eval_online --all --name s9` et
+`python -m scripts.eval_online --all --calibrated --name s9_calibre`.

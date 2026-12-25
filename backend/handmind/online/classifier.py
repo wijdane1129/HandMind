@@ -23,6 +23,7 @@ S6 changes (integration with Etudiant B):
 """
 
 import time
+from collections import deque
 from bisect import bisect_right#Retrouver rapidement la classe réelle à partir des timestamps des marqueurs.
 
 import numpy as np
@@ -55,6 +56,11 @@ def marker_to_class(label):#transforme un marqueur EEG en nom de classe.
     return config.CLASSES[code] if 0 <= code < len(config.CLASSES) else None
 
 
+def bundle_threshold(bundle):
+    """The confidence threshold tuned with this model."""
+    return bundle.get("threshold", config.ONLINE_THRESHOLD)
+
+
 class OnlineClassifier:
     #elle reçoit continuellement des données EEG, les traite et produit des prédictions sans attendre que l'enregistrement complet soit terminé.
     """Sliding-window classifier fed chunk by chunk.
@@ -67,8 +73,8 @@ class OnlineClassifier:
     """
 
     def __init__(self, bundle, stream_ch_names, stream_sfreq,
-                 window_s=config.ONLINE_WINDOW_S, step_s=config.ONLINE_STEP_S,
-                 threshold=config.ONLINE_THRESHOLD, n_vote=config.ONLINE_N_VOTE,
+                 window_s=None, step_s=config.ONLINE_STEP_S,
+                 threshold=None, n_vote=config.ONLINE_N_VOTE,
                  scale=1.0, to_t=None, keep_steps=False):
         """scale: factor applied to the stream samples to get volts (the
         player sends microvolts: scale=1e-6). to_t: timestamp -> "t" field
@@ -84,12 +90,23 @@ class OnlineClassifier:
             raise ValueError(f"channels missing from the stream: {missing}")
 
         self.model = bundle["model"]
+        self.adaptive = hasattr(self.model, "adapt")   # handmind/adaptive.py
+        if window_s is None:                 # the window the model was trained on
+            window_s = bundle.get("window_s", config.ONLINE_WINDOW_S)
+        if threshold is None:
+            threshold = bundle_threshold(bundle)
+        self.smooth = bundle.get("smooth", 1)   # decisions averaged before the vote
         self.sfreq = float(stream_sfreq)
         # model channel order, whatever the order of the stream
         self.picks = [list(stream_ch_names).index(c) for c in bundle["ch_names"]]
         self.win = int(round(window_s * self.sfreq))
         self.step = int(round(step_s * self.sfreq))
         self.filter = StreamFilter(self.sfreq, len(self.picks))
+        self.bands = None
+        if "bands" in bundle:                # model with one input per rhythm
+            from ..adaptive import BandsFilter
+            self.bands = BandsFilter(self.sfreq, len(self.picks), bundle["bands"])
+            self.n_bands = len(bundle["bands"])
         self.decider = DecisionMaker(bundle_class_names(bundle), threshold, n_vote)
         self.scale = float(scale)
         self.to_t = to_t
@@ -99,8 +116,14 @@ class OnlineClassifier:
         self.reset()
 
     def reset(self):
+        if self.adaptive:                    # new stream = new person
+            self.model = self.model.session()
+        self.recent = deque(maxlen=self.smooth)
         self.buffer = np.zeros((len(self.picks), self.win))
         self.raw_buffer = np.zeros_like(self.buffer)   # S8, before the filter
+        if self.bands is not None:
+            self.bands.reset()
+            self.band_buffer = np.tile(self.buffer, (self.n_bands, 1))
         self.last_proba = None
         self.last_steps = None
         self.steps_out = []        # S8: "etapes" messages not yet sent
@@ -126,8 +149,12 @@ class OnlineClassifier:
         so that no window mixes two runs. Markers and counters are kept."""
         self.buffer[:] = 0.0
         self.raw_buffer[:] = 0.0
+        if self.bands is not None:
+            self.bands.reset()
+            self.band_buffer[:] = 0.0
         self.filter.reset()
         self.decider.reset()
+        self.recent.clear()
         self.next_decision = self.n_seen + self.win
 
     # -- markers (true class) ------------------------------------------------
@@ -195,12 +222,15 @@ class OnlineClassifier:
             self.t0 = timestamps[0]
         x_raw = samples[:, self.picks].T * self.scale             # (n_picks, n), volts
         x = self.filter(x_raw)
+        x_bands = self.bands(x_raw) if self.bands is not None else None
 
         messages, i = [], 0
         while i < x.shape[1]:
             # feed up to the next decision point
             n = min(x.shape[1] - i, self.next_decision - self.n_seen)
             self._append(x[:, i:i + n], x_raw[:, i:i + n] if self.keep_steps else None)
+            if x_bands is not None:
+                self.band_buffer = self._roll(self.band_buffer, x_bands[:, i:i + n])
             i += n
             self.n_seen += n
             if self.n_seen == self.next_decision:
@@ -224,13 +254,21 @@ class OnlineClassifier:
 
     def _decide(self, ts, t_arrival=None):#Effectuer la classification
         start = time.perf_counter()
-        proba = self.model.predict_proba(self.buffer[None])[0]
+        window = (self.buffer if self.bands is None else self.band_buffer)[None]
+        if self.adaptive:
+            self.model.adapt(window)
+        proba = self.model.predict_proba(window)[0]
+        raw_proba = proba
+        if self.smooth > 1:
+            self.recent.append(np.log(np.maximum(proba, 1e-9)))
+            proba = np.exp(np.mean(self.recent, axis=0))
+            proba /= proba.sum()
         classe, confiance = self.decider.update(proba)
         self.last_proba = proba
         end = time.perf_counter()
         self.proc_ms.append(1000 * (end - start))
         self.latency_ms.append(1000 * (end - (t_arrival or start)))
-        self.raw_labels.append(self.decider.classes[int(np.argmax(proba))])
+        self.raw_labels.append(self.decider.classes[int(np.argmax(raw_proba))])
         self.decision_ts.append(float(ts))
         t = self.to_t(ts) if self.to_t else round(float(ts - self.t0), 3)
         msg = {
@@ -241,7 +279,9 @@ class OnlineClassifier:
             "t": t,
         }
         if self.steps is not None:   # S8, outside the T12 timing
-            self.last_steps = self.steps(self.raw_buffer, self.buffer, proba,
+            last = int(config.ONLINE_WINDOW_S * self.sfreq)   # the view shows 1 s
+            self.last_steps = self.steps(self.raw_buffer[:, -last:],
+                                         self.buffer[:, -last:], proba,
                                          self.decider, msg["numero"], t,
                                          (classe, confiance))
             self.steps_out.append(self.last_steps)

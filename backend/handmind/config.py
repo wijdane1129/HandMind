@@ -150,6 +150,18 @@ ONLINE_TRAIN_STARTS = [0.5, 1.0, 1.5, 2.0, 2.5, 3.0]
 # Causal filter (the zero-phase filter of S2 needs future samples)
 ONLINE_FILTER_ORDER = 4  # Butterworth band-pass 8-30 Hz + notch 60 Hz
 
+# Adaptive online model (handmind/adaptive.py), the live default. Chosen on 72
+# train subjects, confirmed on the 23 others; the demo subjects are never used.
+ADAPTIVE_CONFIG = "A"            # 64 electrodes
+ADAPTIVE_WINDOW_S = 2.0          # the cahier's 1 s window loses ~9 points (per window)
+ADAPTIVE_TRAIN_STARTS = [0.5, 1.0, 1.5, 2.0]
+ADAPTIVE_BANDS = [(8.0, 13.0), (13.0, 30.0)]   # mu + beta: +1.7 points vs 8-30 Hz
+ADAPTIVE_CALIB_RUNS = [4]        # labelled runs used to calibrate a person (~2 min)
+ADAPTIVE_CALIB_PENALTY = 1.2     # pull towards the other people's weights
+ADAPTIVE_C = 3e-5                # strong regularisation: 2080 features
+ADAPTIVE_SMOOTH = 3              # log-probabilities averaged over 3 decisions
+ADAPTIVE_THRESHOLD = 0.35        # 0.40 cost ~1.5 points (too many "repos")
+
 # LSL streams sent by the dataset player (Etudiant B, S3) - resolved by type
 LSL_EEG_TYPE = "EEG"
 LSL_MARKER_TYPE = "Markers"

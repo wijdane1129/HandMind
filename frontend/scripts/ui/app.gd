@@ -10,7 +10,8 @@ const HistoryStrip := preload("res://scripts/ui/history_strip.gd")
 # Sujets de démonstration (data/splits.json, clé "demo") : jamais vus à l'entraînement
 const SUJETS_DEMO := [9, 10, 21, 44, 65, 72, 76, 87, 103, 106]
 # [libellé, runs à jouer]. R04/R08/R12 = main gauche / main droite / repos
-const CHOIX_RUNS := [["R04 + R08 + R12", [4, 8, 12]], ["R04", [4]], ["R08", [8]], ["R12", [12]]]
+const CHOIX_RUNS := [["R04 + R08 + R12", [4, 8, 12]], ["R04", [4]], ["R08", [8]], ["R12", [12]],
+	["R08 + R12 (calibrated on R04)", [8, 12]]]
 
 # Cadrage de la caméra du panneau avatar (à ajuster selon ton avatar)
 const CAM_POS := Vector3(0.0, 1.2, 3.6)
@@ -57,6 +58,10 @@ var btn_restart: Button
 var btn_x1: Button
 var btn_x5: Button
 var barre_lecture: ProgressBar
+var label_canaux: Label
+var decisions_par_fenetre := 4  # une décision toutes les 250 ms
+var vraie_precedente := ""
+var depuis_changement := 0      # décisions reçues depuis le dernier changement de vraie classe
 var label_classifieur: Label
 var label_seuil: Label
 var label_lecture: Label
@@ -249,7 +254,8 @@ func _colonne_gauche() -> Control:
 	v.add_child(label_lecture)
 
 	v.add_child(_label("CHANNELS", "Secondaire"))
-	v.add_child(_label("17 ch · Motor cortex"))
+	label_canaux = _label("—")
+	v.add_child(label_canaux)
 	v.add_child(_label("CLASSIFIER", "Secondaire"))
 	label_classifieur = _label("—")
 	v.add_child(label_classifieur)
@@ -404,7 +410,11 @@ func _on_prediction(d: Dictionary) -> void:
 	label_mouvement.text = nom
 	label_verite.text = "Dataset ground truth : " + str(NOMS.get(vraie, "—"))
 	label_conf.text = "Confidence : %d %%" % int(d["confiance"] * 100.0)
-	var connue := (vraie != "")   # pas de vert/rouge tant que la vraie classe est inconnue
+	# Comme T15 : juste après un changement, la fenêtre mélange deux mouvements
+	# et n'a pas de vraie classe unique. Pas de vert/rouge dans ce cas.
+	depuis_changement = depuis_changement + 1 if vraie == vraie_precedente else 0
+	vraie_precedente = vraie
+	var connue := vraie != "" and depuis_changement >= decisions_par_fenetre
 	var juste := connue and (classe == vraie)
 
 	# Latence bout en bout : heure actuelle - heure Unix de la fenêtre (comme T13)
@@ -453,6 +463,10 @@ func _on_etat(d: Dictionary) -> void:
 		barre_lecture.value = (t / duree * 100.0) if duree > 0.0 else 0.0
 	if d.has("classifieur"):
 		label_classifieur.text = str(d["classifieur"]) + ((" · config " + str(d["config"])) if d.has("config") else "")
+	if d.has("fenetre_s"):
+		decisions_par_fenetre = int(ceil(float(d["fenetre_s"]) / 0.25))
+	if d.has("config"):
+		label_canaux.text = {"A": "64 ch · Full cap", "B": "17 ch · Motor cortex", "C": "3 ch · C3 Cz C4"}.get(str(d["config"]), "—")
 	if d.has("seuil"):
 		label_seuil.text = "%d %%" % int(round(float(d["seuil"]) * 100.0))
 	if d.has("sujet"):
@@ -464,13 +478,14 @@ func _on_etat(d: Dictionary) -> void:
 	if d.has("pause"):
 		if not controles_ok:
 			_activer_controles(true)
-		btn_play.disabled = not en_pause
-		btn_pause.disabled = en_pause
+		var arrete := str(d.get("lecteur", "")) == "arret"
+		btn_play.disabled = not (en_pause or arrete)   # arrêté : Play lance le lecteur
+		btn_pause.disabled = en_pause or arrete
 		var vitesse := int(d.get("vitesse", 1))
 		btn_x1.set_pressed_no_signal(vitesse == 1)
 		btn_x5.set_pressed_no_signal(vitesse == 5)
 		var run_txt := (" · R%02d" % int(d["run"])) if d.has("run") else ""
-		label_lecture.text = ("Paused" if en_pause else "Playing") + run_txt + " · x%d" % vitesse
+		label_lecture.text = ("Stopped" if arrete else "Paused" if en_pause else "Playing") + run_txt + " · x%d" % vitesse
 
 
 func _fmt(s: float) -> String:
@@ -492,7 +507,7 @@ func _panneau_historique() -> PanelContainer:
 	historique = HistoryStrip.new()
 	_etendre(historique)
 	c.add_child(historique)
-	c.add_child(_label("green = correct · red = error · grey = ground truth unknown", "Secondaire"))
+	c.add_child(_label("green = correct · red = error · grey = transition / unknown", "Secondaire"))
 	return p
 
 

@@ -165,7 +165,8 @@ def main():
                         help="stop after this many seconds of signal")
     parser.add_argument("--model-file", type=lambda p: __import__("pathlib").Path(p),
                         default=None)
-    parser.add_argument("--threshold", type=float, default=config.ONLINE_THRESHOLD)
+    parser.add_argument("--threshold", type=float, default=None,
+                        help="default: the threshold saved with the model")
     parser.add_argument("--vote", type=int, default=config.ONLINE_N_VOTE)
     parser.add_argument("--ws", action="store_true",
                         help=f"serve decisions on ws://{config.WS_HOST}:{config.WS_PORT}")

@@ -14,7 +14,7 @@
 ![Godot](https://img.shields.io/badge/Godot-4.7-478CBF?logo=godotengine&logoColor=white)
 ![LSL](https://img.shields.io/badge/Lab%20Streaming%20Layer-real--time-2ea44f)
 ![WebSocket](https://img.shields.io/badge/WebSocket-JSON%20protocol-555)
-![Tests](https://img.shields.io/badge/tests-153%20pytest-brightgreen)
+![Tests](https://img.shields.io/badge/tests-160%20pytest-brightgreen)
 
 <br>
 
@@ -36,7 +36,7 @@ That means solving real problems along the way:
 |---|---|
 | EEG is **tiny and noisy** (µV scale, blinks, muscle, line noise) | Causal 8–30 Hz band-pass + 60 Hz notch, motor-cortex channel selection, robustness tests against noise, blinks and dead electrodes |
 | Every brain is **different** | Riemannian geometry on covariance matrices, plus **~2-minute calibration** with *Riemannian re-centering* to adapt to a new user |
-| It has to be **live**, not offline | Sliding 1 s window every 250 ms, a stateful causal filter, confidence threshold + majority vote, and a streaming LSL → WebSocket bridge |
+| It has to be **live**, not offline | Sliding 2 s window every 250 ms, a stateful causal filter, confidence threshold + majority vote, and a streaming LSL → WebSocket bridge |
 | Results must be **honest** | Strict train/demo subject split, leave-one-subject-out evaluation, balanced accuracy and Cohen's κ, significance thresholds |
 
 ---
@@ -66,7 +66,7 @@ flowchart LR
     B -->|Lab Streaming Layer| C[Online Classifier Bridge]
     subgraph C [Online Classifier Bridge · Python]
         direction TB
-        C1[Causal band-pass 8–30 Hz<br/>+ 60 Hz notch] --> C2[1 s sliding window<br/>every 250 ms]
+        C1[Causal band-pass 8–30 Hz<br/>+ 60 Hz notch] --> C2[2 s sliding window<br/>every 250 ms]
         C2 --> C3[Covariance → Tangent space<br/>Riemannian classifier]
         C3 --> C4[Confidence threshold<br/>+ majority vote]
     end
@@ -114,10 +114,12 @@ Chance is 33 %. **Riemannian + 64 channels beats chance significantly for 18 of 
 
 | Test | Metric | Result | Target |
 |---|---|---|---|
-| **T12**: processing latency (29 686 decisions, 10 subjects) | median / p95 | **2.0 ms / 2.3 ms** | < 200 / < 300 ms ✅ |
+| **T12**: processing latency (29 646 decisions, 10 subjects) | median / p95 | **15.9 ms / 23.4 ms** | < 200 / < 300 ms ✅ |
 | **T13**: backend → avatar latency | median / p95 | **17.6 ms / 29.6 ms** | ✅ |
 | **T14**: protocol consistency | 100 messages → 100 correct animations | **100 / 100** | ✅ |
-| **T15**: online vs. offline accuracy gap | mean over 10 unseen subjects | **0.9 pts** | ≤ 5 pts ✅ |
+| **T15**: online vs. offline accuracy gap | mean over 10 unseen subjects | **4.0 pts** (5 subjects above 5, max 7.3) | ≤ 5 pts ❌ |
+| **Live 3-class balanced accuracy**, adaptive model, no calibration | mean over 10 unseen subjects (chance 33 %) | **52.4 %** (S5 model: 42.1 %) | best subject 77 %, worst 34 % |
+| **Live 3-class balanced accuracy**, after a 2-minute calibration | same subjects, runs after the calibration | **54.3 %** (50.5 % without) | best subject 82 %, worst 33 % |
 
 <p align="center">
   <img src="docs/figures/s4_3classes.png" width="49%" alt="3-class accuracy per model and configuration">
@@ -182,7 +184,7 @@ With `--etapes`, the bridge streams every intermediate stage for each decision: 
 <details>
 <summary><b>Engineering & testing</b></summary>
 
-- **153 pytest tests** across data loading, preprocessing, models, the online pipeline, calibration, robustness and the decision logic
+- **164 pytest tests** across data loading, preprocessing, models, the online pipeline, calibration, robustness and the decision logic
 - A formal **test plan (T1–T15)** with an auto-generated test report (`scripts/test_report.py`)
 - All parameters (bands, windows, channel sets, subjects) live in one place: [`backend/handmind/config.py`](backend/handmind/config.py)
 - A reproducible subject split (`data/splits.json`, seed 42). The scripts refuse to run if a demo subject leaks into training.
@@ -221,6 +223,8 @@ python -m scripts.benchmark_bci2a                # BCI IV 2a benchmark (T8)
 python -m scripts.evaluate_loso                  # leave-one-subject-out
 python -m scripts.eval_online --all              # online vs offline (T15) + latency (T12)
 python -m scripts.calibrate --all                # 2-minute calibration (T9)
+python -m scripts.train_adaptive                 # live model (95 training subjects)
+python -m scripts.calibrate_adaptive --all       # its 2-minute calibration, 10 demo subjects
 python -m scripts.robustness                     # noise / blinks / dead electrodes (T10)
 python -m scripts.final_eval                     # final evaluation, all protocols
 pytest                                           # test suite

@@ -25,10 +25,13 @@ import argparse
 import sys
 import threading
 import time
+from pathlib import Path
 
 import numpy as np
 from pylsl import StreamInfo, StreamOutlet, local_clock
 
+# Memes fichiers EDF que le backend : pas de nouveau telechargement pendant la demo
+DOSSIER_RAW = Path(__file__).resolve().parents[2] / "data" / "raw"
 SFREQ = 160.0
 NB_CANAUX = 64
 RUNS_VALIDES = (4, 6, 8, 10, 12, 14)
@@ -66,7 +69,8 @@ def charger_run(sujet, run, en_volts=False):
     import mne
     from mne.datasets import eegbci
 
-    chemin = eegbci.load_data(sujet, [run], verbose="ERROR")[0]
+    chemin = eegbci.load_data(sujet, [run], path=str(DOSSIER_RAW), update_path=False,
+                              verbose="ERROR")[0]
     raw = mne.io.read_raw_edf(chemin, preload=True, verbose="ERROR")
     eegbci.standardize(raw)  # noms propres : C3, Cz, C4...
 
@@ -320,14 +324,16 @@ def lire_arguments(argv=None):
 def main():
     args = lire_arguments()
     controle = Controle(args.vitesse)
-    if args.commandes:
-        threading.Thread(target=ecouter_commandes, args=(controle,),
-                         daemon=True).start()
-
     signal, noms, marqueurs = construire_timeline(
         args.sujet, args.runs, args.synthetique, args.volts)
     outlet_eeg, outlet_marq = creer_flux(noms, args.sujet, args.runs, args.volts)
     print(f"Flux '{NOM_FLUX_EEG}' et '{NOM_FLUX_MARQUEURS}' publies.", flush=True)
+
+    # Apres le chargement : sous Windows, importer MNE pendant qu'un thread lit
+    # stdin bloque jusqu'a la premiere commande.
+    if args.commandes:
+        threading.Thread(target=ecouter_commandes, args=(controle,),
+                         daemon=True).start()
 
     if args.attendre:
         print("En attente d'un recepteur...", flush=True)

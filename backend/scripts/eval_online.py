@@ -35,9 +35,11 @@ import numpy as np
 import pandas as pd
 
 from handmind import config
-from handmind.online.classifier import OnlineClassifier
+from handmind.adaptive import BandsFilter
+from handmind.online.classifier import OnlineClassifier, bundle_threshold
 from handmind.online.filters import filter_causal
 from handmind.online.sources import ReplaySource
+from scripts.calibrate_adaptive import calib_path
 from scripts.train import causal_windows, online_model_path
 
 
@@ -55,7 +57,7 @@ def _scored(t_end, cues, sfreq, window_s=config.ONLINE_WINDOW_S,
 
 
 def evaluate_recording(bundle, data, sfreq, ch_names, cues,
-                       threshold=config.ONLINE_THRESHOLD,
+                       threshold=None,
                        n_vote=config.ONLINE_N_VOTE, skip_before=0.0):
     """Offline vs online on one continuous recording.
 
@@ -73,11 +75,24 @@ def evaluate_recording(bundle, data, sfreq, ch_names, cues,
 
     # --- offline: same model, windows cut from the causally filtered signal
     picks = [list(ch_names).index(c) for c in bundle["ch_names"]]
-    filt = filter_causal(data[picks], sfreq)
+    if "bands" in bundle:
+        filt = BandsFilter(sfreq, len(picks), bundle["bands"])(data[picks])
+    else:
+        filt = filter_causal(data[picks], sfreq)
     events = np.array([[int(round(t * sfreq)), 0, config.EVENT_ID[c]]
                        for t, c in cues], dtype=int).reshape(-1, 3)
-    X, y = causal_windows(filt, sfreq, events, classes, balance=False)
-    y_off = bundle["model"].predict(X) if len(y) else np.array([])
+    window_s = bundle.get("window_s", config.ONLINE_WINDOW_S)
+    starts = [s for s in config.ONLINE_TRAIN_STARTS if s + window_s <= config.TMAX]
+    X, y = causal_windows(filt, sfreq, events, classes, starts=starts,
+                          window_s=window_s, balance=False)
+    model = bundle["model"]
+    if hasattr(model, "adapt"):
+        # offline: centre = mean of the whole recording, as in training (not of
+        # the trial windows only, which leaves out the changes of movement)
+        model, win = model.session(), int(window_s * sfreq)
+        model.center_on(np.stack([filt[:, a:a + win] for a in
+                                  range(0, filt.shape[1] - win + 1, win)]))
+    y_off = model.predict(X) if len(y) else np.array([])
     acc_off = float(np.mean(y_off == y)) if len(y) else np.nan
     names = np.array(config.CLASSES)
 
@@ -93,7 +108,7 @@ def evaluate_recording(bundle, data, sfreq, ch_names, cues,
 
     truth_l, raw_l, dec_l = [], [], []
     for msg, raw_label, ts in zip(msgs, clf.raw_labels, clf.decision_ts):
-        truth = _scored(ts, cues, sfreq)
+        truth = _scored(ts, cues, sfreq, window_s)
         if truth is not None:
             truth_l.append(truth)
             raw_l.append(raw_label)
@@ -159,7 +174,7 @@ def write_reports(df, lat, bundle, args):
         f"{len(bundle.get('train_subjects', []))} sujets d'entraînement.",
         f"Seuil {args.threshold}, vote sur {args.vote}. Hasard : {1 / k:.2f}.",
         "",
-        "Même modèle, fenêtres de 1 s dans la même zone (0,5-4 s après la consigne). "
+        f"Même modèle, fenêtres de {bundle.get('window_s', 1.0):g} s dans la même zone (0,5-4 s après la consigne). "
         "Critère T15 : écart hors ligne / en ligne (brut) ≤ 5 points.",
         "",
         "| Sujet | Fenêtres | Hors ligne | En ligne (brut) | En ligne (décision) | Écart | T15 |",
@@ -193,7 +208,9 @@ def write_reports(df, lat, bundle, args):
               "*décision* : après seuil de confiance et vote majoritaire "
               "(ce que joue l'avatar).",
               "- Les sujets de démo ne sont jamais vus à l'entraînement : "
-              "c'est une précision **inter-sujets** (sans calibration, voir S7)."]
+              + ("chaque modèle est calibré sur le run R04 du sujet, qui n'est pas noté."
+                 if bundle.get("calibrated_subject") else
+                 "c'est une précision **inter-sujets** (sans calibration).")]
     (config.RESULTS_DIR / f"{name}_t15.md").write_text("\n".join(lines) + "\n",
                                                         encoding="utf-8")
 
@@ -212,7 +229,7 @@ def write_reports(df, lat, bundle, args):
         f"< {config.T12_MEDIAN_MS:.0f} ms / < {config.T12_P95_MS:.0f} ms | "
         f"{'OK' if s['t12_ok'] else 'ÉCHEC'} |",
         "",
-        "Hors de cette mesure : la fenêtre elle-même (1 s de signal à attendre), "
+        f"Hors de cette mesure : la fenêtre elle-même ({bundle.get('window_s', 1.0):g} s de signal à attendre), "
         "le retard du filtre causal (~30-80 ms) et le vote (jusqu'à 0,5 s). "
         "Le trajet pont -> Godot est mesuré par l'Étudiant B (T13).",
     ]) + "\n", encoding="utf-8")
@@ -223,7 +240,10 @@ def main(argv=None):
     parser.add_argument("--subjects", type=int, nargs="+", default=None)
     parser.add_argument("--all", action="store_true", help="the 10 demo subjects")
     parser.add_argument("--model-file", default=None)
-    parser.add_argument("--threshold", type=float, default=config.ONLINE_THRESHOLD)
+    parser.add_argument("--threshold", type=float, default=None,
+                        help="default: the threshold saved with the model")
+    parser.add_argument("--calibrated", action="store_true",
+                        help="each subject's own model (scripts.calibrate_adaptive)")
     parser.add_argument("--vote", type=int, default=config.ONLINE_N_VOTE)
     parser.add_argument("--name", default="s6",
                         help="prefix of the reports (S9: --name s9)")
@@ -237,6 +257,8 @@ def main(argv=None):
     if not path.exists():
         raise SystemExit(f"{path} not found: run `python -m scripts.train --online` first.")
     bundle = joblib.load(path)
+    if args.threshold is None:
+        args.threshold = bundle_threshold(bundle)
     train = set(bundle.get("train_subjects", []))
     leak = train.intersection(args.subjects)
     if leak:
@@ -246,6 +268,8 @@ def main(argv=None):
 
     rows, lat = [], []
     for s in args.subjects:
+        if args.calibrated:
+            bundle = joblib.load(calib_path(s))
         r, l = evaluate_subject(bundle, s, threshold=args.threshold,
                                 n_vote=args.vote)
         rows.append({"subject": s, "n_classes": len(bundle["classes"]), **r})

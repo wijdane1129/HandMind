@@ -234,6 +234,19 @@ def test_session_without_eeg_times_out(bundle):
     assert s.terminee(3.0)
 
 
+def test_long_pause_does_not_end_the_session(bundle):
+    """Resuming after a pause longer than attente_max keeps the same session."""
+    from types import SimpleNamespace
+    from handmind.server.pont_classifieur import Seance
+    src = SimpleNamespace(ch_names=config.CHANNELS_ALL, sfreq=SFREQ, scale=1.0,
+                          to_unix=lambda t: t)
+    args = SimpleNamespace(threshold=0.4, vote=3, log=None, envoi="tout")
+    s = Seance(src, bundle, args)
+    s.dernier_eeg = time.time() - 10.0
+    assert not s.terminee(3.0, en_pause=True)
+    assert not s.terminee(3.0)          # just resumed, first chunk not here yet
+
+
 def test_fin_waits_for_the_eeg_sent_before_it(bundle):
     """FIN read before the last EEG chunks: the session must not stop early."""
     data, markers = _synthetic_recording(seconds=6)

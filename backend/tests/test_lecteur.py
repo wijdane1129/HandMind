@@ -1,5 +1,6 @@
 """Tests unitaires du lecteur (sans telechargement, sans reseau LSL)."""
 import os
+import subprocess
 import sys
 
 import pytest
@@ -41,3 +42,22 @@ def test_timeline_synthetique():
     for liste in marqueurs.values():
         for m in liste:
             assert m.startswith("NOUVEAU_RUN:") or m in valides
+
+def test_commandes_ne_bloquent_pas_le_chargement():
+    """Sous Windows, un thread qui lit stdin bloquait l'import de MNE : le lecteur
+    lance par Godot restait fige sur « Chargement » tant qu'aucun ordre n'arrivait."""
+    pytest.importorskip("pylsl")
+    code = ("import sys, lecteur; charger = lecteur.construire_timeline\n"
+            "def avec_mne(sujet, runs, synth, volts):\n"
+            "    import mne.datasets.eegbci\n"
+            "    return charger(sujet, runs, True, volts)\n"
+            "lecteur.construire_timeline = avec_mne\n"
+            "sys.argv = ['lecteur.py', '--commandes', '--duree', '1']\n"
+            "lecteur.main()")
+    p = subprocess.Popen([sys.executable, "-c", code], stdin=subprocess.PIPE,
+                         stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+                         cwd=os.path.dirname(lecteur.__file__))
+    try:
+        assert p.wait(timeout=40) == 0
+    finally:
+        p.kill()

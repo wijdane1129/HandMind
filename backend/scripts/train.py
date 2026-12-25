@@ -163,6 +163,10 @@ def train_online(subjects, model_name, config_name, n_classes):
 
 
 def online_model_path(model_name=None, config_name=None, n_classes=None):
+    if not (model_name or config_name or n_classes):   # live default
+        from scripts.train_adaptive import MODEL_PATH
+        if MODEL_PATH.exists():
+            return MODEL_PATH
     model_name = model_name or config.online_model_name()
     config_name = config_name or config.online_config_name()
     n_classes = n_classes or config.ONLINE_CLASSES
